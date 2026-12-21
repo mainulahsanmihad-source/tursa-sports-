@@ -141,6 +141,21 @@ export function ProductManagerModule({
                   className={inputCls}
                 />
               </Field>
+              <Field label="Product Type">
+                <select
+                  value={editing.productType || 'jersey'}
+                  onChange={(e) =>
+                    setEditing({
+                      ...editing,
+                      productType: e.target.value as 'jersey' | 'other',
+                    })
+                  }
+                  className={inputCls}
+                >
+                  <option value="jersey">Football Jersey</option>
+                  <option value="other">Other Product (Non-Jersey)</option>
+                </select>
+              </Field>
               <Field label="Primary Division">
                 <select
                   value={editing.category || 'Club'}
@@ -153,6 +168,41 @@ export function ProductManagerModule({
                   <option value="Special Edition">Special Edition</option>
                 </select>
               </Field>
+              {editing.productType === 'other' && (
+                <div className="sm:col-span-2 lg:col-span-3">
+                  <Field
+                    label="Custom Option Groups (one per line: Label: Opt1, Opt2)"
+                    hint="Example: Color: Black, White, Olive — shown instead of jersey Sleeve/Edition selectors."
+                  >
+                    <textarea
+                      rows={2}
+                      value={(editing.customOptionGroups || [])
+                        .map((g) => `${g.label}: ${g.values.join(', ')}`)
+                        .join('\n')}
+                      onChange={(e) => {
+                        const groups = e.target.value
+                          .split('\n')
+                          .map((line) => line.trim())
+                          .filter(Boolean)
+                          .map((line) => {
+                            const [labelPart, ...rest] = line.split(':');
+                            const label = (labelPart || '').trim();
+                            const values = rest
+                              .join(':')
+                              .split(',')
+                              .map((v) => v.trim())
+                              .filter(Boolean);
+                            return label && values.length ? { label, values } : null;
+                          })
+                          .filter((g): g is { label: string; values: string[] } => Boolean(g));
+                        setEditing({ ...editing, customOptionGroups: groups });
+                      }}
+                      placeholder="Color: Matte Black, Cream&#10;Material: Cotton, Polyester"
+                      className={`${inputCls} h-auto py-2`}
+                    />
+                  </Field>
+                </div>
+              )}
               <Field label="CMS Category">
                 <select
                   value={editing.categoryId || ''}

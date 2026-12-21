@@ -10,6 +10,7 @@ import {
   INITIAL_CATEGORIES,
   INITIAL_CUSTOM_DESIGNS,
   INITIAL_FABRICS,
+  INITIAL_FEATURE_CARDS,
   INITIAL_FILTER_ATTRIBUTES,
   INITIAL_GIFT_BOXES,
   INITIAL_HERO_SLIDES,
@@ -21,21 +22,29 @@ import {
   INITIAL_SETTINGS,
 } from './src/data/seed.ts';
 import type {
+  ActionButtonSystemSettings,
   AdCampaign,
   AdObjective,
   AnalyticsSummary,
   AuditLogEntry,
   BlogPost,
+  ButtonColorKey,
+  ButtonStyleConfig,
+  ButtonWidthMode,
   Campaign,
   Category,
   CustomDesign,
   CustomerAccountPublic,
   EditionType,
+  ExtendedThemeColors,
   FabricOption,
   FilterAttribute,
   GiftBoxDesign,
+  GradientDirection,
   HeroSlide,
+  HomepageFeatureCard,
   HomepageSection,
+  HoverAnimation,
   InfoPage,
   KitType,
   MetaAssetOption,
@@ -53,6 +62,7 @@ import type {
   ReviewStatus,
   ServerQuote,
   ServerQuoteLine,
+  ShadowIntensity,
   SiteSettings,
   SizeType,
   SleeveType,
@@ -62,6 +72,16 @@ import type {
   TypographyViewportScale,
   TeamKind,
 } from './src/types.ts';
+import {
+  BUTTON_COLOR_KEYS,
+  DEFAULT_EDITORIAL_PALETTE,
+  DEFAULT_MINT_PALETTE,
+} from './src/lib/colorPresets.ts';
+import {
+  ACTION_BUTTON_KEYS,
+  DEFAULT_ACTION_BUTTON_SYSTEM,
+  DEFAULT_CHAMPAGNE_GOLD_BUTTON,
+} from './src/lib/buttonSystem.ts';
 
 dotenv.config();
 
@@ -355,10 +375,28 @@ function mergeSettings(saved: Partial<SiteSettings> | undefined): SiteSettings {
       ...INITIAL_SETTINGS.googleFormEntries,
       ...(s.googleFormEntries || {}),
     },
-    headerNav:
-      Array.isArray(s.headerNav) && s.headerNav.length > 0
-        ? s.headerNav
-        : structuredClone(INITIAL_SETTINGS.headerNav),
+    headerNav: (() => {
+      if (!Array.isArray(s.headerNav) || s.headerNav.length === 0) {
+        return structuredClone(INITIAL_SETTINGS.headerNav);
+      }
+      const labels = s.headerNav.map((n) => String(n?.label || '').trim());
+      const isLegacy7 =
+        labels.length === 7 &&
+        labels[0] === 'Jerseys' &&
+        labels[6] === 'Track Order';
+      const isLegacy6 =
+        labels.length === 6 &&
+        labels[0] === 'Jerseys' &&
+        labels[5] === 'Track Order';
+      const isLegacy5 =
+        labels.length === 5 &&
+        labels[0] === 'Shop' &&
+        labels[4] === 'About';
+      if (isLegacy7 || isLegacy6 || isLegacy5) {
+        return structuredClone(INITIAL_SETTINGS.headerNav);
+      }
+      return s.headerNav;
+    })(),
     slideshow: {
       ...INITIAL_SETTINGS.slideshow,
       ...(s.slideshow || {}),
@@ -371,9 +409,14 @@ function mergeSettings(saved: Partial<SiteSettings> | undefined): SiteSettings {
         upperAccent === '#B4F143' &&
         !s.theme.typography;
       if (legacyUntouched) {
-        return structuredClone(INITIAL_SETTINGS.theme);
+        return {
+          ...structuredClone(INITIAL_SETTINGS.theme),
+          palette: structuredClone(DEFAULT_EDITORIAL_PALETTE),
+          actionButtons: structuredClone(DEFAULT_ACTION_BUTTON_SYSTEM),
+        };
       }
       const isOldDefaultGold =
+        !s.theme?.palette &&
         upperAccent === '#C5A96A' &&
         String(s.theme?.accentHoverColor || '').toUpperCase() === '#D4BC82';
       return {
@@ -388,10 +431,34 @@ function mergeSettings(saved: Partial<SiteSettings> | undefined): SiteSettings {
         typography: s.theme?.typography
           ? sanitizeTypographySettings(s.theme.typography, INITIAL_SETTINGS.theme.typography!)
           : structuredClone(INITIAL_SETTINGS.theme.typography!),
+        palette: s.theme?.palette
+          ? sanitizeExtendedPalette(s.theme.palette, DEFAULT_EDITORIAL_PALETTE)
+          : structuredClone(DEFAULT_EDITORIAL_PALETTE),
+        actionButtons: s.theme?.actionButtons
+          ? sanitizeActionButtonSystem(s.theme.actionButtons, DEFAULT_ACTION_BUTTON_SYSTEM)
+          : structuredClone(DEFAULT_ACTION_BUTTON_SYSTEM),
       };
     })(),
+    featureCards:
+      Array.isArray(s.featureCards) && s.featureCards.length > 0
+        ? sanitizeFeatureCards(s.featureCards, INITIAL_FEATURE_CARDS)
+        : structuredClone(INITIAL_FEATURE_CARDS),
+    announcementLoyaltyLabel:
+      typeof s.announcementLoyaltyLabel === 'string' && s.announcementLoyaltyLabel.trim()
+        ? sanitizeText(s.announcementLoyaltyLabel, 40)
+        : INITIAL_SETTINGS.announcementLoyaltyLabel,
+    announcementLoyaltyDestination:
+      typeof s.announcementLoyaltyDestination === 'string' && s.announcementLoyaltyDestination.trim()
+        ? sanitizeText(s.announcementLoyaltyDestination, 120)
+        : INITIAL_SETTINGS.announcementLoyaltyDestination,
     typographyDraft: s.typographyDraft
       ? sanitizeTypographySettings(s.typographyDraft, INITIAL_SETTINGS.theme.typography!)
+      : null,
+    colorDraft: s.colorDraft
+      ? sanitizeExtendedPalette(s.colorDraft, DEFAULT_EDITORIAL_PALETTE)
+      : null,
+    actionButtonsDraft: s.actionButtonsDraft
+      ? sanitizeActionButtonSystem(s.actionButtonsDraft, DEFAULT_ACTION_BUTTON_SYSTEM)
       : null,
     whatsappConfig: {
       ...INITIAL_SETTINGS.whatsappConfig,
@@ -447,6 +514,10 @@ function loadStore() {
       store = {
         ...base,
         ...parsed,
+        heroSlides:
+          Array.isArray(parsed.heroSlides) && parsed.heroSlides.length > 0
+            ? parsed.heroSlides
+            : base.heroSlides,
         categories:
           Array.isArray(parsed.categories) && parsed.categories.length > 0
             ? parsed.categories
@@ -488,10 +559,6 @@ function loadStore() {
         metaDeletedProductIds: Array.isArray(parsed.metaDeletedProductIds)
           ? parsed.metaDeletedProductIds
           : [],
-        heroSlides:
-          Array.isArray(parsed.heroSlides) && parsed.heroSlides.length > 0
-            ? parsed.heroSlides
-            : base.heroSlides,
         homepageSections:
           Array.isArray(parsed.homepageSections) && parsed.homepageSections.length > 0
             ? parsed.homepageSections
@@ -652,10 +719,188 @@ function sanitizeMultiline(val: unknown, maxLen: number): string {
     .slice(0, maxLen);
 }
 
-function sanitizeHexColor(val: unknown, fallback: string): string {
+function sanitizeColor(val: unknown, fallback: string): string {
   if (typeof val !== 'string') return fallback;
   const trimmed = val.trim();
-  return /^#[0-9a-fA-F]{6}$/.test(trimmed) ? trimmed : fallback;
+  if (/^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$/.test(trimmed)) return trimmed;
+  if (/^rgba?\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}(\s*,\s*(0|1|0?\.\d+))?\s*\)$/i.test(trimmed)) {
+    return trimmed;
+  }
+  return fallback;
+}
+
+function sanitizeHexColor(val: unknown, fallback: string): string {
+  return sanitizeColor(val, fallback);
+}
+
+function sanitizeColorGroup<T extends object>(raw: unknown, fallback: T): T {
+  const src = raw && typeof raw === 'object' ? (raw as Record<string, unknown>) : {};
+  const base = fallback as Record<string, string>;
+  const out: Record<string, string> = {};
+  for (const key of Object.keys(base)) {
+    out[key] = sanitizeColor(src[key], base[key]);
+  }
+  return out as T;
+}
+
+function sanitizeExtendedPalette(raw: unknown, fallback: ExtendedThemeColors): ExtendedThemeColors {
+  const src = raw && typeof raw === 'object' ? (raw as Partial<ExtendedThemeColors>) : {};
+  const buttons = {} as ExtendedThemeColors['buttons'];
+  for (const key of BUTTON_COLOR_KEYS) {
+    const baseBtn = fallback.buttons[key];
+    const inBtn = src.buttons && typeof src.buttons === 'object' ? src.buttons[key] : undefined;
+    const rad = Number(inBtn?.radiusPx);
+    buttons[key] = {
+      bg: sanitizeColor(inBtn?.bg, baseBtn.bg),
+      text: sanitizeColor(inBtn?.text, baseBtn.text),
+      border: sanitizeColor(inBtn?.border, baseBtn.border),
+      hoverBg: sanitizeColor(inBtn?.hoverBg, baseBtn.hoverBg),
+      hoverText: sanitizeColor(inBtn?.hoverText, baseBtn.hoverText),
+      activeBg: sanitizeColor(inBtn?.activeBg, baseBtn.activeBg),
+      disabledBg: sanitizeColor(inBtn?.disabledBg, baseBtn.disabledBg),
+      radiusPx: Number.isFinite(rad) ? Math.max(0, Math.min(32, Math.round(rad))) : baseBtn.radiusPx,
+    };
+  }
+  return {
+    presetId: typeof src.presetId === 'string' ? sanitizeText(src.presetId, 48) : fallback.presetId,
+    global: sanitizeColorGroup(src.global, fallback.global),
+    buttons,
+    sections: sanitizeColorGroup(src.sections, fallback.sections),
+    productOffer: sanitizeColorGroup(src.productOffer, fallback.productOffer),
+    forms: sanitizeColorGroup(src.forms, fallback.forms),
+    dashboard: sanitizeColorGroup(src.dashboard, fallback.dashboard),
+  };
+}
+
+const VALID_GRADIENT_DIRS: GradientDirection[] = ['135deg', '90deg', '180deg', '45deg', '160deg'];
+const VALID_WIDTH_MODES: ButtonWidthMode[] = ['auto', 'full', 'compact'];
+const VALID_SHADOW_INTENSITIES: ShadowIntensity[] = ['none', 'subtle', 'medium', 'strong'];
+const VALID_HOVER_ANIMS: HoverAnimation[] = ['none', 'lift', 'glow'];
+const VALID_ACTION_BTN_KEYS: ButtonColorKey[] = [...ACTION_BUTTON_KEYS, 'dashboardAction'];
+
+function sanitizeButtonStyleConfig(
+  raw: unknown,
+  fallback: ButtonStyleConfig,
+): ButtonStyleConfig {
+  const src = raw && typeof raw === 'object' ? (raw as Partial<ButtonStyleConfig>) : {};
+  const clampNum = (val: unknown, fb: number, min: number, max: number, round = true) => {
+    const n = Number(val);
+    if (!Number.isFinite(n)) return fb;
+    const clamped = Math.max(min, Math.min(max, n));
+    return round ? Math.round(clamped) : Math.round(clamped * 10) / 10;
+  };
+  const fw = Number(src.fontWeight);
+  return {
+    useGradient: typeof src.useGradient === 'boolean' ? src.useGradient : fallback.useGradient,
+    gradientStart: sanitizeColor(src.gradientStart, fallback.gradientStart),
+    gradientMid: sanitizeColor(src.gradientMid, fallback.gradientMid),
+    gradientEnd: sanitizeColor(src.gradientEnd, fallback.gradientEnd),
+    gradientDirection: VALID_GRADIENT_DIRS.includes(src.gradientDirection as GradientDirection)
+      ? (src.gradientDirection as GradientDirection)
+      : fallback.gradientDirection,
+    bg: sanitizeColor(src.bg, fallback.bg),
+    text: sanitizeColor(src.text, fallback.text),
+    border: sanitizeColor(src.border, fallback.border),
+    hoverGradientStart: sanitizeColor(src.hoverGradientStart, fallback.hoverGradientStart),
+    hoverGradientEnd: sanitizeColor(src.hoverGradientEnd, fallback.hoverGradientEnd),
+    hoverBg: sanitizeColor(src.hoverBg, fallback.hoverBg),
+    hoverText: sanitizeColor(src.hoverText, fallback.hoverText),
+    activeBg: sanitizeColor(src.activeBg, fallback.activeBg),
+    disabledBg: sanitizeColor(src.disabledBg, fallback.disabledBg),
+    focusColor: sanitizeColor(src.focusColor, fallback.focusColor),
+    radiusPx: clampNum(src.radiusPx, fallback.radiusPx, 0, 32),
+    heightPx: clampNum(src.heightPx, fallback.heightPx, 32, 64),
+    widthMode: VALID_WIDTH_MODES.includes(src.widthMode as ButtonWidthMode)
+      ? (src.widthMode as ButtonWidthMode)
+      : fallback.widthMode,
+    fontSizePx: clampNum(src.fontSizePx, fallback.fontSizePx, 10, 18),
+    fontWeight: fw === 500 || fw === 600 || fw === 700 ? fw : fallback.fontWeight,
+    letterSpacingPx: clampNum(src.letterSpacingPx, fallback.letterSpacingPx, 0, 4, false),
+    uppercase: typeof src.uppercase === 'boolean' ? src.uppercase : fallback.uppercase,
+    shadowIntensity: VALID_SHADOW_INTENSITIES.includes(src.shadowIntensity as ShadowIntensity)
+      ? (src.shadowIntensity as ShadowIntensity)
+      : fallback.shadowIntensity,
+    hoverAnimation: VALID_HOVER_ANIMS.includes(src.hoverAnimation as HoverAnimation)
+      ? (src.hoverAnimation as HoverAnimation)
+      : fallback.hoverAnimation,
+    transitionMs: clampNum(src.transitionMs, fallback.transitionMs, 120, 500),
+  };
+}
+
+function sanitizeActionButtonSystem(
+  raw: unknown,
+  fallback: ActionButtonSystemSettings,
+): ActionButtonSystemSettings {
+  const src = raw && typeof raw === 'object' ? (raw as Partial<ActionButtonSystemSettings>) : {};
+  const overrides: Partial<Record<ButtonColorKey, Partial<ButtonStyleConfig>>> = {};
+  if (src.overrides && typeof src.overrides === 'object') {
+    for (const key of VALID_ACTION_BTN_KEYS) {
+      const ov = (src.overrides as Record<string, unknown>)[key];
+      if (!ov || typeof ov !== 'object') continue;
+      const baseOv = {
+        ...DEFAULT_CHAMPAGNE_GOLD_BUTTON,
+        ...(fallback.overrides?.[key] || {}),
+      };
+      overrides[key] = sanitizeButtonStyleConfig(ov, baseOv);
+    }
+  } else if (fallback.overrides) {
+    for (const key of VALID_ACTION_BTN_KEYS) {
+      if (fallback.overrides[key]) overrides[key] = { ...fallback.overrides[key] };
+    }
+  }
+  return {
+    globalPrimary: sanitizeButtonStyleConfig(src.globalPrimary, fallback.globalPrimary),
+    applyGlobalToAllPrimary:
+      typeof src.applyGlobalToAllPrimary === 'boolean'
+        ? src.applyGlobalToAllPrimary
+        : fallback.applyGlobalToAllPrimary,
+    overrides,
+    updatedAt: new Date().toISOString(),
+  };
+}
+
+function sanitizeFeatureCards(
+  raw: unknown,
+  fallback: HomepageFeatureCard[],
+): HomepageFeatureCard[] {
+  if (!Array.isArray(raw)) return structuredClone(fallback);
+  const out: HomepageFeatureCard[] = [];
+  raw.slice(0, 6).forEach((item, idx) => {
+    if (!item || typeof item !== 'object') return;
+    const c = item as Partial<HomepageFeatureCard>;
+    const fb = fallback[idx] || fallback[0];
+    const title = sanitizeText(c.title, 48) || fb?.title || `Collection ${idx + 1}`;
+    const subtitle = sanitizeText(c.subtitle, 80) || fb?.subtitle || '';
+    const imageUrl = isSafeMediaPath(c.imageUrl) ? String(c.imageUrl).trim() : fb?.imageUrl || '';
+    const destination = sanitizeText(c.destination, 120) || fb?.destination || '#/shop';
+    out.push({
+      id: sanitizeText(c.id, 40) || `feat-${idx + 1}`,
+      title,
+      subtitle,
+      imageUrl,
+      destination,
+      enabled: c.enabled !== false,
+      order: Number.isFinite(Number(c.order)) ? Number(c.order) : idx + 1,
+    });
+  });
+  return out.length > 0 ? out : structuredClone(fallback);
+}
+
+function sanitizeCustomOptionGroups(
+  raw: unknown,
+): { label: string; values: string[] }[] | undefined {
+  if (!Array.isArray(raw)) return undefined;
+  const out: { label: string; values: string[] }[] = [];
+  for (const entry of raw.slice(0, 8)) {
+    if (!entry || typeof entry !== 'object') continue;
+    const e = entry as { label?: unknown; values?: unknown };
+    const label = sanitizeText(e.label, 40);
+    const values = Array.isArray(e.values)
+      ? e.values.map((v) => sanitizeText(v, 40)).filter(Boolean).slice(0, 12)
+      : [];
+    if (label && values.length > 0) out.push({ label, values });
+  }
+  return out;
 }
 
 function normalizePhone(raw: string): string {
@@ -842,10 +1087,16 @@ function sanitizeTypographySettings(
 }
 
 function publicSettings(includeAdminDraft = false): SiteSettings {
-  const { typographyDraft, ...rest } = store.settings;
+  const { typographyDraft, colorDraft, actionButtonsDraft, ...rest } = store.settings;
   return {
     ...rest,
-    ...(includeAdminDraft ? { typographyDraft: typographyDraft || null } : {}),
+    ...(includeAdminDraft
+      ? {
+          typographyDraft: typographyDraft || null,
+          colorDraft: colorDraft || null,
+          actionButtonsDraft: actionButtonsDraft || null,
+        }
+      : {}),
     trackingConfig: {
       ...store.settings.trackingConfig,
       serverCapiConfigured: META_CAPI_ACCESS_TOKEN.length > 0,
@@ -1097,13 +1348,15 @@ function computeAuthoritativeQuote(input: {
   }
 
   const lines: ServerQuoteLine[] = [];
+  const requestedProductQty = new Map<string, number>();
+  const requestedGiftBoxQty = new Map<string, number>();
   let subtotalBDT = 0;
   let giftBoxTotalBDT = 0;
 
   for (const raw of input.items) {
     const product = store.products.find((p) => p.id === raw.productId && p.active);
     if (!product) {
-      return { ok: false, error: 'One of the selected jerseys is unavailable.' };
+      return { ok: false, error: 'One of the selected items is unavailable.' };
     }
     const qty = Math.floor(Number(raw.quantity));
     if (!Number.isFinite(qty) || qty < 1 || qty > 50) {
@@ -1118,9 +1371,14 @@ function computeAuthoritativeQuote(input: {
     if (!VALID_EDITIONS.has(raw.edition) || !product.availableEditions.includes(raw.edition)) {
       return { ok: false, error: `Edition ${raw.edition} is unavailable for ${product.name}.` };
     }
-    if (product.stock < qty) {
-      return { ok: false, error: `Only ${product.stock} pcs remaining in stock for ${product.name}.` };
+    const totalProdReq = (requestedProductQty.get(product.id) || 0) + qty;
+    if (product.stock < totalProdReq) {
+      return {
+        ok: false,
+        error: `Only ${product.stock} pcs remaining in stock for ${product.name} (requested ${totalProdReq}).`,
+      };
     }
+    requestedProductQty.set(product.id, totalProdReq);
 
     const editionSurcharge =
       raw.edition === 'Player Edition' ? product.playerEditionSurchargeBDT : 0;
@@ -1131,16 +1389,33 @@ function computeAuthoritativeQuote(input: {
     let resolvedGiftBoxId: string | undefined;
     let resolvedGiftBoxName: string | undefined;
     if (raw.giftBox && product.giftBoxEligible !== false) {
+      const boxEligible = (g: GiftBoxDesign) => {
+        const hasP = Array.isArray(g.assignedProductIds) && g.assignedProductIds.length > 0;
+        const hasC = Array.isArray(g.assignedCategoryIds) && g.assignedCategoryIds.length > 0;
+        if (!hasP && !hasC) return true;
+        return (
+          (hasP && g.assignedProductIds!.includes(product.id)) ||
+          (hasC && Boolean(product.categoryId) && g.assignedCategoryIds!.includes(product.categoryId!))
+        );
+      };
       const box = raw.giftBoxId
         ? store.giftBoxes.find((g) => g.id === raw.giftBoxId && g.active)
-        : store.giftBoxes.find((g) => g.active && g.stock >= qty);
+        : store.giftBoxes.find((g) => g.active && boxEligible(g) && g.stock >= qty);
       if (raw.giftBoxId && !box) {
         return { ok: false, error: 'Selected gift box design is no longer available.' };
       }
       if (box) {
-        if (box.stock < qty) {
-          return { ok: false, error: `Only ${box.stock} "${box.name}" boxes remaining in stock.` };
+        if (!boxEligible(box)) {
+          return { ok: false, error: `"${box.name}" is not available for ${product.name}.` };
         }
+        const totalBoxReq = (requestedGiftBoxQty.get(box.id) || 0) + qty;
+        if (box.stock < totalBoxReq) {
+          return {
+            ok: false,
+            error: `Only ${box.stock} "${box.name}" boxes remaining in stock (requested ${totalBoxReq}).`,
+          };
+        }
+        requestedGiftBoxQty.set(box.id, totalBoxReq);
         giftBoxFeeBDT = box.priceBDT * qty;
         resolvedGiftBoxId = box.id;
         resolvedGiftBoxName = box.name;
@@ -1174,7 +1449,10 @@ function computeAuthoritativeQuote(input: {
   // Evaluate offer eligibility strictly on the server (NO promo codes, NO incompatible stacking)
   const nowMs = Date.now();
   const liveOffers = store.offers.filter(
-    (o) => o.active && isWithinSchedule(o.startsAt, o.endsAt, nowMs),
+    (o) =>
+      o.active &&
+      isWithinSchedule(o.startsAt, o.endsAt, nowMs) &&
+      (!o.usageLimit || o.usageLimit <= 0 || (o.claimsCount || 0) < o.usageLimit),
   );
   const eligibleOfferIds: string[] = [];
   const offerSubtotals = new Map<string, number>();
@@ -1183,6 +1461,7 @@ function computeAuthoritativeQuote(input: {
   for (const o of liveOffers) {
     const { eligibleQty, eligibleSubtotal } = computeOfferEligibleSubtotal(o, lines);
     if (eligibleQty < o.minQty || eligibleSubtotal <= 0) continue;
+    if ((o.minOrderValueBDT || 0) > 0 && eligibleSubtotal < (o.minOrderValueBDT || 0)) continue;
     offerSubtotals.set(o.id, eligibleSubtotal);
 
     if (o.type === 'guess_player') {
@@ -1211,8 +1490,9 @@ function computeAuthoritativeQuote(input: {
 
   let appliedOffer: Offer | null = null;
   if (input.offerId) {
-    const requested = liveOffers.find((o) => o.id === input.offerId);
-    if (requested && eligibleOfferIds.includes(requested.id)) {
+    const requested = store.offers.find((o) => o.id === input.offerId);
+    const isLive = liveOffers.some((o) => o.id === input.offerId);
+    if (requested && isLive && eligibleOfferIds.includes(requested.id)) {
       appliedOffer = requested;
       if (eligibleOfferIds.length > 1) {
         notes.push('Single offer applied — TURSA SPORTS offers cannot be stacked together.');
@@ -1226,11 +1506,13 @@ function computeAuthoritativeQuote(input: {
       if (requested.type === 'goal_rush_60' && requested.bonusGiftBox) {
         notes.push('60 Second Goal Rush active: gift box fee waived automatically.');
       }
+    } else if (requested && !isLive) {
+      notes.push(`Offer "${requested.title}" has expired or reached its usage limit.`);
     } else if (requested) {
       notes.push(`Offer "${requested.title}" is not yet eligible for this order.`);
     }
   } else if (eligibleOfferIds.length > 0) {
-    // Auto-select single best eligible non-interactive offer
+    // Auto-select single best eligible non-interactive offer (tie-break by seller priority)
     const autoCandidates = liveOffers.filter(
       (o) =>
         eligibleOfferIds.includes(o.id) &&
@@ -1238,11 +1520,13 @@ function computeAuthoritativeQuote(input: {
         o.type !== 'guess_player' &&
         o.type !== 'ewu_student',
     );
-    autoCandidates.sort(
-      (a, b) =>
+    autoCandidates.sort((a, b) => {
+      const diff =
         computeOfferDiscountAmount(b, offerSubtotals.get(b.id) || 0) -
-        computeOfferDiscountAmount(a, offerSubtotals.get(a.id) || 0),
-    );
+        computeOfferDiscountAmount(a, offerSubtotals.get(a.id) || 0);
+      if (diff !== 0) return diff;
+      return (b.priority || 0) - (a.priority || 0);
+    });
     appliedOffer = autoCandidates[0] || null;
     if (appliedOffer && autoCandidates.length > 1) {
       notes.push('Best single eligible offer auto-applied (offers do not stack).');
@@ -1447,8 +1731,52 @@ function makeUploadHandler(allowVideo: boolean) {
 
 // --- Express App Setup ---
 const app = express();
+app.disable('x-powered-by');
 app.set('trust proxy', 1); // Required behind reverse proxy for Secure cookies
+app.use((_req, res, next) => {
+  res.setHeader('X-Content-Type-Options', 'nosniff');
+  res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
+  res.setHeader('Permissions-Policy', 'camera=(), microphone=(), geolocation=()');
+  next();
+});
 app.use(express.json({ limit: '1mb' }));
+
+// Lightweight in-memory brute-force protection for authentication endpoints
+const loginAttempts = new Map<string, { count: number; resetAt: number }>();
+const LOGIN_WINDOW_MS = 15 * 60 * 1000;
+const MAX_LOGIN_FAILURES = 10;
+
+function getClientIp(req: Request): string {
+  const fwd = req.headers['x-forwarded-for'];
+  if (typeof fwd === 'string' && fwd.trim()) return fwd.split(',')[0].trim();
+  return req.socket.remoteAddress || 'unknown';
+}
+
+function isLoginRateLimited(req: Request, bucket: string): boolean {
+  const key = `${bucket}:${getClientIp(req)}`;
+  const entry = loginAttempts.get(key);
+  if (!entry) return false;
+  if (Date.now() > entry.resetAt) {
+    loginAttempts.delete(key);
+    return false;
+  }
+  return entry.count >= MAX_LOGIN_FAILURES;
+}
+
+function recordLoginFailure(req: Request, bucket: string): void {
+  const key = `${bucket}:${getClientIp(req)}`;
+  const now = Date.now();
+  const entry = loginAttempts.get(key);
+  if (!entry || now > entry.resetAt) {
+    loginAttempts.set(key, { count: 1, resetAt: now + LOGIN_WINDOW_MS });
+  } else {
+    entry.count += 1;
+  }
+}
+
+function clearLoginFailures(req: Request, bucket: string): void {
+  loginAttempts.delete(`${bucket}:${getClientIp(req)}`);
+}
 
 // Safe static upload serving with strict path confinement
 app.get('/api/uploads/:filename', (req, res) => {
@@ -1571,7 +1899,7 @@ app.post('/api/orders', (req, res) => {
     return;
   }
 
-  const orderNumber = `TS-${store.orderCounter++}`;
+  const tentativeOrderNumber = `TS-${store.orderCounter}`;
   const result = computeAuthoritativeQuote({
     items: req.body?.items || [],
     deliveryZone,
@@ -1582,13 +1910,15 @@ app.post('/api/orders', (req, res) => {
     customerName,
     phone,
     address,
-    orderNumber,
+    orderNumber: tentativeOrderNumber,
   });
 
   if (!result.ok) {
     res.status(400).json({ error: result.error });
     return;
   }
+  // Only advance the sequential order counter after stock & pricing validation succeed
+  const orderNumber = `TS-${store.orderCounter++}`;
 
   // Decrement product & gift box stock, update offer performance stats
   for (const line of result.quote.lines) {
@@ -1993,6 +2323,10 @@ app.post('/api/auth/register', (req, res) => {
 });
 
 app.post('/api/auth/login', (req, res) => {
+  if (isLoginRateLimited(req, 'customer')) {
+    res.status(429).json({ error: 'Too many failed login attempts. Please wait 15 minutes and try again.' });
+    return;
+  }
   const identifier = sanitizeText(req.body?.identifier, 120).toLowerCase();
   const password = String(req.body?.password || '');
   const normPhone = normalizePhone(identifier);
@@ -2003,9 +2337,11 @@ app.post('/api/auth/login', (req, res) => {
       (normPhone.length >= 7 && normalizePhone(c.phone) === normPhone),
   );
   if (!customer || !safeEqualString(hashSecret(password, customer.passwordSalt), customer.passwordHash)) {
+    recordLoginFailure(req, 'customer');
     res.status(401).json({ error: 'Invalid phone/email or password.' });
     return;
   }
+  clearLoginFailures(req, 'customer');
   const token = createSignedToken({ role: 'customer', cid: customer.id }, 1000 * 60 * 60 * 24 * 7);
   res.json({ token, customer: publicCustomer(customer) });
 });
@@ -2184,13 +2520,19 @@ app.post('/api/admin/auth/claim', (req, res) => {
 });
 
 app.post('/api/admin/auth/login', (req, res) => {
+  if (isLoginRateLimited(req, 'admin')) {
+    res.status(429).json({ error: 'Too many failed passcode attempts. Please wait 15 minutes and try again.' });
+    return;
+  }
   const passcode = String(req.body?.passcode || '');
   if (!verifySellerPasscode(passcode)) {
+    recordLoginFailure(req, 'admin');
     logAudit('LOGIN_FAILED', 'security', 'Rejected invalid seller passcode attempt.', 'anonymous');
     persistStore();
     res.status(401).json({ error: 'Incorrect seller passcode.' });
     return;
   }
+  clearLoginFailures(req, 'admin');
   logAudit('LOGIN_SUCCESS', 'security', 'Seller dashboard session started.');
   persistStore();
   res.json({
@@ -2383,6 +2725,8 @@ app.post('/api/admin/products', requireSellerAuth, (req, res) => {
     isHistoryItem: Boolean(req.body?.isHistoryItem),
     historyEra: sanitizeText(req.body?.historyEra, 24) || undefined,
     historyStory: sanitizeMultiline(req.body?.historyStory, 600) || undefined,
+    productType: req.body?.productType === 'other' ? 'other' : 'jersey',
+    customOptionGroups: sanitizeCustomOptionGroups(req.body?.customOptionGroups),
     giftBoxEligible: req.body?.giftBoxEligible !== false,
     relatedProductIds: Array.isArray(req.body?.relatedProductIds)
       ? req.body.relatedProductIds.filter((x: unknown) => typeof x === 'string').slice(0, 6)
@@ -2513,6 +2857,14 @@ app.put('/api/admin/products/:id', requireSellerAuth, (req, res) => {
       req.body?.historyStory !== undefined
         ? sanitizeMultiline(req.body.historyStory, 600) || undefined
         : existing.historyStory,
+    productType:
+      req.body?.productType === 'other' || req.body?.productType === 'jersey'
+        ? req.body.productType
+        : existing.productType,
+    customOptionGroups:
+      req.body?.customOptionGroups !== undefined
+        ? sanitizeCustomOptionGroups(req.body.customOptionGroups)
+        : existing.customOptionGroups,
     giftBoxEligible: req.body?.giftBoxEligible ?? existing.giftBoxEligible,
     relatedProductIds: Array.isArray(req.body?.relatedProductIds)
       ? req.body.relatedProductIds.filter((x: unknown) => typeof x === 'string').slice(0, 6)
@@ -2921,6 +3273,9 @@ app.post('/api/admin/offers', requireSellerAuth, (req, res) => {
     flatDiscountBDT: Math.max(0, Math.round(Number(req.body?.flatDiscountBDT) || 0)),
     maxDiscountBDT: Number(req.body?.maxDiscountBDT) > 0 ? Math.round(Number(req.body.maxDiscountBDT)) : undefined,
     minQty: Math.max(1, Math.round(Number(req.body?.minQty) || 1)),
+    minOrderValueBDT: Number(req.body?.minOrderValueBDT) > 0 ? Math.round(Number(req.body.minOrderValueBDT)) : undefined,
+    usageLimit: Number(req.body?.usageLimit) > 0 ? Math.round(Number(req.body.usageLimit)) : undefined,
+    priority: Number.isFinite(Number(req.body?.priority)) ? Math.round(Number(req.body.priority)) : 0,
     targetProductIds: Array.isArray(req.body?.targetProductIds)
       ? req.body.targetProductIds.filter((x: unknown) => typeof x === 'string')
       : [],
@@ -2995,6 +3350,24 @@ app.put('/api/admin/offers/:id', requireSellerAuth, (req, res) => {
       req.body?.minQty !== undefined
         ? Math.max(1, Math.round(Number(req.body.minQty)))
         : existing.minQty,
+    minOrderValueBDT:
+      req.body?.minOrderValueBDT !== undefined
+        ? Number(req.body.minOrderValueBDT) > 0
+          ? Math.round(Number(req.body.minOrderValueBDT))
+          : undefined
+        : existing.minOrderValueBDT,
+    usageLimit:
+      req.body?.usageLimit !== undefined
+        ? Number(req.body.usageLimit) > 0
+          ? Math.round(Number(req.body.usageLimit))
+          : undefined
+        : existing.usageLimit,
+    priority:
+      req.body?.priority !== undefined
+        ? Number.isFinite(Number(req.body.priority))
+          ? Math.round(Number(req.body.priority))
+          : 0
+        : existing.priority,
     targetProductIds: Array.isArray(req.body?.targetProductIds)
       ? req.body.targetProductIds.filter((x: unknown) => typeof x === 'string')
       : existing.targetProductIds,
@@ -3506,6 +3879,15 @@ app.put('/api/admin/settings', requireSellerAuth, (req, res) => {
                 cur.theme.typography || INITIAL_SETTINGS.theme.typography!,
               )
             : cur.theme.typography || structuredClone(INITIAL_SETTINGS.theme.typography!),
+          palette: s.theme.palette
+            ? sanitizeExtendedPalette(s.theme.palette, cur.theme.palette || DEFAULT_MINT_PALETTE)
+            : cur.theme.palette,
+          actionButtons: s.theme.actionButtons
+            ? sanitizeActionButtonSystem(
+                s.theme.actionButtons,
+                cur.theme.actionButtons || DEFAULT_ACTION_BUTTON_SYSTEM,
+              )
+            : cur.theme.actionButtons || structuredClone(DEFAULT_ACTION_BUTTON_SYSTEM),
         }
       : cur.theme,
     typographyDraft:
@@ -3517,6 +3899,35 @@ app.put('/api/admin/settings', requireSellerAuth, (req, res) => {
               cur.typographyDraft || cur.theme.typography || INITIAL_SETTINGS.theme.typography!,
             )
           : cur.typographyDraft ?? null,
+    colorDraft:
+      s.colorDraft === null
+        ? null
+        : s.colorDraft
+          ? sanitizeExtendedPalette(
+              s.colorDraft,
+              cur.colorDraft || cur.theme.palette || DEFAULT_MINT_PALETTE,
+            )
+          : cur.colorDraft ?? null,
+    actionButtonsDraft:
+      s.actionButtonsDraft === null
+        ? null
+        : s.actionButtonsDraft
+          ? sanitizeActionButtonSystem(
+              s.actionButtonsDraft,
+              cur.actionButtonsDraft || cur.theme.actionButtons || DEFAULT_ACTION_BUTTON_SYSTEM,
+            )
+          : cur.actionButtonsDraft ?? null,
+    featureCards: Array.isArray(s.featureCards)
+      ? sanitizeFeatureCards(s.featureCards, cur.featureCards || INITIAL_FEATURE_CARDS)
+      : cur.featureCards || structuredClone(INITIAL_FEATURE_CARDS),
+    announcementLoyaltyLabel:
+      s.announcementLoyaltyLabel !== undefined
+        ? sanitizeText(s.announcementLoyaltyLabel, 40) || 'Loyalty Programme'
+        : cur.announcementLoyaltyLabel,
+    announcementLoyaltyDestination:
+      s.announcementLoyaltyDestination !== undefined
+        ? sanitizeText(s.announcementLoyaltyDestination, 120) || '#/account'
+        : cur.announcementLoyaltyDestination,
     whatsappConfig: s.whatsappConfig
       ? {
           enabled: Boolean(s.whatsappConfig.enabled),
@@ -3652,6 +4063,17 @@ app.post('/api/admin/gift-boxes', requireSellerAuth, (req, res) => {
     priceBDT: Math.max(0, Math.round(Number(req.body?.priceBDT) || 0)),
     stock: Math.max(0, Math.round(Number(req.body?.stock) || 0)),
     imageUrl: isSafeMediaPath(req.body?.imageUrl) ? String(req.body.imageUrl).trim() : undefined,
+    images: Array.isArray(req.body?.images)
+      ? req.body.images.filter(isSafeMediaPath).slice(0, 6)
+      : undefined,
+    packagingType: sanitizeText(req.body?.packagingType, 80) || undefined,
+    boxSize: sanitizeText(req.body?.boxSize, 60) || undefined,
+    assignedProductIds: Array.isArray(req.body?.assignedProductIds)
+      ? req.body.assignedProductIds.filter((x: unknown) => typeof x === 'string').slice(0, 100)
+      : undefined,
+    assignedCategoryIds: Array.isArray(req.body?.assignedCategoryIds)
+      ? req.body.assignedCategoryIds.filter((x: unknown) => typeof x === 'string').slice(0, 50)
+      : undefined,
     active: req.body?.active !== false,
     order: Number.isFinite(Number(req.body?.order))
       ? Math.round(Number(req.body.order))
@@ -3684,6 +4106,23 @@ app.put('/api/admin/gift-boxes/:id', requireSellerAuth, (req, res) => {
           ? String(req.body.imageUrl).trim()
           : undefined
         : cur.imageUrl,
+    images: Array.isArray(req.body?.images)
+      ? req.body.images.filter(isSafeMediaPath).slice(0, 6)
+      : cur.images,
+    packagingType:
+      req.body?.packagingType !== undefined
+        ? sanitizeText(req.body.packagingType, 80) || undefined
+        : cur.packagingType,
+    boxSize:
+      req.body?.boxSize !== undefined
+        ? sanitizeText(req.body.boxSize, 60) || undefined
+        : cur.boxSize,
+    assignedProductIds: Array.isArray(req.body?.assignedProductIds)
+      ? req.body.assignedProductIds.filter((x: unknown) => typeof x === 'string').slice(0, 100)
+      : cur.assignedProductIds,
+    assignedCategoryIds: Array.isArray(req.body?.assignedCategoryIds)
+      ? req.body.assignedCategoryIds.filter((x: unknown) => typeof x === 'string').slice(0, 50)
+      : cur.assignedCategoryIds,
     active: req.body?.active !== undefined ? Boolean(req.body.active) : cur.active,
     order: req.body?.order !== undefined ? Math.round(Number(req.body.order)) : cur.order,
   };

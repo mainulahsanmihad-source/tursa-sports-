@@ -27,7 +27,7 @@ import type {
 import { api } from './lib/api.ts';
 import { testConnection } from './lib/firebase.ts';
 import { isSafeHttpUrl, previewVariantUnitPrice } from './lib/pricing.ts';
-import { applySeoMeta, applyThemeToDocument } from './lib/theme.ts';
+import { applySeoMeta, applyThemeToDocument, type ThemeMode } from './lib/theme.ts';
 import { initTrackingScripts, trackEvent } from './lib/tracking.ts';
 import { Header } from './components/Header.tsx';
 import { Footer } from './components/Footer.tsx';
@@ -54,6 +54,7 @@ import { MobileBottomNav } from './components/MobileBottomNav.tsx';
 import { MobileMoreDrawer } from './components/MobileMoreDrawer.tsx';
 
 const BAG_STORAGE_KEY = 'tursa_sports_order_bag_v1';
+const THEME_MODE_STORAGE_KEY = 'tursa_theme_mode_v1';
 
 const SIMPLE_ROUTES: RouteView[] = [
   'shop',
@@ -79,6 +80,25 @@ export default function App() {
   const [moreOpen, setMoreOpen] = useState(false);
   const [selectedOfferId, setSelectedOfferId] = useState<string | null>(null);
   const [toastMessage, setToastMessage] = useState<string>('');
+  const [themeMode, setThemeMode] = useState<ThemeMode>(() => {
+    try {
+      return localStorage.getItem(THEME_MODE_STORAGE_KEY) === 'day' ? 'day' : 'night';
+    } catch {
+      return 'night';
+    }
+  });
+
+  const handleToggleTheme = useCallback(() => {
+    setThemeMode((prev) => {
+      const next: ThemeMode = prev === 'night' ? 'day' : 'night';
+      try {
+        localStorage.setItem(THEME_MODE_STORAGE_KEY, next);
+      } catch {
+        // Ignore storage errors
+      }
+      return next;
+    });
+  }, []);
 
   const [storeData, setStoreData] = useState<PublicStorePayload>({
     products: INITIAL_PRODUCTS,
@@ -135,12 +155,12 @@ export default function App() {
     testConnection().catch(() => {});
   }, [fetchStore]);
 
-  // Apply CMS design tokens dynamically whenever settings update
+  // Apply CMS design tokens & Night/Day theme mode dynamically whenever settings or mode update
   useEffect(() => {
     if (storeData.settings?.theme) {
-      applyThemeToDocument(storeData.settings.theme);
+      applyThemeToDocument(storeData.settings.theme, undefined, undefined, undefined, themeMode);
     }
-  }, [storeData.settings?.theme]);
+  }, [storeData.settings?.theme, themeMode]);
 
   // Initialize optional third-party analytics pixels only once after live store loads
   useEffect(() => {
@@ -260,8 +280,9 @@ export default function App() {
 
   const activeProduct = useMemo(
     () =>
-      storeData.products.find((p) => p.slug === activeSlug) ||
-      storeData.products[0],
+      activeSlug
+        ? storeData.products.find((p) => p.slug === activeSlug) || null
+        : storeData.products[0] || null,
     [storeData.products, activeSlug],
   );
 
@@ -426,6 +447,8 @@ export default function App() {
         settings={storeData.settings}
         bagCount={bagCount}
         searchQuery={searchQuery}
+        themeMode={themeMode}
+        onToggleTheme={handleToggleTheme}
         onSearchChange={setSearchQuery}
         onNavigate={navigate}
         onNavigateDestination={navigateDestination}
@@ -482,16 +505,35 @@ export default function App() {
             product={activeProduct}
             allProducts={storeData.products}
             giftBoxes={storeData.giftBoxes || []}
+            offers={storeData.offers || []}
             reviews={storeData.reviews}
             settings={storeData.settings}
             onBack={() => navigate('shop')}
             onOpenProduct={(slug) => navigate('product', slug)}
             onAddToBag={(payload) => {
               addItemToBag(payload);
+            }}
+            onBuyNow={(payload) => {
+              addItemToBag(payload);
               setBagOpen(true);
             }}
             onQuickAdd={handleQuickAdd}
           />
+        ) : route === 'product' && !activeProduct ? (
+          <div className="mx-auto max-w-xl px-4 py-24 text-center space-y-4">
+            <h1 className="font-display text-3xl text-[#FAF8F3]">Product Not Found</h1>
+            <p className="text-sm text-[#9C9890]">
+              This item may have been removed or is currently unavailable.
+            </p>
+            <button
+              type="button"
+              data-tursa-btn="shopNow"
+              onClick={() => navigate('shop')}
+              className="inline-flex h-11 items-center justify-center rounded-sm tursa-accent-bg px-6 text-xs font-semibold uppercase tracking-[0.16em]"
+            >
+              Browse All Products
+            </button>
+          </div>
         ) : route === 'offers' ? (
           <OffersView offers={storeData.offers} onClaimOffer={handleSelectOffer} />
         ) : route === 'custom' ? (
@@ -596,6 +638,8 @@ export default function App() {
         settings={storeData.settings}
         categories={storeData.categories}
         route={route}
+        themeMode={themeMode}
+        onToggleTheme={handleToggleTheme}
         onClose={() => setMoreOpen(false)}
         onNavigate={navigate}
         onNavigateDestination={navigateDestination}

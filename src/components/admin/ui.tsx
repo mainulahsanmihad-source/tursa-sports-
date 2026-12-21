@@ -7,11 +7,11 @@ export const inputCls =
 export const textareaCls =
   'w-full rounded-md border border-white/[0.12] bg-[#0B0D0B] px-3 py-2 text-sm text-[#F6F2E9] placeholder-[#68706A] focus:border-[#A8E6C1] focus:outline-none';
 export const btnPrimaryCls =
-  'inline-flex h-9 items-center justify-center gap-1.5 rounded-md bg-[#A8E6C1] px-4 text-xs font-semibold text-[#0A0B0A] transition-colors hover:bg-[#50C878] disabled:opacity-50';
+  'tursa-btn-gold inline-flex min-h-[38px] items-center justify-center gap-1.5 rounded-[8px] px-4 text-[11px] font-semibold uppercase tracking-[0.06em] text-white disabled:cursor-not-allowed disabled:opacity-55';
 export const btnSecondaryCls =
-  'inline-flex h-9 items-center justify-center gap-1.5 rounded-md border border-white/[0.14] bg-[#141714] px-3.5 text-xs font-medium text-[#E4E7E4] transition-colors hover:border-[#A8E6C1]/60 disabled:opacity-50';
+  'inline-flex min-h-[38px] items-center justify-center gap-1.5 rounded-[8px] border border-[#C5A36B]/35 bg-[#161513] px-3.5 text-xs font-medium text-[#F6F2E9] transition-all duration-200 hover:border-[#C5A36B] hover:bg-[#23201B] focus-visible:outline-2 focus-visible:outline-[#D8BB83] disabled:opacity-50';
 export const btnDangerCls =
-  'inline-flex h-8 items-center justify-center gap-1 rounded-md border border-red-500/30 bg-red-950/30 px-2.5 text-xs font-medium text-red-300 hover:bg-red-900/40';
+  'inline-flex min-h-[34px] items-center justify-center gap-1 rounded-[8px] border border-red-500/40 bg-red-950/40 px-2.5 text-xs font-medium text-red-200 transition-colors hover:bg-red-900/55 focus-visible:outline-2 focus-visible:outline-red-400';
 export const cardCls = 'rounded-lg border border-white/[0.08] bg-[#121412] p-5';
 
 export function Field({

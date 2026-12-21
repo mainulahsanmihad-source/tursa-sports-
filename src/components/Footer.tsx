@@ -25,19 +25,20 @@ export function Footer({ settings, infoPages, onNavigate }: FooterProps) {
 
   return (
     <footer
-      className="border-t border-white/[0.08] bg-[#080908] text-[#9C9890] md:pb-0"
+      data-tursa-section="footer"
+      className="border-t border-[#38342F] bg-[#0D0D0D] text-[#AAA49A] md:pb-0"
       style={{ paddingBottom: 'calc(5rem + env(safe-area-inset-bottom, 0px))' }}
     >
-      <div className="mx-auto max-w-[1400px] px-4 py-12 sm:px-6 md:py-14 lg:px-10">
+      <div className="mx-auto max-w-[1440px] px-4 py-14 sm:px-6 md:py-16 lg:px-10">
         <div className="grid grid-cols-1 gap-10 md:grid-cols-12">
           <div className="md:col-span-4">
-            <div className="font-display text-2xl font-medium uppercase tracking-[0.2em] text-[#FAF8F3]">
+            <div className="font-display text-2xl font-medium uppercase tracking-[0.22em] text-[#E9E2D5]">
               {settings.brandName}
             </div>
-            <p className="tursa-eyebrow mt-2 text-[10px]" style={{ color: 'var(--tursa-accent)' }}>
+            <p className="tursa-eyebrow mt-2 text-[10px] text-[#B9A98B]">
               {settings.slogan}
             </p>
-            <p className="mt-4 max-w-sm text-[13px] leading-[1.7] text-[#9C9890]">
+            <p className="mt-4 max-w-sm text-[13px] leading-[1.7] text-[#AAA49A]">
               {settings.footerTagline ||
                 'Affordable, match-grade football jerseys, heritage retro kits, customized university teamwear, and reliable wholesale supply across Bangladesh.'}
             </p>
@@ -171,7 +172,7 @@ export function Footer({ settings, infoPages, onNavigate }: FooterProps) {
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col items-start justify-between gap-4 border-t border-white/[0.06] pt-6 text-xs text-[#7B827D] sm:flex-row sm:items-center">
+        <div className="mt-12 flex flex-col items-start justify-between gap-4 border-t border-[#38342F] pt-6 text-xs text-[#AAA49A] sm:flex-row sm:items-center">
           <p>© {new Date().getFullYear()} {settings.brandName}. All rights reserved.</p>
           <p>{settings.footerBottomNote || 'Inside Dhaka & Nationwide Cash-on-Delivery'}</p>
         </div>

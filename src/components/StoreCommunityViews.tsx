@@ -335,7 +335,8 @@ export function ReviewsView({
           </label>
           <button
             type="submit"
-            className="h-11 w-full tursa-btn-radius tursa-accent-bg text-sm font-semibold"
+            data-tursa-btn="submit"
+            className="tursa-btn-gold h-11 w-full text-xs font-semibold uppercase tracking-[0.1em]"
           >
             Submit Review
           </button>
@@ -417,7 +418,7 @@ export function LocationView({ settings }: { settings: SiteSettings }) {
                 href={mapCfg.mapsUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="flex h-12 w-full items-center justify-center gap-2 tursa-btn-radius tursa-accent-bg text-sm font-semibold"
+                className="tursa-btn-gold flex h-12 w-full items-center justify-center gap-2 text-xs font-semibold uppercase tracking-[0.08em]"
               >
                 <span>Open Directions in Google Maps</span>
                 <ExternalLink className="h-4 w-4" />

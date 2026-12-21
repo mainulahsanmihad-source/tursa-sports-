@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import {
   CheckCircle2,
   ExternalLink,
@@ -24,6 +24,12 @@ export function WholesaleView({
   const minQty = settings.minWholesaleOrderQty || 10;
   const [productId, setProductId] = useState(products[0]?.id || '');
   const [quantity, setQuantity] = useState(minQty);
+
+  useEffect(() => {
+    if ((!productId || !products.some((p) => p.id === productId)) && products[0]?.id) {
+      setProductId(products[0].id);
+    }
+  }, [products, productId]);
   const [deliveryZone, setDeliveryZone] = useState<'inside_dhaka' | 'outside_dhaka'>('inside_dhaka');
   const [deliveryDate, setDeliveryDate] = useState('');
   const [customerName, setCustomerName] = useState('');
@@ -220,7 +226,7 @@ export function WholesaleView({
                 href={confirmation.googleFormUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="flex h-11 items-center justify-center gap-2 rounded-md bg-[#A8E6C1] px-4 text-sm font-semibold text-[#0A0B0A]"
+                className="tursa-btn-gold flex h-11 items-center justify-center gap-2 px-4 text-xs font-semibold uppercase tracking-[0.08em]"
               >
                 <span>Open Pre-Filled Google Form</span>
                 <ExternalLink className="h-4 w-4" />
@@ -229,9 +235,10 @@ export function WholesaleView({
                 href={confirmation.whatsappUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="flex h-11 items-center justify-center gap-2 rounded-md border border-white/[0.16] px-4 text-sm font-semibold text-[#F6F2E9]"
+                data-tursa-btn="whatsapp"
+                className="flex h-11 items-center justify-center gap-2 rounded-lg px-4 text-xs font-semibold uppercase tracking-[0.08em]"
               >
-                <MessageCircle className="h-4 w-4 text-[#A8E6C1]" />
+                <MessageCircle className="h-4 w-4" />
                 <span>Confirm on WhatsApp</span>
               </a>
               <button
@@ -374,7 +381,8 @@ export function WholesaleView({
               <button
                 type="submit"
                 disabled={submitting}
-                className="h-12 w-full rounded-md bg-[#A8E6C1] text-sm font-semibold text-[#0A0B0A] transition-colors hover:bg-[#50C878] disabled:opacity-50"
+                data-tursa-btn="submit"
+                className="tursa-btn-gold h-12 w-full text-xs font-semibold uppercase tracking-[0.1em] disabled:opacity-50"
               >
                 {submitting ? 'Submitting Order...' : 'Submit Wholesale Order'}
               </button>

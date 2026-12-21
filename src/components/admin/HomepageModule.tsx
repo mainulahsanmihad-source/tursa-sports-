@@ -1,7 +1,14 @@
 import { useState } from 'react';
 import { ArrowDown, ArrowUp, Eye, EyeOff, Plus, Trash2 } from 'lucide-react';
-import type { HeroSlide, HomepageSection, HomepageSectionType, SiteSettings } from '../../types.ts';
+import type {
+  HeroSlide,
+  HomepageFeatureCard,
+  HomepageSection,
+  HomepageSectionType,
+  SiteSettings,
+} from '../../types.ts';
 import { api } from '../../lib/api.ts';
+import { INITIAL_FEATURE_CARDS } from '../../data/seed.ts';
 import {
   btnDangerCls,
   btnPrimaryCls,
@@ -50,7 +57,25 @@ export function HomepageModule({
   const [editingSlide, setEditingSlide] = useState<Partial<HeroSlide> | null>(null);
   const [localSections, setLocalSections] = useState<HomepageSection[]>(sections);
   const [slideshow, setSlideshow] = useState(settings.slideshow);
+  const [featureCards, setFeatureCards] = useState<HomepageFeatureCard[]>(() =>
+    Array.isArray(settings.featureCards) && settings.featureCards.length > 0
+      ? settings.featureCards
+      : INITIAL_FEATURE_CARDS,
+  );
   const [busy, setBusy] = useState(false);
+
+  const saveFeatureCards = async () => {
+    setBusy(true);
+    try {
+      await api.saveSettings({ featureCards });
+      await onRefresh();
+      notify('Homepage feature cards saved.');
+    } catch (err) {
+      notify(err instanceof Error ? err.message : 'Could not save feature cards.', true);
+    } finally {
+      setBusy(false);
+    }
+  };
 
   const saveSlideshow = async () => {
     setBusy(true);
@@ -125,7 +150,7 @@ export function HomepageModule({
           <div>
             <h3 className="font-display text-2xl font-medium text-[#F6F2E9]">Hero Slideshow Settings</h3>
             <p className="text-xs text-[#9C9890]">
-              Storefront homepage uses the product-first flow: Announcement → Header → Animated Hero → Shop All Products → Footer.
+              Storefront flow: Announcement → Header → Hero Slider → Trust Strip → Goal Rush Offer Banner → 4 Visual Feature Cards → Shop Catalog → Footer.
             </p>
           </div>
           <button type="button" onClick={saveSlideshow} disabled={busy} className={btnPrimaryCls}>
@@ -553,6 +578,110 @@ export function HomepageModule({
                   />
                 </div>
               )}
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* Homepage 4 Editorial Feature Cards */}
+      <div className={cardCls}>
+        <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 className="font-display text-2xl font-medium text-[#F6F2E9]">
+              Homepage Feature Cards (4)
+            </h3>
+            <p className="text-xs text-[#9C9890]">
+              Upload imagery and edit headings, descriptions, and destinations for Jersey History, Special Edition, Custom Jersey, and Gift Box.
+            </p>
+          </div>
+          <button type="button" onClick={saveFeatureCards} disabled={busy} className={btnPrimaryCls}>
+            Save Feature Cards
+          </button>
+        </div>
+
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+          {featureCards.map((card, idx) => (
+            <div
+              key={card.id}
+              className="space-y-3 rounded-md border border-[#38342F] bg-[#171717] p-4"
+            >
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#B9A98B]">
+                  Card {idx + 1}
+                </span>
+                <label className="inline-flex cursor-pointer items-center gap-2 text-xs text-[#AAA49A]">
+                  <input
+                    type="checkbox"
+                    checked={card.enabled}
+                    onChange={(e) =>
+                      setFeatureCards((prev) =>
+                        prev.map((c, i) => (i === idx ? { ...c, enabled: e.target.checked } : c)),
+                      )
+                    }
+                  />
+                  <span>Visible</span>
+                </label>
+              </div>
+              <Field label="Heading">
+                <input
+                  type="text"
+                  value={card.title}
+                  onChange={(e) =>
+                    setFeatureCards((prev) =>
+                      prev.map((c, i) => (i === idx ? { ...c, title: e.target.value } : c)),
+                    )
+                  }
+                  className={inputCls}
+                />
+              </Field>
+              <Field label="Description">
+                <input
+                  type="text"
+                  value={card.subtitle}
+                  onChange={(e) =>
+                    setFeatureCards((prev) =>
+                      prev.map((c, i) => (i === idx ? { ...c, subtitle: e.target.value } : c)),
+                    )
+                  }
+                  className={inputCls}
+                />
+              </Field>
+              <Field label="Destination Route">
+                <input
+                  type="text"
+                  value={card.destination}
+                  placeholder="#/history"
+                  onChange={(e) =>
+                    setFeatureCards((prev) =>
+                      prev.map((c, i) => (i === idx ? { ...c, destination: e.target.value } : c)),
+                    )
+                  }
+                  className={inputCls}
+                />
+              </Field>
+              <Field label="Card Image URL">
+                <div className="space-y-2">
+                  <input
+                    type="text"
+                    value={card.imageUrl}
+                    onChange={(e) =>
+                      setFeatureCards((prev) =>
+                        prev.map((c, i) => (i === idx ? { ...c, imageUrl: e.target.value } : c)),
+                      )
+                    }
+                    className={inputCls}
+                  />
+                  <MediaUploader
+                    label="Upload Card Image"
+                    onUploaded={(url) =>
+                      setFeatureCards((prev) =>
+                        prev.map((c, i) => (i === idx ? { ...c, imageUrl: url } : c)),
+                      )
+                    }
+                    onError={(msg) => notify(msg, true)}
+                  />
+                </div>
+              </Field>
             </div>
           ))}
         </div>

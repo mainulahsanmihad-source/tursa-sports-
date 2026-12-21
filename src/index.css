@@ -9,25 +9,27 @@
   --font-sans: "Montserrat", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
 
-  --color-pitch-black: var(--tursa-bg, #0a0a0a);
-  --color-pitch-surface: var(--tursa-surface, #121210);
-  --color-pitch-elevated: var(--tursa-elevated, #191816);
-  --color-pitch-volt: var(--tursa-accent, #a8e6c1);
-  --color-pitch-volt-hover: var(--tursa-accent-hover, #50c878);
-  --color-pitch-chalk: var(--tursa-text, #f6f2e9);
-  --color-pitch-stone: var(--tursa-muted, #9c9890);
+  --color-pitch-black: var(--tursa-bg, #0d0d0d);
+  --color-pitch-surface: var(--tursa-surface, #171717);
+  --color-pitch-elevated: var(--tursa-elevated, #202020);
+  --color-pitch-volt: var(--tursa-accent, #b9a98b);
+  --color-pitch-volt-hover: var(--tursa-accent-hover, #e9e2d5);
+  --color-pitch-chalk: var(--tursa-text, #e9e2d5);
+  --color-pitch-stone: var(--tursa-muted, #aaa49a);
 }
 
 :root {
-  --tursa-bg: #0a0a0a;
-  --tursa-surface: #121210;
-  --tursa-elevated: #191816;
-  --tursa-accent: #a8e6c1;
-  --tursa-accent-secondary: #50c878;
-  --tursa-accent-hover: #50c878;
-  --tursa-text: #f6f2e9;
-  --tursa-heading-color: #faf8f3;
-  --tursa-muted: #9c9890;
+  --tursa-bg: #0d0d0d;
+  --tursa-surface: #171717;
+  --tursa-elevated: #202020;
+  --tursa-accent: #b9a98b;
+  --tursa-accent-secondary: #713c42;
+  --tursa-accent-hover: #e9e2d5;
+  --tursa-text: #e9e2d5;
+  --tursa-heading-color: #e9e2d5;
+  --tursa-muted: #aaa49a;
+  --tursa-border: #38342f;
+  --tursa-burgundy: #713c42;
 
   /* Classic luxury fashion editorial font system */
   --tursa-hero-font: "Cormorant Garamond", Georgia, "Times New Roman", serif;
@@ -70,8 +72,18 @@
   --tursa-body-ls: var(--tursa-body-ls-desktop);
   --tursa-eyebrow-transform: uppercase;
 
-  --tursa-radius: 0.1875rem;
-  --tursa-btn-radius: 0.125rem;
+  --tursa-radius: 0.125rem;
+  --tursa-btn-radius: 2px;
+  --tursa-gold-start: #e9e2d5;
+  --tursa-gold-mid: #e9e2d5;
+  --tursa-gold-end: #e9e2d5;
+  --tursa-gold-border: #e9e2d5;
+  --tursa-gold-text: #111111;
+  --tursa-gold-hover-start: #d8cdba;
+  --tursa-gold-hover-end: #d8cdba;
+  --tursa-gold-active: #b9a98b;
+  --tursa-gold-disabled: #4a4640;
+  --tursa-gold-focus: #b9a98b;
   --tursa-section-py: 4.25rem;
   --tursa-heading-scale: 1;
 }
@@ -188,21 +200,40 @@
   background-color: var(--tursa-elevated);
 }
 
-.tursa-accent-bg {
-  background: linear-gradient(
-    135deg,
-    var(--tursa-accent, #a8e6c1) 0%,
-    color-mix(in srgb, var(--tursa-accent, #a8e6c1) 58%, var(--tursa-accent-secondary, #50c878) 42%) 100%
-  );
-  color: #0a0a0a;
-  transition: filter 180ms ease, background 180ms ease, border-color 180ms ease;
+.tursa-accent-bg,
+.tursa-btn-gold {
+  background: var(--tursa-gold-mid, #e9e2d5);
+  color: var(--tursa-gold-text, #111111);
+  border: 1px solid var(--tursa-gold-border, #e9e2d5);
+  border-radius: var(--tursa-gold-radius, 2px);
+  font-family: "Montserrat", var(--tursa-body-font), sans-serif;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  box-shadow: none;
+  transition: background 200ms ease, color 200ms ease, border-color 200ms ease, opacity 200ms ease;
 }
-.tursa-accent-bg:hover {
-  background: linear-gradient(
-    135deg,
-    var(--tursa-accent, #a8e6c1) 0%,
-    var(--tursa-accent-secondary, #50c878) 100%
-  );
+.tursa-accent-bg:hover:not(:disabled),
+.tursa-btn-gold:hover:not(:disabled) {
+  background: var(--tursa-gold-hover-start, #d8cdba);
+  border-color: var(--tursa-gold-focus, #b9a98b);
+}
+.tursa-accent-bg:active:not(:disabled),
+.tursa-btn-gold:active:not(:disabled) {
+  background: var(--tursa-gold-active, #b9a98b);
+}
+.tursa-accent-bg:focus-visible,
+.tursa-btn-gold:focus-visible {
+  outline: 2px solid var(--tursa-gold-focus, #b9a98b);
+  outline-offset: 2px;
+}
+.tursa-accent-bg:disabled,
+.tursa-btn-gold:disabled {
+  background: var(--tursa-gold-disabled, #4a4640);
+  border-color: var(--tursa-gold-disabled, #4a4640);
+  color: #aaa49a;
+  opacity: 0.6;
+  box-shadow: none;
+  cursor: not-allowed;
 }
 
 .tursa-accent-text {
@@ -263,7 +294,20 @@
   animation: tursa-shimmer 1.6s ease-in-out infinite;
 }
 
-/* Clean custom dark scrollbar */
+html[data-tursa-mode="day"] .skeleton-shimmer {
+  background: linear-gradient(90deg, #ece5d8 25%, #f5f1e8 50%, #ece5d8 75%);
+  background-size: 200% 100%;
+}
+
+/* Smooth transition between Night & Day editorial themes */
+html,
+body,
+[data-tursa-section],
+[data-tursa-card] {
+  transition: background-color 240ms ease, color 240ms ease, border-color 240ms ease;
+}
+
+/* Clean custom scrollbar matching active theme */
 ::-webkit-scrollbar {
   width: 8px;
   height: 8px;
@@ -277,6 +321,12 @@
 }
 ::-webkit-scrollbar-thumb:hover {
   background: #443f35;
+}
+html[data-tursa-mode="day"] ::-webkit-scrollbar-thumb {
+  background: #c8beae;
+}
+html[data-tursa-mode="day"] ::-webkit-scrollbar-thumb:hover {
+  background: #a59882;
 }
 
 /* Mobile-first safe-area & touch polish */

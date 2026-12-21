@@ -72,7 +72,8 @@ export function OffersView({ offers, onClaimOffer }: OffersViewProps) {
               const goalRush = offers.find((o) => o.type === 'goal_rush_60');
               if (goalRush) onClaimOffer(goalRush.id);
             }}
-            className="tursa-accent-bg inline-flex h-11 flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-md px-5 text-sm font-semibold sm:flex-none"
+            data-tursa-btn="offerClaim"
+            className="tursa-btn-gold inline-flex h-11 flex-1 items-center justify-center gap-2 whitespace-nowrap px-5 text-xs font-semibold uppercase tracking-[0.08em] sm:flex-none"
           >
             <Timer className="h-4 w-4 shrink-0" />
             <span>{rushSeconds && rushSeconds > 0 ? 'Apply in Bag' : 'Start 60s Sprint'}</span>
@@ -170,7 +171,8 @@ export function OffersView({ offers, onClaimOffer }: OffersViewProps) {
                   type="button"
                   disabled={!live}
                   onClick={() => onClaimOffer(offer.id)}
-                  className="mt-3.5 h-11 w-full rounded-md border border-white/[0.14] bg-[#0E100E] text-xs font-semibold text-[#F6F2E9] transition-colors hover:border-[#A8E6C1] hover:bg-[#A8E6C1] hover:text-[#0A0B0A] active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-40"
+                  data-tursa-btn="offerClaim"
+                  className="tursa-btn-gold mt-3.5 h-11 w-full text-xs font-semibold uppercase tracking-[0.08em] disabled:cursor-not-allowed"
                 >
                   {live ? 'Select Offer & Open Bag' : 'Offer Ended'}
                 </button>

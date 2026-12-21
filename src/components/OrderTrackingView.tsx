@@ -204,7 +204,8 @@ export function OrderTrackingView({ initialTab = 'track' }: OrderTrackingViewPro
             <button
               type="submit"
               disabled={trackLoading}
-              className="h-11 w-full rounded-md bg-[#A8E6C1] text-sm font-semibold text-[#0A0B0A] hover:bg-[#50C878] disabled:opacity-50"
+              data-tursa-btn="submit"
+              className="tursa-btn-gold h-11 w-full text-xs font-semibold uppercase tracking-[0.1em] disabled:opacity-50"
             >
               {trackLoading ? 'Searching...' : 'Check Status'}
             </button>
@@ -439,7 +440,8 @@ export function OrderTrackingView({ initialTab = 'track' }: OrderTrackingViewPro
               <button
                 type="submit"
                 disabled={authLoading}
-                className="h-11 w-full rounded-md bg-[#A8E6C1] text-sm font-semibold text-[#0A0B0A] hover:bg-[#50C878] disabled:opacity-50"
+                data-tursa-btn="login"
+                className="tursa-btn-gold h-11 w-full text-xs font-semibold uppercase tracking-[0.1em] disabled:opacity-50"
               >
                 {authLoading ? 'Please wait...' : authMode === 'login' ? 'Sign In' : 'Create Account'}
               </button>

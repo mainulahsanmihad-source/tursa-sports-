@@ -234,7 +234,7 @@ export function BlogView({
               onClick={() => setSelectedCategory(cat)}
               className={`rounded-md border px-3 py-1.5 text-xs font-medium transition-colors ${
                 selectedCategory === cat
-                  ? 'tursa-accent-bg border-transparent'
+                  ? 'border-[#C5A36B] bg-[linear-gradient(135deg,#D8BB83_0%,#B08D57_50%,#967442_100%)] text-white shadow-sm'
                   : 'border-white/[0.12] bg-[var(--tursa-surface)] text-[#C8CFCB] hover:border-[var(--tursa-accent)]'
               }`}
             >

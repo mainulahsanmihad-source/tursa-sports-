@@ -103,7 +103,8 @@ export function CampaignView({
                   });
                   onClaimOffer(linkedOffer.id);
                 }}
-                className="inline-flex h-11 items-center gap-2 rounded-sm bg-[#A8E6C1] px-6 text-sm font-semibold text-[#0A0B0A] hover:bg-[#50C878]"
+                data-tursa-btn="offerClaim"
+                className="tursa-btn-gold inline-flex h-11 items-center gap-2 px-6 text-xs font-semibold uppercase tracking-[0.08em]"
               >
                 <span>
                   Claim {linkedOffer.title} ({formatOfferDiscountLabel(linkedOffer)})

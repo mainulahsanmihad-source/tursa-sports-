@@ -1,12 +1,15 @@
 import { useState } from 'react';
-import { Menu, Search, ShieldCheck, ShoppingBag, User, X } from 'lucide-react';
+import { Menu, Moon, Search, ShieldCheck, ShoppingBag, Sun, User, X } from 'lucide-react';
 import type { RouteView, SiteSettings } from '../types.ts';
+import type { ThemeMode } from '../lib/theme.ts';
 
 interface HeaderProps {
   route: RouteView;
   settings: SiteSettings;
   bagCount: number;
   searchQuery: string;
+  themeMode: ThemeMode;
+  onToggleTheme: () => void;
   onSearchChange: (q: string) => void;
   onNavigate: (view: RouteView, slug?: string) => void;
   onNavigateDestination: (destination: string) => void;
@@ -19,6 +22,8 @@ export function Header({
   settings,
   bagCount,
   searchQuery,
+  themeMode,
+  onToggleTheme,
   onSearchChange,
   onNavigate,
   onNavigateDestination,
@@ -44,7 +49,8 @@ export function Header({
     <div className="sticky top-0 z-40 w-full">
       {showAnnouncement && (
         <div
-          className="flex h-8 items-center justify-between gap-4 border-b border-white/[0.06] px-4 text-[11px] text-[#C8CFCB] sm:px-6"
+          data-tursa-section="announcement"
+          className="flex h-8 items-center justify-between gap-4 border-b border-[#38342F] px-4 text-[11px] text-[#AAA49A] sm:px-6"
           style={{ backgroundColor: 'var(--tursa-surface)' }}
         >
           <div className="mx-auto truncate text-center font-medium tracking-wide">
@@ -54,7 +60,7 @@ export function Header({
             type="button"
             onClick={() => setBannerDismissed(true)}
             aria-label="Dismiss announcement"
-            className="shrink-0 p-1 text-[#9C9890] transition-colors hover:text-[#F6F2E9]"
+            className="shrink-0 p-1 text-[#AAA49A] transition-colors hover:text-[#E9E2D5]"
           >
             <X className="h-3.5 w-3.5" />
           </button>
@@ -62,7 +68,8 @@ export function Header({
       )}
 
       <header
-        className="border-b border-white/[0.08] backdrop-blur-md"
+        data-tursa-section="header"
+        className="border-b border-[#38342F] backdrop-blur-md"
         style={{ backgroundColor: 'color-mix(in srgb, var(--tursa-bg) 92%, transparent)' }}
       >
         <div className="mx-auto flex h-14 max-w-[1400px] items-center justify-between gap-2 px-3 sm:px-6 md:h-16 md:gap-6 lg:px-10">
@@ -79,7 +86,7 @@ export function Header({
           {/* Zone 2: CMS-managed nav links */}
           <nav
             aria-label="Primary"
-            className="hidden items-center gap-7 text-[11px] font-medium uppercase tracking-[0.16em] md:flex"
+            className="hidden items-center gap-4 text-[10.5px] font-medium uppercase tracking-[0.14em] md:flex lg:gap-7 lg:text-[11px] lg:tracking-[0.16em]"
           >
             {navItems.map((item) => {
               const active = isNavActive(item.destination);
@@ -88,7 +95,7 @@ export function Header({
                   key={item.id}
                   type="button"
                   onClick={() => onNavigateDestination(item.destination)}
-                  className="relative shrink-0 whitespace-nowrap py-1 transition-colors hover:text-[#FAF8F3]"
+                  className="relative shrink-0 whitespace-nowrap py-1 transition-colors hover:text-[#E9E2D5]"
                   style={{ color: active ? 'var(--tursa-heading-color)' : 'var(--tursa-muted)' }}
                 >
                   {item.label}
@@ -107,9 +114,23 @@ export function Header({
           <div className="flex shrink-0 items-center gap-1 sm:gap-2">
             <button
               type="button"
+              onClick={onToggleTheme}
+              aria-label={themeMode === 'night' ? 'Switch to day theme' : 'Switch to night theme'}
+              title={themeMode === 'night' ? 'Day Theme' : 'Night Theme'}
+              className="flex h-11 w-11 items-center justify-center rounded-md text-[#AAA49A] transition-colors hover:bg-white/[0.06] hover:text-[#E9E2D5] md:h-10 md:w-10"
+            >
+              {themeMode === 'night' ? (
+                <Sun className="h-[18px] w-[18px]" strokeWidth={1.75} />
+              ) : (
+                <Moon className="h-[18px] w-[18px]" strokeWidth={1.75} />
+              )}
+            </button>
+
+            <button
+              type="button"
               onClick={() => setSearchOpen((v) => !v)}
               aria-label="Search jerseys"
-              className="flex h-11 w-11 items-center justify-center rounded-md text-[#C8CFCB] transition-colors hover:bg-white/[0.06] hover:text-[#F6F2E9] md:h-10 md:w-10"
+              className="flex h-11 w-11 items-center justify-center rounded-md text-[#AAA49A] transition-colors hover:bg-white/[0.06] hover:text-[#E9E2D5] md:h-10 md:w-10"
             >
               <Search className="h-[19px] w-[19px]" strokeWidth={1.8} />
             </button>
@@ -122,7 +143,7 @@ export function Header({
               className={`hidden h-10 w-10 items-center justify-center rounded-md transition-colors md:flex ${
                 route === 'account' || route === 'track'
                   ? 'bg-white/[0.08] text-[var(--tursa-accent)]'
-                  : 'text-[#C8CFCB] hover:bg-white/[0.06] hover:text-[#F6F2E9]'
+                  : 'text-[#AAA49A] hover:bg-white/[0.06] hover:text-[#E9E2D5]'
               }`}
             >
               <User className="h-[18px] w-[18px]" strokeWidth={1.75} />
@@ -136,7 +157,7 @@ export function Header({
               className={`hidden h-10 w-10 items-center justify-center rounded-md transition-colors md:flex ${
                 route === 'admin'
                   ? 'bg-white/[0.08] text-[var(--tursa-accent)]'
-                  : 'text-[#C8CFCB] hover:bg-white/[0.06] hover:text-[#F6F2E9]'
+                  : 'text-[#AAA49A] hover:bg-white/[0.06] hover:text-[#E9E2D5]'
               }`}
             >
               <ShieldCheck className="h-[18px] w-[18px]" strokeWidth={1.75} />
@@ -146,7 +167,7 @@ export function Header({
               type="button"
               onClick={onOpenBag}
               aria-label={`Open order bag (${bagCount} items)`}
-              className="relative flex h-11 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-md border border-white/[0.12] px-2.5 text-xs font-semibold transition-colors hover:border-[var(--tursa-accent)] md:h-10 md:gap-2 md:px-3"
+              className="relative flex h-11 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-md border border-[#38342F] px-2.5 text-xs font-semibold transition-colors hover:border-[var(--tursa-accent)] md:h-10 md:gap-2 md:px-3"
               style={{ backgroundColor: 'var(--tursa-surface)', color: 'var(--tursa-text)' }}
             >
               <ShoppingBag className="h-[17px] w-[17px]" style={{ color: 'var(--tursa-accent)' }} strokeWidth={1.8} />
@@ -157,7 +178,7 @@ export function Header({
               type="button"
               onClick={onOpenMore}
               aria-label="Open menu"
-              className="flex h-11 w-11 items-center justify-center rounded-md text-[#C8CFCB] hover:bg-white/[0.06] md:hidden"
+              className="flex h-11 w-11 items-center justify-center rounded-md text-[#AAA49A] hover:bg-white/[0.06] md:hidden"
             >
               <Menu className="h-5 w-5" />
             </button>
@@ -166,9 +187,9 @@ export function Header({
 
         {/* Inline search bar */}
         {searchOpen && (
-          <div className="border-t border-white/[0.08]" style={{ backgroundColor: 'var(--tursa-surface)' }}>
+          <div className="border-t border-[#38342F]" style={{ backgroundColor: 'var(--tursa-surface)' }}>
             <div className="mx-auto flex max-w-[1400px] items-center gap-3 px-4 py-3 sm:px-6 lg:px-10">
-              <Search className="h-4 w-4 shrink-0 text-[#9C9890]" />
+              <Search className="h-4 w-4 shrink-0 text-[#AAA49A]" />
               <input
                 type="text"
                 autoFocus
@@ -180,13 +201,13 @@ export function Header({
                   }
                 }}
                 placeholder="Search clubs, nations, SKU, retro years..."
-                className="w-full bg-transparent text-base text-[#F6F2E9] placeholder-[#7B827D] focus:outline-none sm:text-sm"
+                className="w-full bg-transparent text-base text-[#E9E2D5] placeholder-[#AAA49A] focus:outline-none sm:text-sm"
               />
               {searchQuery && (
                 <button
                   type="button"
                   onClick={() => onSearchChange('')}
-                  className="shrink-0 min-h-[36px] px-1.5 text-xs text-[#9C9890] hover:text-[#F6F2E9]"
+                  className="shrink-0 min-h-[36px] px-1.5 text-xs text-[#AAA49A] hover:text-[#E9E2D5]"
                 >
                   Clear
                 </button>

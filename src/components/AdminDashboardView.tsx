@@ -22,6 +22,7 @@ import {
   Menu,
   MessageCircle,
   MessageSquare,
+  MousePointerClick,
   Palette,
   RefreshCw,
   Settings,
@@ -86,6 +87,8 @@ import {
   OrganicSocialManagerModule,
   SocialCalendarModule,
 } from './admin/SocialCommerceModules.tsx';
+import { ColorThemeModule } from './admin/ColorThemeModule.tsx';
+import { ActionButtonModule } from './admin/ActionButtonModule.tsx';
 import { TypographySettingsModule } from './admin/TypographyModule.tsx';
 import { btnSecondaryCls, cardCls } from './admin/ui.tsx';
 
@@ -117,6 +120,8 @@ type AdminTab =
   | 'info_pages'
   | 'maps'
   | 'design'
+  | 'colors'
+  | 'buttons'
   | 'typography'
   | 'seo'
   | 'analytics'
@@ -153,6 +158,8 @@ const NAV_GROUPS: NavGroup[] = [
     items: [
       { id: 'homepage', label: 'Homepage Editor', icon: LayoutTemplate },
       { id: 'design', label: 'Design & Theme', icon: Palette },
+      { id: 'colors', label: 'Colour & Theme', icon: Palette },
+      { id: 'buttons', label: 'Action Buttons', icon: MousePointerClick },
       { id: 'typography', label: 'Typography Settings', icon: Type },
       { id: 'blog', label: 'Blog & Guides', icon: BookOpen },
       { id: 'info_pages', label: 'Website Info', icon: FileText },
@@ -489,7 +496,8 @@ export function AdminDashboardView({ onStoreChanged, onExitAdmin }: AdminDashboa
             <button
               type="submit"
               disabled={authLoading}
-              className="h-11 w-full rounded-md bg-[#A8E6C1] text-sm font-semibold text-[#0A0B0A] transition-colors hover:bg-[#50C878] disabled:opacity-50"
+              data-tursa-btn="login"
+              className="tursa-btn-gold h-11 w-full text-xs font-semibold uppercase tracking-[0.12em] disabled:opacity-50"
             >
               {authLoading
                 ? 'Verifying...'
@@ -722,7 +730,7 @@ export function AdminDashboardView({ onStoreChanged, onExitAdmin }: AdminDashboa
 
       <div className="mt-5 grid grid-cols-1 gap-6 lg:mt-6 lg:grid-cols-12 lg:gap-7">
         {/* Desktop Grouped Sidebar */}
-        <aside className="hidden lg:col-span-3 lg:block xl:col-span-2">
+        <aside data-tursa-admin-sidebar className="hidden lg:col-span-3 lg:block xl:col-span-2 rounded-md p-2">
           <nav className="sticky top-24 space-y-5">
             {NAV_GROUPS.map((grp) => (
               <div key={grp.group}>
@@ -737,6 +745,7 @@ export function AdminDashboardView({ onStoreChanged, onExitAdmin }: AdminDashboa
                       <button
                         key={id}
                         type="button"
+                        data-tursa-admin-nav={active ? 'active' : 'idle'}
                         onClick={() => setTab(id)}
                         className={`flex h-9 w-full items-center justify-between gap-2 rounded-md px-2.5 text-left text-xs font-medium transition-colors ${
                           active
@@ -837,6 +846,8 @@ export function AdminDashboardView({ onStoreChanged, onExitAdmin }: AdminDashboa
                           { id: 'campaigns', label: 'Launch Campaign' },
                           { id: 'orders', label: 'Process Orders' },
                           { id: 'design', label: 'Customize Design' },
+                          { id: 'colors', label: 'Colour & Theme' },
+                          { id: 'buttons', label: 'Action Buttons' },
                           { id: 'maps', label: 'Store Location Map' },
                           { id: 'security', label: 'Audit Logs & Security' },
                         ] as { id: AdminTab; label: string }[]
@@ -1204,6 +1215,24 @@ export function AdminDashboardView({ onStoreChanged, onExitAdmin }: AdminDashboa
               {/* Module 14: Design Customization */}
               {tab === 'design' && (
                 <DesignCustomizationModule
+                  settings={overview.settings}
+                  onRefresh={refreshAll}
+                  notify={notify}
+                />
+              )}
+
+              {/* Module 14a: Global Colour & Theme Customization */}
+              {tab === 'colors' && (
+                <ColorThemeModule
+                  settings={overview.settings}
+                  onRefresh={refreshAll}
+                  notify={notify}
+                />
+              )}
+
+              {/* Module 14a-ii: Action Button Customization */}
+              {tab === 'buttons' && (
+                <ActionButtonModule
                   settings={overview.settings}
                   onRefresh={refreshAll}
                   notify={notify}

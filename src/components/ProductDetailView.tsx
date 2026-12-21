@@ -17,6 +17,7 @@ import {
 import type {
   EditionType,
   GiftBoxDesign,
+  Offer,
   Product,
   Review,
   SiteSettings,
@@ -27,8 +28,11 @@ import { api } from '../lib/api.ts';
 import {
   buildWhatsappUrl,
   formatBDT,
+  formatOfferDiscountLabel,
+  isGiftBoxEligibleForProduct,
   isSafeEmbedSrc,
   isSafeHttpUrl,
+  previewBestAutomaticOffer,
   previewVariantUnitPrice,
 } from '../lib/pricing.ts';
 import { applySeoMeta, setJsonLdSchema } from '../lib/theme.ts';
@@ -40,11 +44,25 @@ interface ProductDetailViewProps {
   product: Product;
   allProducts: Product[];
   giftBoxes: GiftBoxDesign[];
+  offers?: Offer[];
   reviews: Review[];
   settings: SiteSettings;
   onBack: () => void;
   onOpenProduct: (slug: string) => void;
   onAddToBag: (payload: {
+    product: Product;
+    size: SizeType;
+    sleeve: SleeveType;
+    edition: EditionType;
+    giftBox: boolean;
+    giftBoxId?: string;
+    giftBoxName?: string;
+    giftBoxPricePreviewBDT?: number;
+    giftRecipientName?: string;
+    giftNote?: string;
+    quantity: number;
+  }) => void;
+  onBuyNow?: (payload: {
     product: Product;
     size: SizeType;
     sleeve: SleeveType;
@@ -64,13 +82,16 @@ export function ProductDetailView({
   product,
   allProducts,
   giftBoxes,
+  offers = [],
   reviews,
   settings,
   onBack,
   onOpenProduct,
   onAddToBag,
+  onBuyNow,
   onQuickAdd,
 }: ProductDetailViewProps) {
+  const isJersey = product.productType !== 'other';
   const [imageIndex, setImageIndex] = useState(0);
   const [size, setSize] = useState<SizeType>(
     product.availableSizes.includes('L') ? 'L' : product.availableSizes[0] || 'M',
@@ -85,9 +106,13 @@ export function ProductDetailView({
       ? 'BD Premium'
       : product.availableEditions[0] || 'BD Premium',
   );
+  const [customSelections, setCustomSelections] = useState<Record<string, string>>({});
   const activeGiftBoxes = useMemo(
-    () => giftBoxes.filter((g) => g.active && g.stock > 0).sort((a, b) => a.order - b.order),
-    [giftBoxes],
+    () =>
+      giftBoxes
+        .filter((g) => isGiftBoxEligibleForProduct(g, product))
+        .sort((a, b) => a.order - b.order),
+    [giftBoxes, product],
   );
   const [giftBox, setGiftBox] = useState(false);
   const [selectedGiftBoxId, setSelectedGiftBoxId] = useState<string>('');
@@ -115,6 +140,31 @@ export function ProductDetailView({
       activeGiftBoxes.find((g) => g.id === selectedGiftBoxId) || activeGiftBoxes[0] || null,
     [activeGiftBoxes, selectedGiftBoxId],
   );
+
+  // Reset variant & gift state cleanly when navigating to a different product
+  useEffect(() => {
+    setSize(product.availableSizes.includes('L') ? 'L' : product.availableSizes[0] || 'M');
+    setSleeve(
+      product.availableSleeves.includes('Half Sleeve')
+        ? 'Half Sleeve'
+        : product.availableSleeves[0] || 'Half Sleeve',
+    );
+    setEdition(
+      product.availableEditions.includes('BD Premium')
+        ? 'BD Premium'
+        : product.availableEditions[0] || 'BD Premium',
+    );
+    const nextCustom: Record<string, string> = {};
+    for (const grp of product.customOptionGroups || []) {
+      if (grp.values[0]) nextCustom[grp.label] = grp.values[0];
+    }
+    setCustomSelections(nextCustom);
+    setGiftBox(false);
+    setSelectedGiftBoxId('');
+    setGiftRecipientName('');
+    setGiftNote('');
+    setQuantity(1);
+  }, [product.id]);
 
   useEffect(() => {
     setImageIndex(0);
@@ -191,8 +241,21 @@ export function ProductDetailView({
   }, [allProducts, product]);
 
   const giftUnitFee = selectedGiftBox ? selectedGiftBox.priceBDT : settings.giftBoxFeeBDT;
+  const lineSubtotalBDT = unitPrice * quantity;
+  const giftTotalBDT = giftBox ? giftUnitFee * quantity : 0;
+  const autoOfferPreview = useMemo(
+    () => previewBestAutomaticOffer(offers, product, quantity, lineSubtotalBDT),
+    [offers, product, quantity, lineSubtotalBDT],
+  );
+  const autoDiscountBDT = autoOfferPreview.discountBDT;
+  const finalPayablePreview = Math.max(0, lineSubtotalBDT - autoDiscountBDT) + giftTotalBDT;
   const productUrl = typeof window !== 'undefined' ? window.location.href : '';
-  const totalPreview = unitPrice * quantity + (giftBox ? giftUnitFee * quantity : 0);
+  const totalPreview = finalPayablePreview;
+  const variantLabel = isJersey
+    ? `${size} / ${sleeve} / ${edition}`
+    : Object.entries(customSelections)
+        .map(([k, v]) => `${k}: ${v}`)
+        .join(' / ') || size;
   const template =
     settings.whatsappConfig?.productMessageTemplate ||
     'Hello TURSA SPORTS! I want to inquire about {product} ({variant}) priced at {price}. Link: {url}';
@@ -200,7 +263,7 @@ export function ProductDetailView({
     .replace('{product}', `${product.clubOrNation} ${product.name}`)
     .replace(
       '{variant}',
-      `${size} / ${sleeve} / ${edition}${
+      `${variantLabel}${
         giftBox ? ` + Gift Box (${selectedGiftBox?.name || 'Standard'})` : ''
       }`,
     )
@@ -212,32 +275,42 @@ export function ProductDetailView({
     formattedMsg,
   );
 
-  const handleAdd = () => {
-    onAddToBag({
+  const buildCartPayload = () => {
+    const customNote =
+      !isJersey && Object.keys(customSelections).length > 0
+        ? `[Options: ${Object.entries(customSelections)
+            .map(([k, v]) => `${k}=${v}`)
+            .join(', ')}]`
+        : '';
+    const mergedGiftNote = [customNote, giftBox ? giftNote.trim() : ''].filter(Boolean).join(' ');
+    return {
       product,
       size,
-      sleeve,
-      edition,
+      sleeve: isJersey ? sleeve : product.availableSleeves[0] || 'Half Sleeve',
+      edition: isJersey ? edition : product.availableEditions[0] || 'BD Premium',
       giftBox,
       giftBoxId: giftBox ? selectedGiftBox?.id : undefined,
       giftBoxName: giftBox ? selectedGiftBox?.name || 'Gift Box' : undefined,
       giftBoxPricePreviewBDT: giftBox ? giftUnitFee : undefined,
       giftRecipientName: giftBox && giftRecipientName.trim() ? giftRecipientName.trim() : undefined,
-      giftNote: giftBox && giftNote.trim() ? giftNote.trim() : undefined,
+      giftNote: mergedGiftNote || undefined,
       quantity,
-    });
-    trackEvent({
-      type: 'add_to_cart',
-      label: `${product.clubOrNation} ${product.name}`,
-      productId: product.id,
-      valueBDT: totalPreview,
-    });
+    };
+  };
+
+  const handleAdd = () => {
+    onAddToBag(buildCartPayload());
     setAddedFlash(true);
     setTimeout(() => setAddedFlash(false), 1600);
   };
 
   const handleBuyNow = () => {
-    handleAdd();
+    const payload = buildCartPayload();
+    if (onBuyNow) {
+      onBuyNow(payload);
+    } else {
+      onAddToBag(payload);
+    }
   };
 
   const handlePhotoUpload = async (file: File) => {
@@ -426,26 +499,38 @@ export function ProductDetailView({
               <span className="font-mono text-[11px] text-[#747B76]">SKU: {product.sku}</span>
             )}
           </div>
-          <h1 className="font-display mt-2 text-4xl font-medium leading-tight text-[#F6F2E9] sm:text-5xl">
+          <h1 data-tursa-product-name className="font-display mt-2 text-4xl font-medium leading-tight text-[#F6F2E9] sm:text-5xl">
             {product.name}
           </h1>
 
           <div className="mt-4 flex flex-wrap items-baseline gap-3">
-            <span className="font-mono text-3xl font-semibold tabular-nums text-[#F6F2E9]">
-              {formatBDT(unitPrice)}
+            <span
+              data-tursa-price-discounted={autoDiscountBDT > 0 ? 'true' : undefined}
+              className="font-mono text-3xl font-semibold tabular-nums text-[#F6F2E9]"
+            >
+              {formatBDT(autoDiscountBDT > 0 ? Math.max(0, unitPrice - Math.round(autoDiscountBDT / quantity)) : unitPrice)}
             </span>
-            {compareAt && (
-              <span className="font-mono text-base tabular-nums text-[#747B76] line-through">
-                {formatBDT(compareAt)}
+            {(autoDiscountBDT > 0 || compareAt) && (
+              <span data-tursa-price-original className="font-mono text-base tabular-nums text-[#747B76] line-through">
+                {formatBDT(autoDiscountBDT > 0 ? unitPrice : compareAt!)}
+              </span>
+            )}
+            {autoOfferPreview.offer && autoDiscountBDT > 0 && (
+              <span
+                data-tursa-badge="discount"
+                className="rounded px-2 py-0.5 text-[10px] font-semibold uppercase tracking-[0.12em] bg-[#A8E6C1] text-[#0A0A0A]"
+              >
+                {formatOfferDiscountLabel(autoOfferPreview.offer)}
               </span>
             )}
             <span
+              data-tursa-badge={product.stock <= 0 ? 'out-of-stock' : undefined}
               className={`ml-auto text-xs font-medium ${
                 product.stock > 5
                   ? 'text-[var(--tursa-accent)]'
                   : product.stock > 0
                     ? 'text-amber-400'
-                    : 'text-red-400'
+                    : 'rounded px-2 py-0.5 text-red-300 bg-red-950/60'
               }`}
             >
               {product.stock > 0 ? `${product.stock} pcs in stock` : 'Out of stock'}
@@ -456,71 +541,108 @@ export function ProductDetailView({
           <p className="mt-2 text-xs text-[#8C938E]">{product.fabricNotes}</p>
 
           <div className="mt-7 space-y-6 border-t border-white/[0.08] pt-6">
-            <div>
-              <div className="flex items-center justify-between text-xs">
-                <span className="font-semibold uppercase tracking-[0.12em] text-[#D8DDD9]">Edition</span>
-                <span className="text-[#9C9890]">Player Edition +{formatBDT(product.playerEditionSurchargeBDT)}</span>
-              </div>
-              <div className="mt-2.5 grid grid-cols-2 gap-2.5">
-                {product.availableEditions.map((ed) => (
-                  <button
-                    key={ed}
-                    type="button"
-                    onClick={() => setEdition(ed)}
-                    className={`h-11 rounded-md border text-xs font-semibold transition-colors ${
-                      edition === ed
-                        ? 'border-[var(--tursa-accent)] bg-white/[0.06] text-[var(--tursa-accent)]'
-                        : 'border-white/[0.12] bg-[var(--tursa-surface)] text-[#C8CFCB] hover:border-white/[0.3]'
-                    }`}
-                  >
-                    {ed}
-                  </button>
-                ))}
-              </div>
-            </div>
+            {isJersey && (
+              <>
+                <div>
+                  <div className="flex items-center justify-between text-xs">
+                    <span className="font-semibold uppercase tracking-[0.12em] text-[#D8DDD9]">Edition</span>
+                    <span className="text-[#9C9890]">Player Edition +{formatBDT(product.playerEditionSurchargeBDT)}</span>
+                  </div>
+                  <div className="mt-2.5 grid grid-cols-2 gap-2.5">
+                    {product.availableEditions.map((ed) => (
+                      <button
+                        key={ed}
+                        type="button"
+                        data-tursa-size-btn={edition === ed ? 'active' : 'idle'}
+                        onClick={() => setEdition(ed)}
+                        className={`h-11 rounded-md border text-xs font-semibold transition-colors ${
+                          edition === ed
+                            ? 'border-[var(--tursa-accent)] bg-white/[0.06] text-[var(--tursa-accent)]'
+                            : 'border-white/[0.12] bg-[var(--tursa-surface)] text-[#C8CFCB] hover:border-white/[0.3]'
+                        }`}
+                      >
+                        {ed}
+                      </button>
+                    ))}
+                  </div>
+                </div>
 
-            <div>
-              <div className="flex items-center justify-between text-xs">
-                <span className="font-semibold uppercase tracking-[0.12em] text-[#D8DDD9]">Sleeve Length</span>
-                <span className="text-[#9C9890]">Full Sleeve +{formatBDT(product.fullSleeveSurchargeBDT)}</span>
-              </div>
-              <div className="mt-2.5 grid grid-cols-2 gap-2.5">
-                {product.availableSleeves.map((sl) => (
-                  <button
-                    key={sl}
-                    type="button"
-                    onClick={() => setSleeve(sl)}
-                    className={`h-11 rounded-md border text-xs font-semibold transition-colors ${
-                      sleeve === sl
-                        ? 'border-[var(--tursa-accent)] bg-white/[0.06] text-[var(--tursa-accent)]'
-                        : 'border-white/[0.12] bg-[var(--tursa-surface)] text-[#C8CFCB] hover:border-white/[0.3]'
-                    }`}
-                  >
-                    {sl}
-                  </button>
-                ))}
-              </div>
-            </div>
+                <div>
+                  <div className="flex items-center justify-between text-xs">
+                    <span className="font-semibold uppercase tracking-[0.12em] text-[#D8DDD9]">Sleeve Length</span>
+                    <span className="text-[#9C9890]">Full Sleeve +{formatBDT(product.fullSleeveSurchargeBDT)}</span>
+                  </div>
+                  <div className="mt-2.5 grid grid-cols-2 gap-2.5">
+                    {product.availableSleeves.map((sl) => (
+                      <button
+                        key={sl}
+                        type="button"
+                        data-tursa-size-btn={sleeve === sl ? 'active' : 'idle'}
+                        onClick={() => setSleeve(sl)}
+                        className={`h-11 rounded-md border text-xs font-semibold transition-colors ${
+                          sleeve === sl
+                            ? 'border-[var(--tursa-accent)] bg-white/[0.06] text-[var(--tursa-accent)]'
+                            : 'border-white/[0.12] bg-[var(--tursa-surface)] text-[#C8CFCB] hover:border-white/[0.3]'
+                        }`}
+                      >
+                        {sl}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              </>
+            )}
 
-            <div>
-              <span className="block text-xs font-semibold uppercase tracking-[0.12em] text-[#D8DDD9]">Size</span>
-              <div className="mt-2.5 flex flex-wrap gap-2">
-                {product.availableSizes.map((sz) => (
-                  <button
-                    key={sz}
-                    type="button"
-                    onClick={() => setSize(sz)}
-                    className={`h-10 min-w-[52px] rounded-md border font-mono text-xs font-semibold transition-colors ${
-                      size === sz
-                        ? 'tursa-accent-bg border-transparent'
-                        : 'border-white/[0.12] bg-[var(--tursa-surface)] text-[#C8CFCB] hover:border-white/[0.3]'
-                    }`}
-                  >
-                    {sz}
-                  </button>
-                ))}
+            {!isJersey && (product.customOptionGroups || []).map((grp) => (
+              <div key={grp.label}>
+                <span className="block text-xs font-semibold uppercase tracking-[0.12em] text-[#D8DDD9]">
+                  {grp.label}
+                </span>
+                <div className="mt-2.5 flex flex-wrap gap-2">
+                  {grp.values.map((val) => {
+                    const active = customSelections[grp.label] === val;
+                    return (
+                      <button
+                        key={val}
+                        type="button"
+                        data-tursa-size-btn={active ? 'active' : 'idle'}
+                        onClick={() => setCustomSelections((prev) => ({ ...prev, [grp.label]: val }))}
+                        className={`h-10 rounded-md border px-3.5 text-xs font-semibold transition-colors ${
+                          active
+                            ? 'border-[#C5A36B] bg-[linear-gradient(135deg,#D8BB83_0%,#B08D57_50%,#967442_100%)] text-white shadow-sm'
+                            : 'border-white/[0.12] bg-[var(--tursa-surface)] text-[#C8CFCB] hover:border-white/[0.3]'
+                        }`}
+                      >
+                        {val}
+                      </button>
+                    );
+                  })}
+                </div>
               </div>
-            </div>
+            ))}
+
+            {product.availableSizes.length > 0 && (
+              <div>
+                <span className="block text-xs font-semibold uppercase tracking-[0.12em] text-[#D8DDD9]">Size</span>
+                <div className="mt-2.5 flex flex-wrap gap-2">
+                  {product.availableSizes.map((sz) => (
+                    <button
+                      key={sz}
+                      type="button"
+                      data-tursa-size-btn={size === sz ? 'active' : 'idle'}
+                      onClick={() => setSize(sz)}
+                      className={`h-10 min-w-[52px] rounded-md border font-mono text-xs font-semibold transition-colors ${
+                        size === sz
+                          ? 'border-[#C5A36B] bg-[linear-gradient(135deg,#D8BB83_0%,#B08D57_50%,#967442_100%)] text-white shadow-sm'
+                          : 'border-white/[0.12] bg-[var(--tursa-surface)] text-[#C8CFCB] hover:border-white/[0.3]'
+                      }`}
+                    >
+                      {sz}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )}
 
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
               {product.giftBoxEligible !== false && (
@@ -632,10 +754,44 @@ export function ProductDetailView({
               </div>
             )}
 
-            <div className="space-y-3 pt-2">
+            {/* Real-time Price Breakdown */}
+            <div className="rounded-lg border border-white/[0.08] bg-[var(--tursa-surface)] p-3.5 text-xs space-y-1.5">
+              <div className="flex items-center justify-between text-[#9C9890]">
+                <span>Item Price ({quantity} × {formatBDT(unitPrice)})</span>
+                <span className={`font-mono tabular-nums ${autoDiscountBDT > 0 ? 'line-through' : 'text-[#F6F2E9]'}`}>
+                  {formatBDT(lineSubtotalBDT)}
+                </span>
+              </div>
+              {autoOfferPreview.offer && autoDiscountBDT > 0 && (
+                <div className="flex items-center justify-between font-medium" style={{ color: 'var(--tursa-accent)' }}>
+                  <span className="truncate pr-2">
+                    Auto Offer: {autoOfferPreview.offer.title} ({formatOfferDiscountLabel(autoOfferPreview.offer)})
+                  </span>
+                  <span className="font-mono tabular-nums">-{formatBDT(autoDiscountBDT)}</span>
+                </div>
+              )}
+              {giftBox && (
+                <div className="flex items-center justify-between text-[#9C9890]">
+                  <span>Gift Box ({selectedGiftBox?.name || 'Standard'})</span>
+                  <span className="font-mono tabular-nums text-[#F6F2E9]">+{formatBDT(giftTotalBDT)}</span>
+                </div>
+              )}
+              <div className="flex items-center justify-between border-t border-white/[0.08] pt-2 text-sm font-semibold">
+                <span className="text-[#F6F2E9]">Estimated Total</span>
+                <span className="font-mono tabular-nums" style={{ color: 'var(--tursa-accent)' }}>
+                  {formatBDT(finalPayablePreview)}
+                </span>
+              </div>
+              <p className="text-[10px] text-[#7D847F]">
+                Final total &amp; best eligible offer are confirmed at checkout before delivery charges.
+              </p>
+            </div>
+
+            <div className="space-y-3 pt-1">
               <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
                 <button
                   type="button"
+                  data-tursa-btn="addToCart"
                   disabled={product.stock <= 0}
                   onClick={handleAdd}
                   className="flex h-12 items-center justify-center gap-2 tursa-btn-radius border border-white/[0.16] bg-[var(--tursa-surface)] text-sm font-semibold text-[#F6F2E9] transition-colors hover:border-[var(--tursa-accent)] disabled:opacity-40"
@@ -651,6 +807,7 @@ export function ProductDetailView({
                 </button>
                 <button
                   type="button"
+                  data-tursa-btn="buyNow"
                   disabled={product.stock <= 0}
                   onClick={handleBuyNow}
                   className="flex h-12 items-center justify-center gap-2 tursa-btn-radius tursa-accent-bg text-sm font-semibold disabled:opacity-40"
@@ -664,9 +821,10 @@ export function ProductDetailView({
                 href={waHref}
                 target="_blank"
                 rel="noreferrer"
+                data-tursa-btn="whatsapp"
                 className="flex h-11 w-full items-center justify-center gap-2 tursa-btn-radius border border-white/[0.14] bg-[var(--tursa-surface)] text-sm font-medium text-[#F6F2E9] transition-colors hover:border-[var(--tursa-accent)]"
               >
-                <MessageCircle className="h-4 w-4" style={{ color: 'var(--tursa-accent)' }} />
+                <MessageCircle className="h-4 w-4" />
                 <span>WhatsApp Product Inquiry</span>
               </a>
 
@@ -857,7 +1015,8 @@ export function ProductDetailView({
             </label>
             <button
               type="submit"
-              className="h-10 w-full rounded-md bg-[#F6F2E9] text-xs font-semibold text-[#0A0B0A] transition-colors hover:bg-[var(--tursa-accent)]"
+              data-tursa-btn="submit"
+              className="tursa-btn-gold h-11 w-full text-xs font-semibold uppercase tracking-[0.1em]"
             >
               Submit Review
             </button>
@@ -914,7 +1073,8 @@ export function ProductDetailView({
             type="button"
             disabled={product.stock <= 0}
             onClick={handleBuyNow}
-            className="flex min-h-[44px] flex-[1.2] items-center justify-center gap-1 rounded-md tursa-accent-bg px-3 text-xs font-semibold disabled:opacity-40"
+            data-tursa-btn="buyNow"
+            className="tursa-btn-gold flex min-h-[44px] flex-[1.2] items-center justify-center gap-1 px-3 text-xs font-semibold uppercase tracking-[0.06em] disabled:opacity-40"
           >
             <Zap className="h-3.5 w-3.5" />
             <span>{product.stock <= 0 ? 'Sold Out' : 'Buy Now'}</span>

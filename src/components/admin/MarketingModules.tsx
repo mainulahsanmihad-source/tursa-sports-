@@ -131,6 +131,15 @@ export function OfferManagerModule({
             <Field label="Minimum Qty">
               <input type="number" min={1} value={editing.minQty ?? 1} onChange={(e) => setEditing({ ...editing, minQty: Number(e.target.value) })} className={inputCls} />
             </Field>
+            <Field label="Min Order Value (৳)">
+              <input type="number" min={0} value={editing.minOrderValueBDT || ''} onChange={(e) => setEditing({ ...editing, minOrderValueBDT: Number(e.target.value) || undefined })} placeholder="Optional" className={inputCls} />
+            </Field>
+            <Field label="Usage Limit (Orders)">
+              <input type="number" min={0} value={editing.usageLimit || ''} onChange={(e) => setEditing({ ...editing, usageLimit: Number(e.target.value) || undefined })} placeholder="Unlimited" className={inputCls} />
+            </Field>
+            <Field label="Tie-break Priority">
+              <input type="number" value={editing.priority ?? 0} onChange={(e) => setEditing({ ...editing, priority: Number(e.target.value) || 0 })} placeholder="0" className={inputCls} />
+            </Field>
             <Field label="Start Date (Optional)">
               <input type="date" value={editing.startsAt ? editing.startsAt.slice(0, 10) : ''} onChange={(e) => setEditing({ ...editing, startsAt: e.target.value ? new Date(e.target.value).toISOString() : undefined })} className={inputCls} />
             </Field>

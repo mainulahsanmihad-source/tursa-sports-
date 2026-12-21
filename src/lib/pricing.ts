@@ -121,3 +121,74 @@ export function isSafeEmbedSrc(raw: string | undefined | null): boolean {
     return false;
   }
 }
+
+export function isGiftBoxEligibleForProduct(
+  box: {
+    active: boolean;
+    stock: number;
+    assignedProductIds?: string[];
+    assignedCategoryIds?: string[];
+  },
+  product?: { id: string; categoryId?: string } | null,
+): boolean {
+  if (!box.active || box.stock <= 0) return false;
+  if (!product) return true;
+  const hasProdScope = Array.isArray(box.assignedProductIds) && box.assignedProductIds.length > 0;
+  const hasCatScope = Array.isArray(box.assignedCategoryIds) && box.assignedCategoryIds.length > 0;
+  if (!hasProdScope && !hasCatScope) return true;
+  const prodMatch = hasProdScope && box.assignedProductIds!.includes(product.id);
+  const catMatch =
+    hasCatScope && Boolean(product.categoryId) && box.assignedCategoryIds!.includes(product.categoryId!);
+  return prodMatch || catMatch;
+}
+
+export function previewBestAutomaticOffer(
+  offers: Offer[],
+  product: Product,
+  quantity: number,
+  subtotalBDT: number,
+  nowMs = Date.now(),
+): { offer: Offer | null; discountBDT: number } {
+  const autoTypes = new Set(['goal_rush_60', 'couple_goal_15', 'all_kit_10', 'match_special', 'custom_promo']);
+  let bestOffer: Offer | null = null;
+  let bestDiscount = 0;
+  let bestPriority = -Infinity;
+
+  for (const offer of offers) {
+    if (!isOfferLive(offer, nowMs)) continue;
+    if (!autoTypes.has(offer.type)) continue;
+    if (quantity < (offer.minQty || 1)) continue;
+    if ((offer.minOrderValueBDT || 0) > 0 && subtotalBDT < (offer.minOrderValueBDT || 0)) continue;
+    if ((offer.usageLimit || 0) > 0 && (offer.claimsCount || 0) >= (offer.usageLimit || 0)) continue;
+
+    const hasProdScope = Array.isArray(offer.targetProductIds) && offer.targetProductIds.length > 0;
+    const hasCatScope = Array.isArray(offer.targetCategoryIds) && offer.targetCategoryIds.length > 0;
+    if (hasProdScope || hasCatScope) {
+      const prodMatch = hasProdScope && offer.targetProductIds!.includes(product.id);
+      const catMatch =
+        hasCatScope && Boolean(product.categoryId) && offer.targetCategoryIds!.includes(product.categoryId!);
+      if (!prodMatch && !catMatch) continue;
+    }
+
+    let discount = 0;
+    if (offer.discountType === 'fixed' && (offer.flatDiscountBDT || 0) > 0) {
+      discount = Math.min(subtotalBDT, Math.round(offer.flatDiscountBDT || 0));
+    } else if (offer.discountPercent > 0) {
+      discount = Math.round((subtotalBDT * offer.discountPercent) / 100);
+      if ((offer.maxDiscountBDT || 0) > 0) {
+        discount = Math.min(discount, Math.round(offer.maxDiscountBDT!));
+      }
+      discount = Math.min(subtotalBDT, discount);
+    }
+
+    const priority = offer.priority ?? 0;
+    if (discount > bestDiscount || (discount === bestDiscount && discount > 0 && priority > bestPriority)) {
+      bestOffer = offer;
+      bestDiscount = discount;
+      bestPriority = priority;
+    }
+  }
+
+  return { offer: bestOffer, discountBDT: bestDiscount };
+}
+

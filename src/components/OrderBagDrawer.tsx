@@ -202,7 +202,7 @@ export function OrderBagDrawer({
         }
       }}
     >
-      <div className="flex h-full w-full max-w-lg flex-col border-l border-white/[0.1] bg-[#0D0F0D] text-[#F6F2E9] shadow-2xl">
+      <div data-tursa-modal className="flex h-full w-full max-w-lg flex-col border-l border-white/[0.1] bg-[#0D0F0D] text-[#F6F2E9] shadow-2xl">
         <div
           className="flex items-center justify-between border-b border-white/[0.08] px-4 py-3.5 sm:px-6 sm:py-4"
           style={{ paddingTop: 'calc(0.875rem + env(safe-area-inset-top, 0px))' }}
@@ -277,7 +277,8 @@ export function OrderBagDrawer({
                   href={confirmation.whatsappUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="flex h-11 items-center justify-center gap-2 rounded-md tursa-accent-bg px-4 text-sm font-semibold"
+                  data-tursa-btn="whatsapp"
+                  className="flex h-11 items-center justify-center gap-2 rounded-lg px-4 text-xs font-semibold uppercase tracking-[0.08em]"
                 >
                   <MessageCircle className="h-4 w-4" />
                   <span>Confirm via WhatsApp Business</span>
@@ -491,7 +492,7 @@ export function OrderBagDrawer({
                 )}
 
                 {quote?.notes && quote.notes.length > 0 && (
-                  <div className="space-y-1 text-xs" style={{ color: 'var(--tursa-accent)' }}>
+                  <div className="space-y-1 rounded-md border border-amber-500/30 bg-amber-500/10 p-2.5 text-xs text-amber-200">
                     {quote.notes.map((n, idx) => (
                       <p key={idx}>• {n}</p>
                     ))}
@@ -600,36 +601,41 @@ export function OrderBagDrawer({
                 {submitError && <p className="text-xs text-red-400">{submitError}</p>}
               </form>
 
-              <div className="space-y-2 rounded-lg border border-white/[0.08] bg-[#131614] p-4 text-sm">
-                <div className="flex justify-between text-[#9C9890]">
-                  <span>Subtotal</span>
-                  <span className="font-mono tabular-nums text-[#F6F2E9]">
+              <div className="space-y-2 rounded-[2px] border border-[#38342F] bg-[#171717] p-4 text-sm">
+                <div className="flex justify-between text-[#AAA49A]">
+                  <span>Original Price</span>
+                  <span className="font-mono tabular-nums text-[#E9E2D5]">
                     {quoteLoading ? '...' : formatBDT(quote?.subtotalBDT ?? 0)}
                   </span>
                 </div>
                 {quote && quote.giftBoxTotalBDT > 0 && (
-                  <div className="flex justify-between text-[#9C9890]">
+                  <div className="flex justify-between text-[#AAA49A]">
                     <span>Gift Box</span>
-                    <span className="font-mono tabular-nums text-[#F6F2E9]">
+                    <span className="font-mono tabular-nums text-[#E9E2D5]">
                       {formatBDT(quote.giftBoxTotalBDT)}
                     </span>
                   </div>
                 )}
                 {quote && quote.discountBDT > 0 && (
-                  <div className="flex justify-between" style={{ color: 'var(--tursa-accent)' }}>
-                    <span className="truncate pr-2">{quote.appliedOfferTitle}</span>
+                  <div className="flex justify-between text-[#B9A98B]">
+                    <span className="truncate pr-2">
+                      {quote.appliedOfferTitle}
+                      {quote.subtotalBDT > 0
+                        ? ` (${Math.round((quote.discountBDT / quote.subtotalBDT) * 100)}% off)`
+                        : ''}
+                    </span>
                     <span className="font-mono tabular-nums">-{formatBDT(quote.discountBDT)}</span>
                   </div>
                 )}
-                <div className="flex justify-between text-[#9C9890]">
+                <div className="flex justify-between text-[#AAA49A]">
                   <span>Delivery</span>
-                  <span className="font-mono tabular-nums text-[#F6F2E9]">
+                  <span className="font-mono tabular-nums text-[#E9E2D5]">
                     {quote ? formatBDT(quote.deliveryChargeBDT) : '—'}
                   </span>
                 </div>
-                <div className="flex justify-between border-t border-white/[0.08] pt-2 text-base font-semibold">
-                  <span>Total</span>
-                  <span className="font-mono tabular-nums" style={{ color: 'var(--tursa-accent)' }}>
+                <div className="flex justify-between border-t border-[#38342F] pt-2.5 text-base font-semibold text-[#E9E2D5]">
+                  <span>Final Payable</span>
+                  <span className="font-mono tabular-nums text-[#E9E2D5]">
                     {quote ? formatBDT(quote.finalTotalBDT) : '—'}
                   </span>
                 </div>
@@ -646,6 +652,7 @@ export function OrderBagDrawer({
             <button
               type="submit"
               form="bag-checkout-form"
+              data-tursa-btn="orderNow"
               disabled={submitting || quoteLoading || !quote}
               className="flex h-12 w-full items-center justify-center rounded-md tursa-accent-bg text-sm font-semibold disabled:cursor-not-allowed disabled:opacity-50"
             >

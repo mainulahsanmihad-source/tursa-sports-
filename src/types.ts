@@ -68,6 +68,11 @@ export interface GiftBoxDesign {
   priceBDT: number;
   stock: number;
   imageUrl?: string;
+  images?: string[];
+  packagingType?: string;
+  boxSize?: string;
+  assignedProductIds?: string[];
+  assignedCategoryIds?: string[];
   active: boolean;
   order: number;
 }
@@ -287,6 +292,8 @@ export interface Product {
   isHistoryItem?: boolean;
   historyEra?: string;
   historyStory?: string;
+  productType?: 'jersey' | 'other';
+  customOptionGroups?: { label: string; values: string[] }[];
   giftBoxEligible?: boolean;
   relatedProductIds?: string[];
   seoTitle?: string;
@@ -318,6 +325,9 @@ export interface Offer {
   flatDiscountBDT?: number;
   maxDiscountBDT?: number;
   minQty: number;
+  minOrderValueBDT?: number;
+  usageLimit?: number;
+  priority?: number;
   targetProductIds?: string[];
   targetCategoryIds?: string[];
   stackable?: boolean;
@@ -668,6 +678,178 @@ export interface TypographySettings {
   updatedAt?: string;
 }
 
+export interface ButtonColorConfig {
+  bg: string;
+  text: string;
+  border: string;
+  hoverBg: string;
+  hoverText: string;
+  activeBg: string;
+  disabledBg: string;
+  radiusPx: number;
+}
+
+export type ButtonColorKey =
+  | 'shopNow'
+  | 'buyNow'
+  | 'orderNow'
+  | 'addToCart'
+  | 'whatsapp'
+  | 'contact'
+  | 'offerClaim'
+  | 'login'
+  | 'save'
+  | 'edit'
+  | 'delete'
+  | 'publish'
+  | 'update'
+  | 'submit'
+  | 'dashboardAction';
+
+export type GradientDirection = '135deg' | '90deg' | '180deg' | '45deg' | '160deg';
+export type ShadowIntensity = 'none' | 'subtle' | 'medium' | 'strong';
+export type HoverAnimation = 'none' | 'lift' | 'glow';
+export type ButtonWidthMode = 'auto' | 'full' | 'compact';
+
+export interface ButtonStyleConfig {
+  useGradient: boolean;
+  gradientStart: string;
+  gradientMid: string;
+  gradientEnd: string;
+  gradientDirection: GradientDirection;
+  bg: string;
+  text: string;
+  border: string;
+  hoverGradientStart: string;
+  hoverGradientEnd: string;
+  hoverBg: string;
+  hoverText: string;
+  activeBg: string;
+  disabledBg: string;
+  focusColor: string;
+  radiusPx: number;
+  heightPx: number;
+  widthMode: ButtonWidthMode;
+  fontSizePx: number;
+  fontWeight: 500 | 600 | 700;
+  letterSpacingPx: number;
+  uppercase: boolean;
+  shadowIntensity: ShadowIntensity;
+  hoverAnimation: HoverAnimation;
+  transitionMs: number;
+}
+
+export interface ActionButtonSystemSettings {
+  globalPrimary: ButtonStyleConfig;
+  applyGlobalToAllPrimary: boolean;
+  overrides: Partial<Record<ButtonColorKey, Partial<ButtonStyleConfig>>>;
+  updatedAt?: string;
+}
+
+export interface GlobalColorTokens {
+  primaryBrand: string;
+  secondaryBrand: string;
+  accent: string;
+  mainBg: string;
+  secondaryBg: string;
+  cardBg: string;
+  navBg: string;
+  footerBg: string;
+  mainText: string;
+  secondaryText: string;
+  headingText: string;
+  border: string;
+}
+
+export interface SectionColorTokens {
+  heroBg: string;
+  heroText: string;
+  navBg: string;
+  navText: string;
+  promoBannerBg: string;
+  promoBannerText: string;
+  offerSectionBg: string;
+  offerSectionText: string;
+  countdownBg: string;
+  countdownText: string;
+  categoriesBg: string;
+  jerseyCardsBg: string;
+  otherProductsBg: string;
+  giftBoxBg: string;
+  customJerseyBg: string;
+  wholesaleBg: string;
+  reviewsBg: string;
+  aboutBg: string;
+  trustBg: string;
+  contactBg: string;
+  footerBg: string;
+  footerText: string;
+}
+
+export interface ProductOfferColorTokens {
+  productName: string;
+  productDesc: string;
+  originalPrice: string;
+  discountedPrice: string;
+  discountBadgeBg: string;
+  discountBadgeText: string;
+  newArrivalBadgeBg: string;
+  newArrivalBadgeText: string;
+  outOfStockBadgeBg: string;
+  outOfStockBadgeText: string;
+  variantSelectorBg: string;
+  variantSelectorBorder: string;
+  sizeButtonBg: string;
+  sizeButtonActiveBg: string;
+  sizeButtonActiveText: string;
+  giftBoxCardBg: string;
+  offerCardBg: string;
+  countdownBg: string;
+  countdownText: string;
+}
+
+export interface FormColorTokens {
+  inputBg: string;
+  inputText: string;
+  placeholder: string;
+  border: string;
+  focusBorder: string;
+  dropdownBg: string;
+  dropdownText: string;
+  checkboxAccent: string;
+  modalBg: string;
+  successBg: string;
+  successText: string;
+  errorBg: string;
+  errorText: string;
+}
+
+export interface DashboardColorTokens {
+  sidebarBg: string;
+  sidebarText: string;
+  activeMenuBg: string;
+  activeMenuText: string;
+  headerBg: string;
+  cardBg: string;
+  statsCardBg: string;
+  tableHeaderBg: string;
+  tableBg: string;
+  actionButtonBg: string;
+  actionButtonText: string;
+  statusBadgeBg: string;
+  statusBadgeText: string;
+}
+
+export interface ExtendedThemeColors {
+  presetId?: string;
+  global: GlobalColorTokens;
+  buttons: Record<ButtonColorKey, ButtonColorConfig>;
+  sections: SectionColorTokens;
+  productOffer: ProductOfferColorTokens;
+  forms: FormColorTokens;
+  dashboard: DashboardColorTokens;
+}
+
 export interface ThemeConfig {
   bgColor: string;
   surfaceColor: string;
@@ -685,6 +867,8 @@ export interface ThemeConfig {
   sectionSpacing: 'compact' | 'normal' | 'spacious';
   cardLayout: 'standard' | 'minimal' | 'bordered';
   typography?: TypographySettings;
+  palette?: ExtendedThemeColors;
+  actionButtons?: ActionButtonSystemSettings;
 }
 
 export interface WhatsAppConfig {
@@ -815,12 +999,27 @@ export interface SiteSettings {
   slideshow: SlideshowConfig;
   theme: ThemeConfig;
   typographyDraft?: TypographySettings | null;
+  colorDraft?: ExtendedThemeColors | null;
+  actionButtonsDraft?: ActionButtonSystemSettings | null;
   whatsappConfig: WhatsAppConfig;
   mapConfig: MapConfig;
   socialConfig: SocialConfig;
   trackingConfig: TrackingConfig;
   paymentDeliveryConfig: PaymentDeliveryConfig;
   seoConfig: SeoConfig;
+  announcementLoyaltyLabel?: string;
+  announcementLoyaltyDestination?: string;
+  featureCards?: HomepageFeatureCard[];
+}
+
+export interface HomepageFeatureCard {
+  id: string;
+  title: string;
+  subtitle: string;
+  imageUrl: string;
+  destination: string;
+  enabled: boolean;
+  order: number;
 }
 
 export interface PublicStorePayload {

@@ -10,17 +10,20 @@ import {
   LayoutGrid,
   MapPin,
   MessageCircle,
+  Moon,
   Package,
   Phone,
   ShieldCheck,
   Shirt,
   Star,
+  Sun,
   Tag,
   Truck,
   User,
   X,
 } from 'lucide-react';
 import type { Category, RouteView, SiteSettings } from '../types.ts';
+import type { ThemeMode } from '../lib/theme.ts';
 import { buildWhatsappUrl } from '../lib/pricing.ts';
 
 interface MobileMoreDrawerProps {
@@ -28,6 +31,8 @@ interface MobileMoreDrawerProps {
   settings: SiteSettings;
   categories: Category[];
   route: RouteView;
+  themeMode: ThemeMode;
+  onToggleTheme: () => void;
   onClose: () => void;
   onNavigate: (view: RouteView, slug?: string) => void;
   onNavigateDestination: (destination: string) => void;
@@ -39,6 +44,8 @@ export function MobileMoreDrawer({
   settings,
   categories,
   route,
+  themeMode,
+  onToggleTheme,
   onClose,
   onNavigate,
   onNavigateDestination,
@@ -150,6 +157,30 @@ export function MobileMoreDrawer({
 
         {/* Scrollable Content */}
         <div className="flex-1 space-y-5 overflow-y-auto px-3 py-4">
+          {/* Night / Day Appearance Switcher */}
+          <div className="flex items-center justify-between gap-3 rounded-lg border border-white/[0.1] bg-[#141714] px-3 py-2.5">
+            <span className="text-xs font-medium uppercase tracking-[0.14em] text-[#AAA49A]">
+              Appearance
+            </span>
+            <button
+              type="button"
+              onClick={onToggleTheme}
+              className="inline-flex min-h-[36px] items-center gap-2 rounded-md border border-[#38342F] bg-[#0D0D0D] px-3 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#E9E2D5] transition-colors hover:border-[#B9A98B]"
+            >
+              {themeMode === 'night' ? (
+                <>
+                  <Moon className="h-3.5 w-3.5 text-[#B9A98B]" />
+                  <span>Night</span>
+                </>
+              ) : (
+                <>
+                  <Sun className="h-3.5 w-3.5 text-[#B9A98B]" />
+                  <span>Day</span>
+                </>
+              )}
+            </button>
+          </div>
+
           {/* Primary Storefront Links */}
           <div className="space-y-1">
             <p className="px-3 pb-1 text-[10px] font-semibold uppercase tracking-[0.16em] text-[#747B76]">

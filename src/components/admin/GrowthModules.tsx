@@ -149,6 +149,60 @@ export function GiftBoxManagerModule({
               />
             </Field>
           </div>
+          <Field label="Packaging Type">
+            <input
+              value={editing.packagingType || ''}
+              onChange={(e) => setEditing({ ...editing, packagingType: e.target.value })}
+              placeholder="e.g. Magnetic Rigid Box"
+              className={inputCls}
+            />
+          </Field>
+          <Field label="Box Size / Dimensions">
+            <input
+              value={editing.boxSize || ''}
+              onChange={(e) => setEditing({ ...editing, boxSize: e.target.value })}
+              placeholder="e.g. 30 × 24 × 5 cm"
+              className={inputCls}
+            />
+          </Field>
+          <Field
+            label="Assigned Product IDs (optional)"
+            hint="Comma-separated product IDs. Leave blank to allow on all eligible products."
+          >
+            <input
+              value={(editing.assignedProductIds || []).join(', ')}
+              onChange={(e) =>
+                setEditing({
+                  ...editing,
+                  assignedProductIds: e.target.value
+                    .split(',')
+                    .map((s) => s.trim())
+                    .filter(Boolean),
+                })
+              }
+              placeholder="e.g. barca-home-2526, real-madrid-home-2526"
+              className={inputCls}
+            />
+          </Field>
+          <Field
+            label="Assigned Category IDs (optional)"
+            hint="Comma-separated category IDs. Leave blank for all categories."
+          >
+            <input
+              value={(editing.assignedCategoryIds || []).join(', ')}
+              onChange={(e) =>
+                setEditing({
+                  ...editing,
+                  assignedCategoryIds: e.target.value
+                    .split(',')
+                    .map((s) => s.trim())
+                    .filter(Boolean),
+                })
+              }
+              placeholder="e.g. cat-club, cat-retro"
+              className={inputCls}
+            />
+          </Field>
           <div className="sm:col-span-2">
             <Field label="Design Photo">
               <div className="flex flex-wrap gap-2">

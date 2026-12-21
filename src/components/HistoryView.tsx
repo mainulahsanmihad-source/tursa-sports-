@@ -64,8 +64,9 @@ export function HistoryView({ products, onOpenProduct }: HistoryViewProps) {
                 </span>
                 <button
                   type="button"
+                  data-tursa-btn="shopNow"
                   onClick={() => onOpenProduct(item.slug)}
-                  className="inline-flex h-10 items-center gap-2 rounded-md bg-[#A8E6C1] px-5 text-xs font-semibold text-[#0A0B0A] transition-colors hover:bg-[#50C878]"
+                  className="tursa-btn-gold inline-flex h-10 items-center gap-2 px-5 text-xs font-semibold uppercase tracking-[0.08em]"
                 >
                   <span>View Archive Kit</span>
                   <ArrowRight className="h-3.5 w-3.5" />
