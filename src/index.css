@@ -1,0 +1,291 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-editorial: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-display: "Playfair Display", Georgia, "Times New Roman", serif;
+  --font-promo: "Playfair Display", Georgia, "Times New Roman", serif;
+  --font-serif-alt: "Libre Baskerville", Georgia, "Times New Roman", serif;
+  --font-sans: "Montserrat", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --color-pitch-black: var(--tursa-bg, #0a0a0a);
+  --color-pitch-surface: var(--tursa-surface, #121210);
+  --color-pitch-elevated: var(--tursa-elevated, #191816);
+  --color-pitch-volt: var(--tursa-accent, #c5a96a);
+  --color-pitch-volt-hover: var(--tursa-accent-hover, #d4bc82);
+  --color-pitch-chalk: var(--tursa-text, #f6f2e9);
+  --color-pitch-stone: var(--tursa-muted, #9c9890);
+}
+
+:root {
+  --tursa-bg: #0a0a0a;
+  --tursa-surface: #121210;
+  --tursa-elevated: #191816;
+  --tursa-accent: #c5a96a;
+  --tursa-accent-hover: #d4bc82;
+  --tursa-text: #f6f2e9;
+  --tursa-heading-color: #faf8f3;
+  --tursa-muted: #9c9890;
+
+  /* Classic luxury fashion editorial font system */
+  --tursa-hero-font: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --tursa-display-font: "Playfair Display", Georgia, "Times New Roman", serif;
+  --tursa-promo-font: "Playfair Display", Georgia, "Times New Roman", serif;
+  --tursa-alt-serif-font: "Libre Baskerville", Georgia, "Times New Roman", serif;
+  --tursa-body-font: "Montserrat", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  /* Seller-controlled Desktop Typography Tokens */
+  --tursa-hero-size-desktop: 4.5rem;
+  --tursa-section-size-desktop: 2.5rem;
+  --tursa-body-size-desktop: 14.5px;
+  --tursa-heading-weight-desktop: 500;
+  --tursa-body-weight-desktop: 400;
+  --tursa-heading-lh-desktop: 1.04;
+  --tursa-body-lh-desktop: 1.65;
+  --tursa-heading-ls-desktop: -0.015em;
+  --tursa-body-ls-desktop: 0.012em;
+
+  /* Seller-controlled Mobile Typography Tokens */
+  --tursa-hero-size-mobile: 2.5rem;
+  --tursa-section-size-mobile: 1.85rem;
+  --tursa-body-size-mobile: 14px;
+  --tursa-heading-weight-mobile: 500;
+  --tursa-body-weight-mobile: 400;
+  --tursa-heading-lh-mobile: 1.08;
+  --tursa-body-lh-mobile: 1.6;
+  --tursa-heading-ls-mobile: -0.01em;
+  --tursa-body-ls-mobile: 0.008em;
+
+  /* Active viewport values (Desktop default) */
+  --tursa-hero-size: var(--tursa-hero-size-desktop);
+  --tursa-section-size: var(--tursa-section-size-desktop);
+  --tursa-body-size: var(--tursa-body-size-desktop);
+  --tursa-heading-weight: var(--tursa-heading-weight-desktop);
+  --tursa-body-weight: var(--tursa-body-weight-desktop);
+  --tursa-heading-lh: var(--tursa-heading-lh-desktop);
+  --tursa-body-lh: var(--tursa-body-lh-desktop);
+  --tursa-heading-ls: var(--tursa-heading-ls-desktop);
+  --tursa-body-ls: var(--tursa-body-ls-desktop);
+  --tursa-eyebrow-transform: uppercase;
+
+  --tursa-radius: 0.1875rem;
+  --tursa-btn-radius: 0.125rem;
+  --tursa-section-py: 4.25rem;
+  --tursa-heading-scale: 1;
+}
+
+@media (max-width: 767px) {
+  :root {
+    --tursa-hero-size: var(--tursa-hero-size-mobile);
+    --tursa-section-size: var(--tursa-section-size-mobile);
+    --tursa-body-size: var(--tursa-body-size-mobile);
+    --tursa-heading-weight: var(--tursa-heading-weight-mobile);
+    --tursa-body-weight: var(--tursa-body-weight-mobile);
+    --tursa-heading-lh: var(--tursa-heading-lh-mobile);
+    --tursa-body-lh: var(--tursa-body-lh-mobile);
+    --tursa-heading-ls: var(--tursa-heading-ls-mobile);
+    --tursa-body-ls: var(--tursa-body-ls-mobile);
+  }
+}
+
+@layer base {
+  html {
+    background-color: var(--tursa-bg);
+    color: var(--tursa-text);
+    font-family: var(--tursa-body-font);
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: var(--tursa-bg);
+    color: var(--tursa-text);
+    font-family: var(--tursa-body-font);
+    font-weight: var(--tursa-body-weight);
+    font-size: var(--tursa-body-size);
+    line-height: var(--tursa-body-lh);
+    letter-spacing: var(--tursa-body-ls);
+    overflow-x: hidden;
+  }
+
+  h1,
+  .font-editorial {
+    font-family: var(--tursa-hero-font);
+    color: var(--tursa-heading-color);
+    font-weight: var(--tursa-heading-weight);
+    line-height: var(--tursa-heading-lh);
+    letter-spacing: var(--tursa-heading-ls);
+    text-wrap: balance;
+  }
+
+  h2,
+  .font-display,
+  .font-promo {
+    font-family: var(--tursa-display-font);
+    color: var(--tursa-heading-color);
+    font-weight: var(--tursa-heading-weight);
+    letter-spacing: 0.01em;
+    text-wrap: balance;
+  }
+
+  .font-alt-serif {
+    font-family: var(--tursa-alt-serif-font);
+  }
+
+  button,
+  input,
+  select,
+  textarea {
+    font-family: var(--tursa-body-font);
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  button:not(:disabled),
+  a[href],
+  select:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
+.tursa-eyebrow {
+  font-family: var(--tursa-body-font);
+  text-transform: var(--tursa-eyebrow-transform);
+  letter-spacing: 0.24em;
+  font-weight: 500;
+}
+
+.tursa-hero-title {
+  font-family: var(--tursa-hero-font);
+  color: var(--tursa-heading-color);
+  font-size: calc(var(--tursa-hero-size) * var(--tursa-heading-scale, 1));
+  font-weight: var(--tursa-heading-weight);
+  line-height: var(--tursa-heading-lh);
+  letter-spacing: var(--tursa-heading-ls);
+  text-wrap: balance;
+}
+
+.tursa-section-title {
+  font-family: var(--tursa-display-font);
+  color: var(--tursa-heading-color);
+  font-size: calc(var(--tursa-section-size) * var(--tursa-heading-scale, 1));
+  font-weight: var(--tursa-heading-weight);
+  line-height: 1.15;
+  letter-spacing: 0.01em;
+  text-wrap: balance;
+}
+
+.tursa-surface {
+  background-color: var(--tursa-surface);
+}
+
+.tursa-elevated {
+  background-color: var(--tursa-elevated);
+}
+
+.tursa-accent-bg {
+  background-color: var(--tursa-accent);
+  color: #0a0a0a;
+}
+.tursa-accent-bg:hover {
+  background-color: var(--tursa-accent-hover);
+}
+
+.tursa-accent-text {
+  color: var(--tursa-accent);
+}
+
+.tursa-section-pad {
+  padding-top: var(--tursa-section-py);
+  padding-bottom: var(--tursa-section-py);
+}
+
+.tursa-card-radius {
+  border-radius: var(--tursa-radius);
+}
+
+.tursa-btn-radius {
+  border-radius: var(--tursa-btn-radius);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@keyframes tursa-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes tursa-shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.animate-tursa-enter {
+  animation: tursa-fade-up 0.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.skeleton-shimmer {
+  background: linear-gradient(90deg, #121210 25%, #1d1c19 50%, #121210 75%);
+  background-size: 200% 100%;
+  animation: tursa-shimmer 1.6s ease-in-out infinite;
+}
+
+/* Clean custom dark scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--tursa-bg);
+}
+::-webkit-scrollbar-thumb {
+  background: #2b2924;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #443f35;
+}
+
+/* Mobile-first safe-area & touch polish */
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+.pt-safe {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+@media (max-width: 767px) {
+  button,
+  a {
+    -webkit-tap-highlight-color: transparent;
+  }
+}

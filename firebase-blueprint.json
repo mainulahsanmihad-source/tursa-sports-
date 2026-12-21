@@ -1,0 +1,135 @@
+{
+  "entities": {
+    "Product": {
+      "title": "Product",
+      "description": "Football jersey catalog item with strict variant rules and pricing.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "clubOrNation": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "season": { "type": "string", "minLength": 2, "maxLength": 24 },
+        "category": { "type": "string", "enum": ["Club", "National Team", "Retro", "Special Edition"] },
+        "basePriceBDT": { "type": "number" },
+        "wholesalePriceBDT": { "type": "number" },
+        "stock": { "type": "number" },
+        "description": { "type": "string", "maxLength": 1500 },
+        "active": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "clubOrNation", "season", "category", "basePriceBDT", "wholesalePriceBDT", "stock", "active", "updatedAt"]
+    },
+    "Offer": {
+      "title": "Offer",
+      "description": "Promotional campaign or matchday interactive offer configuration.",
+      "type": "object",
+      "properties": {
+        "type": { "type": "string", "enum": ["goal_rush_60", "couple_goal_15", "all_kit_10", "guess_player", "barca_score", "ewu_student"] },
+        "title": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "discountPercent": { "type": "number" },
+        "minQty": { "type": "number" },
+        "active": { "type": "boolean" },
+        "endsAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["type", "title", "discountPercent", "minQty", "active", "endsAt"]
+    },
+    "CustomDesign": {
+      "title": "CustomDesign",
+      "description": "Seller-uploaded custom jersey template available for team orders.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "teamType": { "type": "string", "maxLength": 60 },
+        "description": { "type": "string", "maxLength": 600 },
+        "featured": { "type": "boolean" }
+      },
+      "required": ["title", "teamType", "featured"]
+    },
+    "Review": {
+      "title": "Review",
+      "description": "Customer testimonial linked to products, custom orders, wholesale, or store.",
+      "type": "object",
+      "properties": {
+        "customerName": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "location": { "type": "string", "maxLength": 60 },
+        "scope": { "type": "string", "enum": ["product", "custom", "wholesale", "store"] },
+        "rating": { "type": "number" },
+        "comment": { "type": "string", "minLength": 5, "maxLength": 600 },
+        "approved": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["customerName", "scope", "rating", "comment", "approved", "createdAt"]
+    },
+    "OrderRecord": {
+      "title": "OrderRecord",
+      "description": "Server-validated retail, custom, or wholesale order containing customer PII.",
+      "type": "object",
+      "properties": {
+        "orderNumber": { "type": "string", "pattern": "^TS-[0-9]{4,10}$" },
+        "type": { "type": "string", "enum": ["retail", "custom", "wholesale"] },
+        "customerName": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "phone": { "type": "string", "minLength": 7, "maxLength": 24 },
+        "deliveryZone": { "type": "string", "enum": ["inside_dhaka", "outside_dhaka"] },
+        "address": { "type": "string", "minLength": 4, "maxLength": 300 },
+        "finalTotalBDT": { "type": "number" },
+        "status": { "type": "string", "enum": ["Pending", "Confirmed", "Printing", "Dispatched", "Delivered", "Cancelled"] },
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["orderNumber", "type", "customerName", "phone", "deliveryZone", "address", "finalTotalBDT", "status", "createdAt"]
+    },
+    "SiteSettings": {
+      "title": "SiteSettings",
+      "description": "Storefront configuration, announcement banner, Google Forms links, and shop details.",
+      "type": "object",
+      "properties": {
+        "brandName": { "type": "string", "maxLength": 60 },
+        "slogan": { "type": "string", "maxLength": 120 },
+        "announcementText": { "type": "string", "maxLength": 200 },
+        "whatsappNumber": { "type": "string", "maxLength": 24 },
+        "googleFormBaseUrl": { "type": "string", "maxLength": 300 }
+      },
+      "required": ["brandName", "slogan", "whatsappNumber"]
+    },
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Allowlisted seller administrator document keyed by Firebase Auth UID.",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "maxLength": 160 },
+        "role": { "type": "string", "enum": ["seller_admin"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["email", "role", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/products/{productId}": {
+      "schema": { "$ref": "Product" },
+      "description": "Publicly readable jersey catalog; writes strictly limited to verified seller admins."
+    },
+    "/offers/{offerId}": {
+      "schema": { "$ref": "Offer" },
+      "description": "Publicly readable active offer metadata; writes strictly limited to verified seller admins."
+    },
+    "/customDesigns/{designId}": {
+      "schema": { "$ref": "CustomDesign" },
+      "description": "Seller-curated custom jersey designs visible to shoppers."
+    },
+    "/reviews/{reviewId}": {
+      "schema": { "$ref": "Review" },
+      "description": "Approved customer reviews publicly readable; submissions moderated by seller admins."
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "OrderRecord" },
+      "description": "Customer retail, custom, and wholesale orders with PII isolated to owner or seller admin."
+    },
+    "/settings/{settingId}": {
+      "schema": { "$ref": "SiteSettings" },
+      "description": "Public storefront configuration; writes strictly limited to verified seller admins."
+    },
+    "/admins/{adminUid}": {
+      "schema": { "$ref": "AdminUser" },
+      "description": "Trusted RBAC allowlist; unreadable and unwritable by standard clients."
+    }
+  }
+}

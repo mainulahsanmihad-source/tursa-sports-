@@ -1,0 +1,6 @@
+{
+  "name": "TURSA SPORTS",
+  "description": "THE FABRIC OF FOOTBALL ALLEGIANCE — Authentic football jerseys, customized kits, retro editions, and wholesale sportswear.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

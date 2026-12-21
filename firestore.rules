@@ -1,0 +1,159 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // --- Hardened Global Primitives ---
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerified() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isAdmin() {
+      return isVerified() && exists(/databases/$(database)/documents/admins/$(request.auth.uid));
+    }
+
+    // --- Entity Validation Blueprints ---
+    function isValidProduct(data) {
+      return data.keys().hasAll(['name', 'clubOrNation', 'season', 'category', 'basePriceBDT', 'wholesalePriceBDT', 'stock', 'active', 'updatedAt'])
+        && data.name is string && data.name.size() >= 2 && data.name.size() <= 120
+        && data.clubOrNation is string && data.clubOrNation.size() >= 2 && data.clubOrNation.size() <= 80
+        && data.season is string && data.season.size() >= 2 && data.season.size() <= 24
+        && data.category in ['Club', 'National Team', 'Retro', 'Special Edition']
+        && data.basePriceBDT is number && data.basePriceBDT > 0 && data.basePriceBDT <= 50000
+        && data.wholesalePriceBDT is number && data.wholesalePriceBDT > 0 && data.wholesalePriceBDT <= 50000
+        && data.stock is number && data.stock >= 0 && data.stock <= 100000
+        && data.active is bool
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidOffer(data) {
+      return data.keys().hasAll(['type', 'title', 'discountPercent', 'minQty', 'active', 'endsAt'])
+        && data.type in ['goal_rush_60', 'couple_goal_15', 'all_kit_10', 'guess_player', 'barca_score', 'ewu_student']
+        && data.title is string && data.title.size() >= 2 && data.title.size() <= 100
+        && data.discountPercent is number && data.discountPercent >= 0 && data.discountPercent <= 70
+        && data.minQty is number && data.minQty >= 1 && data.minQty <= 100
+        && data.active is bool
+        && data.endsAt is timestamp;
+    }
+
+    function isValidCustomDesign(data) {
+      return data.keys().hasAll(['title', 'teamType', 'featured'])
+        && data.title is string && data.title.size() >= 2 && data.title.size() <= 100
+        && data.teamType is string && data.teamType.size() <= 60
+        && data.featured is bool;
+    }
+
+    function isValidReview(data) {
+      return data.keys().hasAll(['customerName', 'scope', 'rating', 'comment', 'approved', 'createdAt'])
+        && data.keys().hasOnly(['customerName', 'location', 'productId', 'scope', 'rating', 'comment', 'verifiedPurchase', 'approved', 'createdAt'])
+        && data.customerName is string && data.customerName.size() >= 2 && data.customerName.size() <= 80
+        && data.scope in ['product', 'custom', 'wholesale', 'store']
+        && data.rating is number && data.rating >= 1 && data.rating <= 5
+        && data.comment is string && data.comment.size() >= 5 && data.comment.size() <= 600
+        && data.approved is bool
+        && data.createdAt is timestamp;
+    }
+
+    function isValidOrder(data) {
+      return data.keys().hasAll(['orderNumber', 'type', 'customerName', 'phone', 'deliveryZone', 'address', 'finalTotalBDT', 'status', 'createdAt'])
+        && data.orderNumber is string && data.orderNumber.matches('^TS-[0-9]{4,10}$')
+        && data.type in ['retail', 'custom', 'wholesale']
+        && data.customerName is string && data.customerName.size() >= 2 && data.customerName.size() <= 100
+        && data.phone is string && data.phone.size() >= 7 && data.phone.size() <= 24
+        && data.deliveryZone in ['inside_dhaka', 'outside_dhaka']
+        && data.address is string && data.address.size() >= 4 && data.address.size() <= 300
+        && data.finalTotalBDT is number && data.finalTotalBDT >= 0 && data.finalTotalBDT <= 5000000
+        && data.status in ['Pending', 'Confirmed', 'Printing', 'Dispatched', 'Delivered', 'Cancelled']
+        && data.createdAt is timestamp;
+    }
+
+    // --- Public Catalog Collections (Admin-Write Only) ---
+    match /products/{productId} {
+      allow get: if isValidId(productId) && (existing().active == true || isAdmin());
+      allow list: if resource.data.active == true || isAdmin();
+      allow create: if isAdmin() && isValidId(productId) && isValidProduct(incoming()) && incoming().updatedAt == request.time;
+      allow update: if isAdmin() && isValidId(productId) && isValidProduct(incoming()) && incoming().updatedAt == request.time;
+      allow delete: if isAdmin() && isValidId(productId);
+    }
+
+    match /offers/{offerId} {
+      allow get: if isValidId(offerId);
+      allow list: if resource.data.active == true || isAdmin();
+      allow create: if isAdmin() && isValidId(offerId) && isValidOffer(incoming());
+      allow update: if isAdmin() && isValidId(offerId) && isValidOffer(incoming());
+      allow delete: if isAdmin() && isValidId(offerId);
+    }
+
+    match /customDesigns/{designId} {
+      allow get: if isValidId(designId);
+      allow list: if true;
+      allow create: if isAdmin() && isValidId(designId) && isValidCustomDesign(incoming());
+      allow update: if isAdmin() && isValidId(designId) && isValidCustomDesign(incoming());
+      allow delete: if isAdmin() && isValidId(designId);
+    }
+
+    match /reviews/{reviewId} {
+      allow get: if isValidId(reviewId) && (existing().approved == true || isAdmin());
+      allow list: if resource.data.approved == true || isAdmin();
+      // Shoppers may submit unapproved reviews only; approval requires seller admin
+      allow create: if isValidId(reviewId)
+        && isValidReview(incoming())
+        && incoming().approved == false
+        && incoming().createdAt == request.time;
+      allow update: if isAdmin() && isValidId(reviewId) && isValidReview(incoming())
+        && incoming().createdAt == existing().createdAt;
+      allow delete: if isAdmin() && isValidId(reviewId);
+    }
+
+    match /settings/{settingId} {
+      allow get: if isValidId(settingId) && settingId == 'storefront';
+      allow create, update: if isAdmin() && isValidId(settingId) && settingId == 'storefront';
+      allow delete: if false;
+    }
+
+    // --- Orders (PII Protected: Owner or Verified Admin Only) ---
+    match /orders/{orderId} {
+      allow get: if isValidId(orderId) && (
+        isAdmin() || (isSignedIn() && existing().ownerId == request.auth.uid)
+      );
+      allow list: if isAdmin() || (isSignedIn() && resource.data.ownerId == request.auth.uid);
+      // Direct client order writes are restricted to server-validated API or verified owner creating Pending order
+      allow create: if isValidId(orderId)
+        && isVerified()
+        && isValidOrder(incoming())
+        && incoming().ownerId == request.auth.uid
+        && incoming().status == 'Pending'
+        && incoming().createdAt == request.time;
+      allow update: if isAdmin()
+        && isValidId(orderId)
+        && isValidOrder(incoming())
+        && incoming().createdAt == existing().createdAt;
+      allow delete: if isAdmin() && isValidId(orderId);
+    }
+
+    // --- Trusted RBAC Allowlist ---
+    match /admins/{adminUid} {
+      allow get: if isVerified() && request.auth.uid == adminUid;
+      allow list, create, update, delete: if false;
+    }
+  }
+}
