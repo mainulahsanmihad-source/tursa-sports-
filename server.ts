@@ -364,17 +364,27 @@ function mergeSettings(saved: Partial<SiteSettings> | undefined): SiteSettings {
       ...(s.slideshow || {}),
     },
     theme: (() => {
+      const upperAccent = String(s.theme?.accentColor || '').toUpperCase();
       const legacyUntouched =
         s.theme &&
         s.theme.displayFont === 'Barlow Condensed' &&
-        String(s.theme.accentColor || '').toUpperCase() === '#B4F143' &&
+        upperAccent === '#B4F143' &&
         !s.theme.typography;
       if (legacyUntouched) {
         return structuredClone(INITIAL_SETTINGS.theme);
       }
+      const isOldDefaultGold =
+        upperAccent === '#C5A96A' &&
+        String(s.theme?.accentHoverColor || '').toUpperCase() === '#D4BC82';
       return {
         ...INITIAL_SETTINGS.theme,
         ...(s.theme || {}),
+        ...(isOldDefaultGold
+          ? {
+              accentColor: INITIAL_SETTINGS.theme.accentColor,
+              accentHoverColor: INITIAL_SETTINGS.theme.accentHoverColor,
+            }
+          : {}),
         typography: s.theme?.typography
           ? sanitizeTypographySettings(s.theme.typography, INITIAL_SETTINGS.theme.typography!)
           : structuredClone(INITIAL_SETTINGS.theme.typography!),

@@ -653,7 +653,7 @@ export default function App() {
       {toastMessage && (
         <div
           role="status"
-          className="fixed bottom-[calc(4.75rem+env(safe-area-inset-bottom,0px))] left-3 right-3 z-50 rounded-md border border-[#C5A96A]/40 bg-[#121512] px-4 py-2.5 text-center text-xs font-medium text-[#F6F2E9] shadow-xl md:bottom-5 md:left-5 md:right-auto md:text-left"
+          className="fixed bottom-[calc(4.75rem+env(safe-area-inset-bottom,0px))] left-3 right-3 z-50 rounded-md border border-[#A8E6C1]/40 bg-[#121512] px-4 py-2.5 text-center text-xs font-medium text-[#F6F2E9] shadow-xl md:bottom-5 md:left-5 md:right-auto md:text-left"
         >
           {toastMessage}
         </div>

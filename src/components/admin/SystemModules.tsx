@@ -296,7 +296,7 @@ export function AnalyticsModule({
           ].map(([label, value]) => (
             <div key={String(label)} className="rounded-md border border-white/[0.08] bg-[#0D0F0D] p-3.5">
               <p className="text-[11px] text-[#9C9890]">{label}</p>
-              <p className="mt-1 font-mono text-2xl font-semibold text-[#C5A96A]">{value}</p>
+              <p className="mt-1 font-mono text-2xl font-semibold text-[#A8E6C1]">{value}</p>
             </div>
           ))}
         </div>
@@ -350,7 +350,7 @@ export function AnalyticsModule({
             {analytics.topViewedProducts.map((p) => (
               <div key={p.productId} className="flex justify-between rounded bg-[#0D0F0D] px-3 py-2">
                 <span className="text-[#D8DDD9]">{p.name}</span>
-                <span className="font-mono text-[#C5A96A]">{p.views} views</span>
+                <span className="font-mono text-[#A8E6C1]">{p.views} views</span>
               </div>
             ))}
           </div>
@@ -545,7 +545,7 @@ export function SecuritySettingsModule({
       <div className={cardCls}>
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <div className="flex items-center gap-2 text-[#C5A96A]">
+            <div className="flex items-center gap-2 text-[#A8E6C1]">
               <Shield className="h-4 w-4" />
               <h3 className="font-display text-2xl font-medium text-[#F6F2E9]">Seller Access &amp; Passcode</h3>
             </div>
@@ -566,7 +566,7 @@ export function SecuritySettingsModule({
 
         {envManaged ? (
           <p className="mt-4 rounded-md border border-white/[0.1] bg-[#0D0F0D] p-3 text-xs text-[#D8DDD9]">
-            Passcode is managed externally via the <span className="font-mono text-[#C5A96A]">ADMIN_PASSCODE</span> environment variable.
+            Passcode is managed externally via the <span className="font-mono text-[#A8E6C1]">ADMIN_PASSCODE</span> environment variable.
           </p>
         ) : (
           <form
@@ -624,7 +624,7 @@ export function SecuritySettingsModule({
                 <tr key={l.id}>
                   <td
                     className={`py-2 pr-3 font-mono text-[11px] font-semibold ${
-                      l.action.includes('FAIL') ? 'text-red-400' : 'text-[#C5A96A]'
+                      l.action.includes('FAIL') ? 'text-red-400' : 'text-[#A8E6C1]'
                     }`}
                   >
                     {l.action}
@@ -654,7 +654,7 @@ export function SecuritySettingsModule({
           {auditLogs.map((l) => (
             <div key={l.id} className="flex flex-wrap items-center justify-between gap-2 rounded bg-[#0D0F0D] px-3 py-2">
               <div>
-                <span className="font-mono text-[11px] font-semibold text-[#C5A96A]">{l.action}</span>{' '}
+                <span className="font-mono text-[11px] font-semibold text-[#A8E6C1]">{l.action}</span>{' '}
                 <span className="text-[#D8DDD9]">{l.summary}</span>
               </div>
               <span className="font-mono text-[10px] text-[#747B76]">
@@ -795,7 +795,7 @@ export function WebsiteSettingsModule({
                     headerNav: form.headerNav.map((x, i) => (i === idx ? { ...x, enabled: e.target.checked } : x)),
                   })
                 }
-                className="accent-[#C5A96A]"
+                className="accent-[#A8E6C1]"
               />
               Show
             </label>

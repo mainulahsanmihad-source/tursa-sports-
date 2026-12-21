@@ -579,7 +579,7 @@ export function ProductCatalogSection({
                 setDiscountedOnly(e.target.checked);
                 setVisibleCount(PAGE_SIZE);
               }}
-              className="accent-[#C5A96A]"
+              className="accent-[#A8E6C1]"
             />
             <span>Discounted Products Only</span>
           </label>
@@ -591,7 +591,7 @@ export function ProductCatalogSection({
                 setGiftBoxOnly(e.target.checked);
                 setVisibleCount(PAGE_SIZE);
               }}
-              className="accent-[#C5A96A]"
+              className="accent-[#A8E6C1]"
             />
             <span>Gift Box Available</span>
           </label>
@@ -692,7 +692,7 @@ export function ProductCatalogSection({
                   setSelectedEditions((prev) => toggleInArray(prev, ed));
                   setVisibleCount(PAGE_SIZE);
                 }}
-                className="accent-[#C5A96A]"
+                className="accent-[#A8E6C1]"
               />
               <span>{ed}</span>
             </label>
@@ -712,7 +712,7 @@ export function ProductCatalogSection({
                   setSelectedSleeves((prev) => toggleInArray(prev, sl));
                   setVisibleCount(PAGE_SIZE);
                 }}
-                className="accent-[#C5A96A]"
+                className="accent-[#A8E6C1]"
               />
               <span>{sl}</span>
             </label>
@@ -733,7 +733,7 @@ export function ProductCatalogSection({
                     setSelectedClubs((prev) => toggleInArray(prev, club));
                     setVisibleCount(PAGE_SIZE);
                   }}
-                  className="accent-[#C5A96A]"
+                  className="accent-[#A8E6C1]"
                 />
                 <span className="truncate">{club}</span>
               </label>
@@ -755,7 +755,7 @@ export function ProductCatalogSection({
                     setSelectedNations((prev) => toggleInArray(prev, nat));
                     setVisibleCount(PAGE_SIZE);
                   }}
-                  className="accent-[#C5A96A]"
+                  className="accent-[#A8E6C1]"
                 />
                 <span className="truncate">{nat}</span>
               </label>
@@ -776,7 +776,7 @@ export function ProductCatalogSection({
                     type="checkbox"
                     checked={picked.includes(val)}
                     onChange={() => toggleCustomAttr(attr.key, val)}
-                    className="accent-[#C5A96A]"
+                    className="accent-[#A8E6C1]"
                   />
                   <span>{val}</span>
                 </label>

@@ -318,7 +318,7 @@ export function HomeView({
               <div
                 className="mt-5 inline-flex w-fit items-center border px-0 py-0"
                 style={{
-                  borderColor: 'color-mix(in srgb, var(--tursa-accent) 42%, transparent)',
+                  borderColor: 'color-mix(in srgb, var(--tursa-accent-secondary, #50C878) 42%, transparent)',
                   backgroundColor: 'color-mix(in srgb, var(--tursa-surface) 88%, transparent)',
                 }}
                 aria-label="Offer countdown"
@@ -395,10 +395,10 @@ export function HomeView({
                       aria-selected={isActive}
                       aria-current={isActive ? 'true' : undefined}
                       onClick={() => setHeroIndex(idx)}
-                      className={`inline-flex min-h-[40px] min-w-[32px] items-center justify-center px-1 pb-2 pt-1 font-promo text-[12px] leading-none tabular-nums tracking-[0.12em] transition-colors duration-300 focus:outline-none focus-visible:ring-1 focus-visible:ring-[#F5F2EC] sm:min-h-[32px] ${
+                      className={`inline-flex min-h-[40px] min-w-[32px] items-center justify-center px-1 pb-2 pt-1 font-promo text-[12px] leading-none tabular-nums tracking-[0.12em] transition-colors duration-300 focus:outline-none focus-visible:ring-1 focus-visible:ring-[#A8E6C1] sm:min-h-[32px] ${
                         isActive
-                          ? 'font-medium text-[#F5F2EC]'
-                          : 'font-normal text-[#777777] hover:text-[#F5F2EC]'
+                          ? 'font-medium text-[#A8E6C1]'
+                          : 'font-normal text-[#777777] hover:text-[#F6F2E9]'
                       }`}
                       aria-label={`Show slide ${idx + 1}: ${s.title}`}
                     >
@@ -408,8 +408,9 @@ export function HomeView({
                 })}
                 <span
                   aria-hidden="true"
-                  className="pointer-events-none absolute left-0 top-0 h-[2px] bg-[#B32632] transition-[transform,width,opacity] duration-300 ease-out"
+                  className="pointer-events-none absolute left-0 top-0 h-[2px] transition-[transform,width,opacity] duration-300 ease-out"
                   style={{
+                    background: 'linear-gradient(90deg, var(--tursa-accent, #A8E6C1), var(--tursa-accent-secondary, #50C878))',
                     width: `${indicatorLine.width}px`,
                     transform: `translate3d(${indicatorLine.left}px, ${indicatorLine.top}px, 0)`,
                     opacity: indicatorLine.ready ? 1 : 0,

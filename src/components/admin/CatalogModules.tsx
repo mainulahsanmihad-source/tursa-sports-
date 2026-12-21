@@ -105,8 +105,8 @@ export function ProductManagerModule({
         </div>
 
         {editing && (
-          <form onSubmit={handleSave} className="mb-6 space-y-4 rounded-lg border border-[#C5A96A]/30 bg-[#0D0F0D] p-5">
-            <h4 className="text-sm font-semibold text-[#C5A96A]">
+          <form onSubmit={handleSave} className="mb-6 space-y-4 rounded-lg border border-[#A8E6C1]/30 bg-[#0D0F0D] p-5">
+            <h4 className="text-sm font-semibold text-[#A8E6C1]">
               {editing.id ? `Edit: ${editing.clubOrNation} ${editing.name}` : 'New Jersey Product'}
             </h4>
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
@@ -305,7 +305,7 @@ export function ProductManagerModule({
                             const next = checked ? cur.filter((x) => x !== sz) : [...cur, sz];
                             setEditing({ ...editing, availableSizes: next.length ? next : [sz] });
                           }}
-                          className="accent-[#C5A96A]"
+                          className="accent-[#A8E6C1]"
                         />
                         <span>{sz}</span>
                       </label>
@@ -328,7 +328,7 @@ export function ProductManagerModule({
                             const next = checked ? cur.filter((x) => x !== sl) : [...cur, sl];
                             setEditing({ ...editing, availableSleeves: next.length ? next : [sl] });
                           }}
-                          className="accent-[#C5A96A]"
+                          className="accent-[#A8E6C1]"
                         />
                         <span>{sl}</span>
                       </label>
@@ -351,7 +351,7 @@ export function ProductManagerModule({
                             const next = checked ? cur.filter((x) => x !== ed) : [...cur, ed];
                             setEditing({ ...editing, availableEditions: next.length ? next : [ed] });
                           }}
-                          className="accent-[#C5A96A]"
+                          className="accent-[#A8E6C1]"
                         />
                         <span>{ed}</span>
                       </label>
@@ -364,7 +364,7 @@ export function ProductManagerModule({
             {/* Seller-defined custom filter attributes */}
             {filterAttributes.length > 0 && (
               <div className="space-y-2.5 rounded-md border border-white/[0.08] bg-[#121512] p-3.5 text-xs text-[#C8CFCB]">
-                <p className="text-[11px] font-semibold uppercase tracking-wider text-[#C5A96A]">
+                <p className="text-[11px] font-semibold uppercase tracking-wider text-[#A8E6C1]">
                   Custom Filter Attributes
                 </p>
                 <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
@@ -390,7 +390,7 @@ export function ProductManagerModule({
                                     else delete nextMap[attr.key];
                                     setEditing({ ...editing, customAttributes: nextMap });
                                   }}
-                                  className="accent-[#C5A96A]"
+                                  className="accent-[#A8E6C1]"
                                 />
                                 <span>{val}</span>
                               </label>
@@ -510,7 +510,7 @@ export function ProductManagerModule({
                     <span className="text-[#747B76]"> / {formatBDT(p.wholesalePriceBDT)}</span>
                   </td>
                   <td className="py-3 pr-3 font-mono tabular-nums">
-                    <span className={p.stock <= 5 ? 'text-amber-400' : 'text-[#C5A96A]'}>{p.stock}</span>
+                    <span className={p.stock <= 5 ? 'text-amber-400' : 'text-[#A8E6C1]'}>{p.stock}</span>
                   </td>
                   <td className="py-3 pr-3">{p.active ? 'Published' : 'Draft'}</td>
                   <td className="py-3 text-right">
@@ -522,7 +522,7 @@ export function ProductManagerModule({
                           className={btnSecondaryCls}
                           title="Promote this product in Meta Ads"
                         >
-                          <Megaphone className="h-3.5 w-3.5 text-[#C5A96A]" />
+                          <Megaphone className="h-3.5 w-3.5 text-[#A8E6C1]" />
                         </button>
                       )}
                       <button type="button" onClick={() => setEditing(p)} className={btnSecondaryCls}>Edit</button>
@@ -585,7 +585,7 @@ export function ProductManagerModule({
               await onRefresh();
               notify('Custom design template saved.');
             }}
-            className="mb-4 grid grid-cols-1 gap-3 rounded-lg border border-[#C5A96A]/30 bg-[#0D0F0D] p-4 sm:grid-cols-2"
+            className="mb-4 grid grid-cols-1 gap-3 rounded-lg border border-[#A8E6C1]/30 bg-[#0D0F0D] p-4 sm:grid-cols-2"
           >
             <Field label="Title *">
               <input required value={editingDesign.title || ''} onChange={(e) => setEditingDesign({ ...editingDesign, title: e.target.value })} className={inputCls} />
@@ -686,7 +686,7 @@ export function CategoryManagerModule({
               notify(err instanceof Error ? err.message : 'Save failed.', true);
             }
           }}
-          className="mb-5 grid grid-cols-1 gap-3 rounded-lg border border-[#C5A96A]/30 bg-[#0D0F0D] p-4 sm:grid-cols-2"
+          className="mb-5 grid grid-cols-1 gap-3 rounded-lg border border-[#A8E6C1]/30 bg-[#0D0F0D] p-4 sm:grid-cols-2"
         >
           <Field label="Name *">
             <input required value={editing.name || ''} onChange={(e) => setEditing({ ...editing, name: e.target.value })} className={inputCls} />
@@ -889,7 +889,7 @@ export function FilterAttributesModule({
       {editing && (
         <form
           onSubmit={handleSave}
-          className="mb-5 grid grid-cols-1 gap-3 rounded-lg border border-[#C5A96A]/30 bg-[#0D0F0D] p-4 sm:grid-cols-2"
+          className="mb-5 grid grid-cols-1 gap-3 rounded-lg border border-[#A8E6C1]/30 bg-[#0D0F0D] p-4 sm:grid-cols-2"
         >
           <Field label="Filter Label *" hint="Shown to shoppers in the filter sidebar">
             <input

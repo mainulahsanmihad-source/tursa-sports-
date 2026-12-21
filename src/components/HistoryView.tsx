@@ -16,7 +16,7 @@ export function HistoryView({ products, onOpenProduct }: HistoryViewProps) {
   return (
     <div className="animate-tursa-enter mx-auto max-w-[1400px] px-4 py-12 sm:px-6 lg:px-10">
       <div className="border-b border-white/[0.08] pb-8">
-        <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#C5A96A]">
+        <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#A8E6C1]">
           Archive Editorial
         </p>
         <h1 className="font-display mt-1 text-5xl font-medium text-[#F6F2E9] sm:text-6xl">
@@ -47,7 +47,7 @@ export function HistoryView({ products, onOpenProduct }: HistoryViewProps) {
             </div>
 
             <div className="md:col-span-7">
-              <span className="font-mono text-2xl font-bold text-[#C5A96A]">
+              <span className="font-mono text-2xl font-bold text-[#A8E6C1]">
                 {item.historyEra || item.season}
               </span>
               <h2 className="font-display mt-1 text-4xl font-medium text-[#F6F2E9]">
@@ -65,7 +65,7 @@ export function HistoryView({ products, onOpenProduct }: HistoryViewProps) {
                 <button
                   type="button"
                   onClick={() => onOpenProduct(item.slug)}
-                  className="inline-flex h-10 items-center gap-2 rounded-md bg-[#C5A96A] px-5 text-xs font-semibold text-[#0A0B0A] transition-colors hover:bg-[#D4BC82]"
+                  className="inline-flex h-10 items-center gap-2 rounded-md bg-[#A8E6C1] px-5 text-xs font-semibold text-[#0A0B0A] transition-colors hover:bg-[#50C878]"
                 >
                   <span>View Archive Kit</span>
                   <ArrowRight className="h-3.5 w-3.5" />

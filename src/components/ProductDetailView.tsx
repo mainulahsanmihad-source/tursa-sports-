@@ -681,7 +681,7 @@ export function ProductDetailView({
                     <p className="font-medium text-[#E4E7E4]">
                       {settings.paymentDeliveryConfig?.insideDhakaLabel || 'Inside Dhaka'}
                     </p>
-                    <p className="mt-0.5 font-mono text-[#C5A96A]">
+                    <p className="mt-0.5 font-mono text-[#A8E6C1]">
                       {formatBDT(settings.insideDhakaDeliveryBDT)}
                     </p>
                     <p className="text-[10px] text-[#7D847F]">
@@ -692,7 +692,7 @@ export function ProductDetailView({
                     <p className="font-medium text-[#E4E7E4]">
                       {settings.paymentDeliveryConfig?.outsideDhakaLabel || 'Outside Dhaka'}
                     </p>
-                    <p className="mt-0.5 font-mono text-[#C5A96A]">
+                    <p className="mt-0.5 font-mono text-[#A8E6C1]">
                       {formatBDT(settings.outsideDhakaDeliveryBDT)}
                     </p>
                     <p className="text-[10px] text-[#7D847F]">

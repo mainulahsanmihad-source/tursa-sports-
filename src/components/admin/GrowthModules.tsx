@@ -70,7 +70,7 @@ export function GiftBoxManagerModule({
       <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
         <div>
           <h3 className="font-display flex items-center gap-2 text-2xl font-medium text-[#F6F2E9]">
-            <Gift className="h-5 w-5 text-[#C5A96A]" />
+            <Gift className="h-5 w-5 text-[#A8E6C1]" />
             <span>Gift Box Manager ({giftBoxes.length})</span>
           </h3>
           <p className="text-xs text-[#9C9890]">
@@ -100,7 +100,7 @@ export function GiftBoxManagerModule({
       {editing && (
         <form
           onSubmit={handleSave}
-          className="mb-5 grid grid-cols-1 gap-3 rounded-lg border border-[#C5A96A]/30 bg-[#0D0F0D] p-5 sm:grid-cols-2"
+          className="mb-5 grid grid-cols-1 gap-3 rounded-lg border border-[#A8E6C1]/30 bg-[#0D0F0D] p-5 sm:grid-cols-2"
         >
           <Field label="Design Name *">
             <input
@@ -195,7 +195,7 @@ export function GiftBoxManagerModule({
               )}
               <div className="flex items-start justify-between gap-2">
                 <p className="text-sm font-semibold text-[#F6F2E9]">{box.name}</p>
-                <span className="font-mono text-xs font-semibold text-[#C5A96A]">
+                <span className="font-mono text-xs font-semibold text-[#A8E6C1]">
                   {formatBDT(box.priceBDT)}
                 </span>
               </div>
@@ -305,7 +305,7 @@ export function BlogManagerModule({
       {editing && (
         <form
           onSubmit={handleSave}
-          className="mb-5 space-y-3 rounded-lg border border-[#C5A96A]/30 bg-[#0D0F0D] p-5"
+          className="mb-5 space-y-3 rounded-lg border border-[#A8E6C1]/30 bg-[#0D0F0D] p-5"
         >
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
             <Field label="Headline *">
@@ -437,7 +437,7 @@ export function BlogManagerModule({
             <div className="min-w-0 max-w-2xl">
               <p className="text-sm font-semibold text-[#F6F2E9]">
                 {post.title}{' '}
-                <span className="ml-2 font-mono text-[10px] uppercase text-[#C5A96A]">
+                <span className="ml-2 font-mono text-[10px] uppercase text-[#A8E6C1]">
                   {post.published ? 'Published' : 'Draft'}
                 </span>
               </p>
@@ -529,7 +529,7 @@ export function MetaConnectionModule({
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div>
             <h3 className="font-display flex items-center gap-2 text-2xl font-medium text-[#F6F2E9]">
-              <Link2 className="h-5 w-5 text-[#C5A96A]" />
+              <Link2 className="h-5 w-5 text-[#A8E6C1]" />
               <span>Meta Business &amp; Ads API ({metaStatus.apiVersion})</span>
             </h3>
             <p className="mt-1 text-xs text-[#9C9890]">
@@ -572,7 +572,7 @@ export function MetaConnectionModule({
               <div className="flex items-center justify-between gap-2">
                 <span className="text-[11px] uppercase tracking-wider text-[#8E9590]">{item.label}</span>
                 {item.ok ? (
-                  <CheckCircle2 className="h-4 w-4 text-[#C5A96A]" />
+                  <CheckCircle2 className="h-4 w-4 text-[#A8E6C1]" />
                 ) : (
                   <AlertCircle className="h-4 w-4 text-amber-400" />
                 )}
@@ -620,7 +620,7 @@ export function MetaConnectionModule({
             ].map(([label, val]) => (
               <div key={label} className="rounded-md border border-white/[0.08] bg-[#0D0F0D] p-3">
                 <p className="text-[11px] text-[#8E9590]">{label}</p>
-                <p className="mt-1 font-mono text-lg font-semibold text-[#C5A96A]">{val}</p>
+                <p className="mt-1 font-mono text-lg font-semibold text-[#A8E6C1]">{val}</p>
               </div>
             ))}
           </div>
@@ -703,7 +703,7 @@ export function MetaAdvertisingModule({
         <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
           <div>
             <h3 className="font-display flex items-center gap-2 text-2xl font-medium text-[#F6F2E9]">
-              <Megaphone className="h-5 w-5 text-[#C5A96A]" />
+              <Megaphone className="h-5 w-5 text-[#A8E6C1]" />
               <span>Meta Advertising Manager ({adCampaigns.length})</span>
             </h3>
             <p className="text-xs text-[#9C9890]">
@@ -739,7 +739,7 @@ export function MetaAdvertisingModule({
 
         <div className="mb-4 rounded-md border border-white/[0.08] bg-[#0B0D0B] px-3.5 py-2.5 text-xs text-[#C8CFCB]">
           Meta API status:{' '}
-          <span className={metaStatus.oauthConnected ? 'font-semibold text-[#C5A96A]' : 'font-semibold text-amber-300'}>
+          <span className={metaStatus.oauthConnected ? 'font-semibold text-[#A8E6C1]' : 'font-semibold text-amber-300'}>
             {metaStatus.oauthConnected ? 'Connected (Live Graph API Ready)' : 'Draft Mode (Missing Meta Credentials)'}
           </span>
         </div>
@@ -747,7 +747,7 @@ export function MetaAdvertisingModule({
         {editing && (
           <form
             onSubmit={handleSave}
-            className="mb-6 grid grid-cols-1 gap-5 rounded-lg border border-[#C5A96A]/30 bg-[#0D0F0D] p-5 lg:grid-cols-12"
+            className="mb-6 grid grid-cols-1 gap-5 rounded-lg border border-[#A8E6C1]/30 bg-[#0D0F0D] p-5 lg:grid-cols-12"
           >
             <div className="space-y-3 lg:col-span-8">
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
@@ -1003,7 +1003,7 @@ export function MetaAdvertisingModule({
                     </p>
                     <p className="truncate text-[10px] text-[#747B76]">{editing.description || 'tursasports.com'}</p>
                   </div>
-                  <span className="shrink-0 rounded bg-[#C5A96A] px-2.5 py-1 text-[10px] font-bold text-[#0A0B0A]">
+                  <span className="shrink-0 rounded bg-[#A8E6C1] px-2.5 py-1 text-[10px] font-bold text-[#0A0B0A]">
                     {(editing.ctaType || 'SHOP_NOW').replace('_', ' ')}
                   </span>
                 </div>
@@ -1018,7 +1018,7 @@ export function MetaAdvertisingModule({
               <div className="min-w-0 max-w-2xl">
                 <p className="text-sm font-semibold text-[#F6F2E9]">
                   {c.name}{' '}
-                  <span className="ml-2 rounded bg-white/[0.06] px-1.5 py-0.5 font-mono text-[10px] uppercase text-[#C5A96A]">
+                  <span className="ml-2 rounded bg-white/[0.06] px-1.5 py-0.5 font-mono text-[10px] uppercase text-[#A8E6C1]">
                     {c.status.replace(/_/g, ' ')}
                   </span>
                 </p>
@@ -1099,7 +1099,7 @@ export function SocialContentPlannerModule({
       <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
         <div>
           <h3 className="font-display flex items-center gap-2 text-2xl font-medium text-[#F6F2E9]">
-            <Share2 className="h-5 w-5 text-[#C5A96A]" />
+            <Share2 className="h-5 w-5 text-[#A8E6C1]" />
             <span>Organic Social Content Planner ({socialPosts.length})</span>
           </h3>
           <p className="text-xs text-[#9C9890]">
@@ -1128,7 +1128,7 @@ export function SocialContentPlannerModule({
       {editing && (
         <form
           onSubmit={handleSave}
-          className="mb-5 space-y-3 rounded-lg border border-[#C5A96A]/30 bg-[#0D0F0D] p-5"
+          className="mb-5 space-y-3 rounded-lg border border-[#A8E6C1]/30 bg-[#0D0F0D] p-5"
         >
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-4">
             <Field label="Platform">
@@ -1245,7 +1245,7 @@ export function SocialContentPlannerModule({
           <div key={p.id} className="flex flex-col justify-between rounded-md border border-white/[0.08] bg-[#0D0F0D] p-4">
             <div>
               <div className="flex items-center justify-between gap-2 text-[11px]">
-                <span className="font-mono font-semibold uppercase text-[#C5A96A]">
+                <span className="font-mono font-semibold uppercase text-[#A8E6C1]">
                   {p.platform} · {p.format}
                 </span>
                 <span className="rounded bg-white/[0.06] px-2 py-0.5 uppercase text-[#C8CFCB]">
@@ -1257,7 +1257,7 @@ export function SocialContentPlannerModule({
               {p.hashtags && <p className="mt-1.5 text-[11px] text-[#747B76]">{p.hashtags}</p>}
               {p.scheduledFor && (
                 <p className="mt-2 inline-flex items-center gap-1 font-mono text-[11px] text-[#9C9890]">
-                  <CalendarClock className="h-3.5 w-3.5 text-[#C5A96A]" />
+                  <CalendarClock className="h-3.5 w-3.5 text-[#A8E6C1]" />
                   {new Date(p.scheduledFor).toLocaleString()}
                 </p>
               )}

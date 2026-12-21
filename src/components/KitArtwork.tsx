@@ -153,7 +153,7 @@ export function KitArtwork({
     <div
       className={`flex h-full w-full flex-col items-center justify-center gap-2 bg-[#131614] p-6 text-center text-[#9C9890] ${className}`}
     >
-      <Shirt className="h-10 w-10 text-[#C5A96A]/70" strokeWidth={1.5} />
+      <Shirt className="h-10 w-10 text-[#A8E6C1]/70" strokeWidth={1.5} />
       <span className="max-w-[160px] text-xs leading-snug text-[#9C9890]">{alt}</span>
     </div>
   );

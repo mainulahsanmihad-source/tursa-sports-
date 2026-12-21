@@ -89,7 +89,7 @@ export function OfferManagerModule({
               notify(err instanceof Error ? err.message : 'Save failed.', true);
             }
           }}
-          className="mb-5 space-y-3 rounded-lg border border-[#C5A96A]/30 bg-[#0D0F0D] p-5"
+          className="mb-5 space-y-3 rounded-lg border border-[#A8E6C1]/30 bg-[#0D0F0D] p-5"
         >
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
             <Field label="Offer Name *">
@@ -223,7 +223,7 @@ export function OfferManagerModule({
               <div>
                 <p className="text-sm font-semibold text-[#F6F2E9]">
                   {o.title}{' '}
-                  <span className="ml-2 font-mono text-xs text-[#C5A96A]">{formatOfferDiscountLabel(o)}</span>
+                  <span className="ml-2 font-mono text-xs text-[#A8E6C1]">{formatOfferDiscountLabel(o)}</span>
                   {isExpired && (
                     <span className="ml-2 rounded border border-red-500/40 bg-red-950/40 px-1.5 py-0.5 text-[10px] font-semibold uppercase text-red-300">
                       Expired
@@ -254,7 +254,7 @@ export function OfferManagerModule({
                           : 'Create Meta ad from this offer'
                     }
                   >
-                    <Megaphone className="h-3.5 w-3.5 text-[#C5A96A]" />
+                    <Megaphone className="h-3.5 w-3.5 text-[#A8E6C1]" />
                     <span>{isExpired ? 'Expired' : 'Promote Offer'}</span>
                   </button>
                 )}
@@ -334,7 +334,7 @@ export function CampaignManagerModule({
               notify(err instanceof Error ? err.message : 'Save failed.', true);
             }
           }}
-          className="mb-5 space-y-3 rounded-lg border border-[#C5A96A]/30 bg-[#0D0F0D] p-5"
+          className="mb-5 space-y-3 rounded-lg border border-[#A8E6C1]/30 bg-[#0D0F0D] p-5"
         >
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             <Field label="Title *">
@@ -471,7 +471,7 @@ export function ReviewManagerModule({
               notify(err instanceof Error ? err.message : 'Save failed.', true);
             }
           }}
-          className="mb-5 grid grid-cols-1 gap-3 rounded-lg border border-[#C5A96A]/30 bg-[#0D0F0D] p-4 sm:grid-cols-2"
+          className="mb-5 grid grid-cols-1 gap-3 rounded-lg border border-[#A8E6C1]/30 bg-[#0D0F0D] p-4 sm:grid-cols-2"
         >
           <Field label="Customer Name *">
             <input required value={draft.customerName || ''} onChange={(e) => setDraft({ ...draft, customerName: e.target.value })} className={inputCls} />
@@ -525,7 +525,7 @@ export function ReviewManagerModule({
             <div className="max-w-2xl">
               <p className="text-sm font-semibold text-[#F6F2E9]">
                 {r.customerName} <span className="font-normal text-[#9C9890]">· {r.location} · {r.rating}★</span>
-                <span className="ml-2 font-mono text-[10px] uppercase text-[#C5A96A]">
+                <span className="ml-2 font-mono text-[10px] uppercase text-[#A8E6C1]">
                   {r.status || (r.approved ? 'approved' : 'pending')}
                 </span>
               </p>

@@ -37,8 +37,8 @@ export const DEFAULT_LUXURY_THEME: ThemeConfig = {
   bgColor: '#0A0A0A',
   surfaceColor: '#121210',
   elevatedColor: '#191816',
-  accentColor: '#C5A96A',
-  accentHoverColor: '#D4BC82',
+  accentColor: '#A8E6C1',
+  accentHoverColor: '#50C878',
   textColor: '#F6F2E9',
   mutedTextColor: '#9C9890',
   displayFont: 'Cormorant Garamond',
@@ -116,6 +116,7 @@ export function applyThemeToDocument(theme: ThemeConfig, overrideTypography?: Ty
   root.style.setProperty('--tursa-surface', theme.surfaceColor || DEFAULT_LUXURY_THEME.surfaceColor);
   root.style.setProperty('--tursa-elevated', theme.elevatedColor || DEFAULT_LUXURY_THEME.elevatedColor);
   root.style.setProperty('--tursa-accent', theme.accentColor || DEFAULT_LUXURY_THEME.accentColor);
+  root.style.setProperty('--tursa-accent-secondary', theme.accentHoverColor || DEFAULT_LUXURY_THEME.accentHoverColor);
   root.style.setProperty('--tursa-accent-hover', theme.accentHoverColor || DEFAULT_LUXURY_THEME.accentHoverColor);
   root.style.setProperty('--tursa-text', typo.bodyColor || theme.textColor || DEFAULT_LUXURY_THEME.textColor);
   root.style.setProperty('--tursa-heading-color', typo.headingColor || theme.textColor || '#FAF8F3');

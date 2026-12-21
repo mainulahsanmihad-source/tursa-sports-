@@ -78,7 +78,7 @@ export function CampaignView({
             <span>Back to Home</span>
           </button>
 
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#C5A96A]">
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#A8E6C1]">
             Featured Campaign
           </p>
           <h1 className="font-display mt-2 max-w-3xl text-5xl font-medium leading-[0.95] text-[#F6F2E9] sm:text-6xl">
@@ -103,7 +103,7 @@ export function CampaignView({
                   });
                   onClaimOffer(linkedOffer.id);
                 }}
-                className="inline-flex h-11 items-center gap-2 rounded-sm bg-[#C5A96A] px-6 text-sm font-semibold text-[#0A0B0A] hover:bg-[#D4BC82]"
+                className="inline-flex h-11 items-center gap-2 rounded-sm bg-[#A8E6C1] px-6 text-sm font-semibold text-[#0A0B0A] hover:bg-[#50C878]"
               >
                 <span>
                   Claim {linkedOffer.title} ({formatOfferDiscountLabel(linkedOffer)})
@@ -115,7 +115,7 @@ export function CampaignView({
             <button
               type="button"
               onClick={handleCopyLink}
-              className="inline-flex h-11 items-center gap-2 rounded-sm border border-white/[0.2] bg-[#0A0B0A]/60 px-4 text-xs font-semibold text-[#F6F2E9] hover:border-[#C5A96A]"
+              className="inline-flex h-11 items-center gap-2 rounded-sm border border-white/[0.2] bg-[#0A0B0A]/60 px-4 text-xs font-semibold text-[#F6F2E9] hover:border-[#A8E6C1]"
             >
               <Share2 className="h-4 w-4" />
               <span>{copied ? 'Campaign Link Copied' : 'Share Campaign'}</span>
@@ -123,7 +123,7 @@ export function CampaignView({
 
             {countdown && !countdown.expired && (
               <div className="inline-flex items-center gap-2 font-mono text-xs text-[#F6F2E9]">
-                <Clock className="h-4 w-4 text-[#C5A96A]" />
+                <Clock className="h-4 w-4 text-[#A8E6C1]" />
                 <span className="tabular-nums">
                   Ends in {countdown.days}d {countdown.hours}h {countdown.minutes}m {countdown.seconds}s
                 </span>

@@ -131,7 +131,7 @@ export function OrderTrackingView({ initialTab = 'track' }: OrderTrackingViewPro
   return (
     <div className="animate-tursa-enter mx-auto max-w-[1100px] px-4 py-12 sm:px-6 lg:px-10">
       <div className="border-b border-white/[0.08] pb-6">
-        <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#C5A96A]">
+        <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#A8E6C1]">
           Order Center
         </p>
         <h1 className="font-display mt-1 text-4xl font-medium text-[#F6F2E9] sm:text-5xl">
@@ -143,7 +143,7 @@ export function OrderTrackingView({ initialTab = 'track' }: OrderTrackingViewPro
             onClick={() => setTab('track')}
             className={`inline-flex h-10 items-center gap-2 rounded-md border px-4 text-xs font-semibold transition-colors ${
               tab === 'track'
-                ? 'border-[#C5A96A] bg-[#C5A96A] text-[#0A0B0A]'
+                ? 'border-[#A8E6C1] bg-[#A8E6C1] text-[#0A0B0A]'
                 : 'border-white/[0.12] text-[#C8CFCB] hover:border-white/[0.3]'
             }`}
           >
@@ -155,7 +155,7 @@ export function OrderTrackingView({ initialTab = 'track' }: OrderTrackingViewPro
             onClick={() => setTab('account')}
             className={`inline-flex h-10 items-center gap-2 rounded-md border px-4 text-xs font-semibold transition-colors ${
               tab === 'account'
-                ? 'border-[#C5A96A] bg-[#C5A96A] text-[#0A0B0A]'
+                ? 'border-[#A8E6C1] bg-[#A8E6C1] text-[#0A0B0A]'
                 : 'border-white/[0.12] text-[#C8CFCB] hover:border-white/[0.3]'
             }`}
           >
@@ -186,7 +186,7 @@ export function OrderTrackingView({ initialTab = 'track' }: OrderTrackingViewPro
                 value={orderNumber}
                 onChange={(e) => setOrderNumber(e.target.value)}
                 placeholder="TS-1001"
-                className="h-10 w-full rounded-md border border-white/[0.12] bg-[#0D0F0D] px-3 font-mono text-sm text-[#F6F2E9] focus:border-[#C5A96A] focus:outline-none"
+                className="h-10 w-full rounded-md border border-white/[0.12] bg-[#0D0F0D] px-3 font-mono text-sm text-[#F6F2E9] focus:border-[#A8E6C1] focus:outline-none"
               />
             </div>
             <div>
@@ -197,14 +197,14 @@ export function OrderTrackingView({ initialTab = 'track' }: OrderTrackingViewPro
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
                 placeholder="+880 1711-234567"
-                className="h-10 w-full rounded-md border border-white/[0.12] bg-[#0D0F0D] px-3 text-sm text-[#F6F2E9] focus:border-[#C5A96A] focus:outline-none"
+                className="h-10 w-full rounded-md border border-white/[0.12] bg-[#0D0F0D] px-3 text-sm text-[#F6F2E9] focus:border-[#A8E6C1] focus:outline-none"
               />
             </div>
             {trackError && <p className="text-xs text-red-400">{trackError}</p>}
             <button
               type="submit"
               disabled={trackLoading}
-              className="h-11 w-full rounded-md bg-[#C5A96A] text-sm font-semibold text-[#0A0B0A] hover:bg-[#D4BC82] disabled:opacity-50"
+              className="h-11 w-full rounded-md bg-[#A8E6C1] text-sm font-semibold text-[#0A0B0A] hover:bg-[#50C878] disabled:opacity-50"
             >
               {trackLoading ? 'Searching...' : 'Check Status'}
             </button>
@@ -215,14 +215,14 @@ export function OrderTrackingView({ initialTab = 'track' }: OrderTrackingViewPro
               <div className="space-y-6 rounded-lg border border-white/[0.08] bg-[#131614] p-6">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div>
-                    <p className="font-mono text-lg font-semibold text-[#C5A96A]">
+                    <p className="font-mono text-lg font-semibold text-[#A8E6C1]">
                       {trackedOrder.orderNumber}
                     </p>
                     <p className="text-xs capitalize text-[#9C9890]">
                       {trackedOrder.type} order · {new Date(trackedOrder.createdAt).toLocaleDateString()}
                     </p>
                   </div>
-                  <span className="rounded border border-[#C5A96A]/40 bg-[#C5A96A]/10 px-3 py-1 text-xs font-semibold text-[#C5A96A]">
+                  <span className="rounded border border-[#A8E6C1]/40 bg-[#A8E6C1]/10 px-3 py-1 text-xs font-semibold text-[#A8E6C1]">
                     {trackedOrder.status}
                   </span>
                 </div>
@@ -236,7 +236,7 @@ export function OrderTrackingView({ initialTab = 'track' }: OrderTrackingViewPro
                           <div
                             className={`mx-auto mb-1.5 flex h-6 w-6 items-center justify-center rounded-full border ${
                               done
-                                ? 'border-[#C5A96A] bg-[#C5A96A] text-[#0A0B0A]'
+                                ? 'border-[#A8E6C1] bg-[#A8E6C1] text-[#0A0B0A]'
                                 : 'border-white/[0.14] text-[#666]'
                             }`}
                           >
@@ -253,7 +253,7 @@ export function OrderTrackingView({ initialTab = 'track' }: OrderTrackingViewPro
 
                 {trackedOrder.trackingNote && (
                   <div className="rounded-md border border-white/[0.08] bg-[#0D0F0D] p-3 text-xs text-[#D8DDD9]">
-                    <span className="font-semibold text-[#C5A96A]">Latest update: </span>
+                    <span className="font-semibold text-[#A8E6C1]">Latest update: </span>
                     {trackedOrder.trackingNote}
                   </div>
                 )}
@@ -273,14 +273,14 @@ export function OrderTrackingView({ initialTab = 'track' }: OrderTrackingViewPro
                     </span>
                   </div>
                   {trackedOrder.discountBDT > 0 && (
-                    <div className="flex justify-between text-xs text-[#C5A96A]">
+                    <div className="flex justify-between text-xs text-[#A8E6C1]">
                       <span>{trackedOrder.offerTitle || 'Offer Discount'}</span>
                       <span className="font-mono">-{formatBDT(trackedOrder.discountBDT)}</span>
                     </div>
                   )}
                   <div className="flex justify-between border-t border-white/[0.06] pt-2 font-semibold">
                     <span>Final Total</span>
-                    <span className="font-mono text-[#C5A96A]">{formatBDT(trackedOrder.finalTotalBDT)}</span>
+                    <span className="font-mono text-[#A8E6C1]">{formatBDT(trackedOrder.finalTotalBDT)}</span>
                   </div>
                 </div>
               </div>
@@ -335,7 +335,7 @@ export function OrderTrackingView({ initialTab = 'track' }: OrderTrackingViewPro
                     >
                       <div>
                         <div className="flex items-center gap-3">
-                          <span className="font-mono text-sm font-semibold text-[#C5A96A]">
+                          <span className="font-mono text-sm font-semibold text-[#A8E6C1]">
                             {o.orderNumber}
                           </span>
                           <span className="text-xs capitalize text-[#9C9890]">{o.type}</span>
@@ -371,7 +371,7 @@ export function OrderTrackingView({ initialTab = 'track' }: OrderTrackingViewPro
                   type="button"
                   onClick={() => setAuthMode('login')}
                   className={`flex-1 rounded py-2 text-xs font-semibold ${
-                    authMode === 'login' ? 'bg-[#C5A96A] text-[#0A0B0A]' : 'bg-[#0D0F0D] text-[#9C9890]'
+                    authMode === 'login' ? 'bg-[#A8E6C1] text-[#0A0B0A]' : 'bg-[#0D0F0D] text-[#9C9890]'
                   }`}
                 >
                   Sign In
@@ -380,7 +380,7 @@ export function OrderTrackingView({ initialTab = 'track' }: OrderTrackingViewPro
                   type="button"
                   onClick={() => setAuthMode('register')}
                   className={`flex-1 rounded py-2 text-xs font-semibold ${
-                    authMode === 'register' ? 'bg-[#C5A96A] text-[#0A0B0A]' : 'bg-[#0D0F0D] text-[#9C9890]'
+                    authMode === 'register' ? 'bg-[#A8E6C1] text-[#0A0B0A]' : 'bg-[#0D0F0D] text-[#9C9890]'
                   }`}
                 >
                   Create Account
@@ -394,7 +394,7 @@ export function OrderTrackingView({ initialTab = 'track' }: OrderTrackingViewPro
                   value={formName}
                   onChange={(e) => setFormName(e.target.value)}
                   placeholder="Full Name *"
-                  className="h-10 w-full rounded-md border border-white/[0.12] bg-[#0D0F0D] px-3 text-sm text-[#F6F2E9] focus:border-[#C5A96A] focus:outline-none"
+                  className="h-10 w-full rounded-md border border-white/[0.12] bg-[#0D0F0D] px-3 text-sm text-[#F6F2E9] focus:border-[#A8E6C1] focus:outline-none"
                 />
               )}
 
@@ -404,7 +404,7 @@ export function OrderTrackingView({ initialTab = 'track' }: OrderTrackingViewPro
                 value={formPhone}
                 onChange={(e) => setFormPhone(e.target.value)}
                 placeholder={authMode === 'login' ? 'Phone number (or enter email below)' : 'Phone number *'}
-                className="h-10 w-full rounded-md border border-white/[0.12] bg-[#0D0F0D] px-3 text-sm text-[#F6F2E9] focus:border-[#C5A96A] focus:outline-none"
+                className="h-10 w-full rounded-md border border-white/[0.12] bg-[#0D0F0D] px-3 text-sm text-[#F6F2E9] focus:border-[#A8E6C1] focus:outline-none"
               />
 
               <input
@@ -412,7 +412,7 @@ export function OrderTrackingView({ initialTab = 'track' }: OrderTrackingViewPro
                 value={formEmail}
                 onChange={(e) => setFormEmail(e.target.value)}
                 placeholder="Email (optional)"
-                className="h-10 w-full rounded-md border border-white/[0.12] bg-[#0D0F0D] px-3 text-sm text-[#F6F2E9] focus:border-[#C5A96A] focus:outline-none"
+                className="h-10 w-full rounded-md border border-white/[0.12] bg-[#0D0F0D] px-3 text-sm text-[#F6F2E9] focus:border-[#A8E6C1] focus:outline-none"
               />
 
               <input
@@ -421,7 +421,7 @@ export function OrderTrackingView({ initialTab = 'track' }: OrderTrackingViewPro
                 value={formPassword}
                 onChange={(e) => setFormPassword(e.target.value)}
                 placeholder="Password (min 6 chars) *"
-                className="h-10 w-full rounded-md border border-white/[0.12] bg-[#0D0F0D] px-3 text-sm text-[#F6F2E9] focus:border-[#C5A96A] focus:outline-none"
+                className="h-10 w-full rounded-md border border-white/[0.12] bg-[#0D0F0D] px-3 text-sm text-[#F6F2E9] focus:border-[#A8E6C1] focus:outline-none"
               />
 
               {authMode === 'register' && (
@@ -430,7 +430,7 @@ export function OrderTrackingView({ initialTab = 'track' }: OrderTrackingViewPro
                   value={formAddress}
                   onChange={(e) => setFormAddress(e.target.value)}
                   placeholder="Default delivery address (optional)"
-                  className="w-full rounded-md border border-white/[0.12] bg-[#0D0F0D] px-3 py-2 text-sm text-[#F6F2E9] focus:border-[#C5A96A] focus:outline-none"
+                  className="w-full rounded-md border border-white/[0.12] bg-[#0D0F0D] px-3 py-2 text-sm text-[#F6F2E9] focus:border-[#A8E6C1] focus:outline-none"
                 />
               )}
 
@@ -439,7 +439,7 @@ export function OrderTrackingView({ initialTab = 'track' }: OrderTrackingViewPro
               <button
                 type="submit"
                 disabled={authLoading}
-                className="h-11 w-full rounded-md bg-[#C5A96A] text-sm font-semibold text-[#0A0B0A] hover:bg-[#D4BC82] disabled:opacity-50"
+                className="h-11 w-full rounded-md bg-[#A8E6C1] text-sm font-semibold text-[#0A0B0A] hover:bg-[#50C878] disabled:opacity-50"
               >
                 {authLoading ? 'Please wait...' : authMode === 'login' ? 'Sign In' : 'Create Account'}
               </button>

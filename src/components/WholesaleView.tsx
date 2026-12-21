@@ -79,7 +79,7 @@ export function WholesaleView({
   return (
     <div className="animate-tursa-enter mx-auto max-w-[1400px] px-4 py-12 sm:px-6 lg:px-10">
       <div className="border-b border-white/[0.08] pb-8">
-        <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#C5A96A]">
+        <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#A8E6C1]">
           Trade & Bulk Supply · Min {minQty} Jerseys
         </p>
         <h1 className="font-display mt-1 text-5xl font-medium text-[#F6F2E9] sm:text-6xl">
@@ -95,7 +95,7 @@ export function WholesaleView({
       <div className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-2">
         <div className="rounded-lg border border-white/[0.08] bg-[#131614] p-6">
           <div className="flex items-center justify-between">
-            <div className="flex items-center gap-2 text-[#C5A96A]">
+            <div className="flex items-center gap-2 text-[#A8E6C1]">
               <Truck className="h-4 w-4" />
               <span className="text-xs font-semibold uppercase tracking-[0.14em]">
                 Inside Dhaka
@@ -113,7 +113,7 @@ export function WholesaleView({
 
         <div className="rounded-lg border border-white/[0.08] bg-[#131614] p-6">
           <div className="flex items-center justify-between">
-            <div className="flex items-center gap-2 text-[#C5A96A]">
+            <div className="flex items-center gap-2 text-[#A8E6C1]">
               <Truck className="h-4 w-4" />
               <span className="text-xs font-semibold uppercase tracking-[0.14em]">
                 Outside Dhaka
@@ -151,7 +151,7 @@ export function WholesaleView({
                   <tr
                     key={p.id}
                     className={`transition-colors ${
-                      productId === p.id ? 'bg-[#C5A96A]/[0.06]' : 'hover:bg-white/[0.02]'
+                      productId === p.id ? 'bg-[#A8E6C1]/[0.06]' : 'hover:bg-white/[0.02]'
                     }`}
                   >
                     <td className="px-4 py-3">
@@ -161,7 +161,7 @@ export function WholesaleView({
                     <td className="px-4 py-3 font-mono text-xs tabular-nums text-[#747B76] line-through">
                       {formatBDT(p.basePriceBDT)}
                     </td>
-                    <td className="px-4 py-3 font-mono text-sm font-semibold tabular-nums text-[#C5A96A]">
+                    <td className="px-4 py-3 font-mono text-sm font-semibold tabular-nums text-[#A8E6C1]">
                       {formatBDT(p.wholesalePriceBDT)}
                     </td>
                     <td className="px-4 py-3 font-mono text-xs tabular-nums text-[#D8DDD9]">
@@ -173,8 +173,8 @@ export function WholesaleView({
                         onClick={() => setProductId(p.id)}
                         className={`rounded px-3 py-1 text-xs font-medium ${
                           productId === p.id
-                            ? 'bg-[#C5A96A] text-[#0A0B0A]'
-                            : 'border border-white/[0.14] text-[#C8CFCB] hover:border-[#C5A96A]'
+                            ? 'bg-[#A8E6C1] text-[#0A0B0A]'
+                            : 'border border-white/[0.14] text-[#C8CFCB] hover:border-[#A8E6C1]'
                         }`}
                       >
                         {productId === p.id ? 'Selected' : 'Select'}
@@ -202,8 +202,8 @@ export function WholesaleView({
         {/* Wholesale Order Form */}
         <div className="lg:col-span-5">
           {confirmation ? (
-            <div className="space-y-4 rounded-lg border border-[#C5A96A]/35 bg-[#131614] p-6">
-              <div className="flex items-center gap-2 text-[#C5A96A]">
+            <div className="space-y-4 rounded-lg border border-[#A8E6C1]/35 bg-[#131614] p-6">
+              <div className="flex items-center gap-2 text-[#A8E6C1]">
                 <CheckCircle2 className="h-5 w-5" />
                 <h3 className="text-lg font-semibold">
                   Wholesale Order {confirmation.order.orderNumber} Logged
@@ -220,7 +220,7 @@ export function WholesaleView({
                 href={confirmation.googleFormUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="flex h-11 items-center justify-center gap-2 rounded-md bg-[#C5A96A] px-4 text-sm font-semibold text-[#0A0B0A]"
+                className="flex h-11 items-center justify-center gap-2 rounded-md bg-[#A8E6C1] px-4 text-sm font-semibold text-[#0A0B0A]"
               >
                 <span>Open Pre-Filled Google Form</span>
                 <ExternalLink className="h-4 w-4" />
@@ -231,7 +231,7 @@ export function WholesaleView({
                 rel="noreferrer"
                 className="flex h-11 items-center justify-center gap-2 rounded-md border border-white/[0.16] px-4 text-sm font-semibold text-[#F6F2E9]"
               >
-                <MessageCircle className="h-4 w-4 text-[#C5A96A]" />
+                <MessageCircle className="h-4 w-4 text-[#A8E6C1]" />
                 <span>Confirm on WhatsApp</span>
               </a>
               <button
@@ -257,7 +257,7 @@ export function WholesaleView({
               <select
                 value={productId}
                 onChange={(e) => setProductId(e.target.value)}
-                className="h-10 w-full rounded-md border border-white/[0.12] bg-[#0E100E] px-3 text-sm text-[#F6F2E9] focus:border-[#C5A96A] focus:outline-none"
+                className="h-10 w-full rounded-md border border-white/[0.12] bg-[#0E100E] px-3 text-sm text-[#F6F2E9] focus:border-[#A8E6C1] focus:outline-none"
               >
                 {products.map((p) => (
                   <option key={p.id} value={p.id}>
@@ -278,7 +278,7 @@ export function WholesaleView({
                     max={5000}
                     value={quantity}
                     onChange={(e) => setQuantity(Number(e.target.value))}
-                    className="h-10 w-full rounded-md border border-white/[0.12] bg-[#0E100E] px-3 font-mono text-sm text-[#F6F2E9] focus:border-[#C5A96A] focus:outline-none"
+                    className="h-10 w-full rounded-md border border-white/[0.12] bg-[#0E100E] px-3 font-mono text-sm text-[#F6F2E9] focus:border-[#A8E6C1] focus:outline-none"
                   />
                 </div>
                 <div>
@@ -288,7 +288,7 @@ export function WholesaleView({
                     type="date"
                     value={deliveryDate}
                     onChange={(e) => setDeliveryDate(e.target.value)}
-                    className="h-10 w-full rounded-md border border-white/[0.12] bg-[#0E100E] px-3 text-sm text-[#F6F2E9] focus:border-[#C5A96A] focus:outline-none"
+                    className="h-10 w-full rounded-md border border-white/[0.12] bg-[#0E100E] px-3 text-sm text-[#F6F2E9] focus:border-[#A8E6C1] focus:outline-none"
                   />
                 </div>
               </div>
@@ -299,7 +299,7 @@ export function WholesaleView({
                   onClick={() => setDeliveryZone('inside_dhaka')}
                   className={`h-10 rounded-md border text-xs font-medium ${
                     deliveryZone === 'inside_dhaka'
-                      ? 'border-[#C5A96A] bg-[#C5A96A]/12 text-[#C5A96A]'
+                      ? 'border-[#A8E6C1] bg-[#A8E6C1]/12 text-[#A8E6C1]'
                       : 'border-white/[0.1] text-[#9C9890]'
                   }`}
                 >
@@ -310,7 +310,7 @@ export function WholesaleView({
                   onClick={() => setDeliveryZone('outside_dhaka')}
                   className={`h-10 rounded-md border text-xs font-medium ${
                     deliveryZone === 'outside_dhaka'
-                      ? 'border-[#C5A96A] bg-[#C5A96A]/12 text-[#C5A96A]'
+                      ? 'border-[#A8E6C1] bg-[#A8E6C1]/12 text-[#A8E6C1]'
                       : 'border-white/[0.1] text-[#9C9890]'
                   }`}
                 >
@@ -324,7 +324,7 @@ export function WholesaleView({
                 value={customerName}
                 onChange={(e) => setCustomerName(e.target.value)}
                 placeholder="Shop / Club / Buyer Name *"
-                className="h-10 w-full rounded-md border border-white/[0.12] bg-[#0E100E] px-3 text-sm text-[#F6F2E9] focus:border-[#C5A96A] focus:outline-none"
+                className="h-10 w-full rounded-md border border-white/[0.12] bg-[#0E100E] px-3 text-sm text-[#F6F2E9] focus:border-[#A8E6C1] focus:outline-none"
               />
               <input
                 required
@@ -332,7 +332,7 @@ export function WholesaleView({
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
                 placeholder="Phone Number *"
-                className="h-10 w-full rounded-md border border-white/[0.12] bg-[#0E100E] px-3 text-sm text-[#F6F2E9] focus:border-[#C5A96A] focus:outline-none"
+                className="h-10 w-full rounded-md border border-white/[0.12] bg-[#0E100E] px-3 text-sm text-[#F6F2E9] focus:border-[#A8E6C1] focus:outline-none"
               />
               <input
                 required
@@ -340,14 +340,14 @@ export function WholesaleView({
                 value={address}
                 onChange={(e) => setAddress(e.target.value)}
                 placeholder="Full Delivery Location *"
-                className="h-10 w-full rounded-md border border-white/[0.12] bg-[#0E100E] px-3 text-sm text-[#F6F2E9] focus:border-[#C5A96A] focus:outline-none"
+                className="h-10 w-full rounded-md border border-white/[0.12] bg-[#0E100E] px-3 text-sm text-[#F6F2E9] focus:border-[#A8E6C1] focus:outline-none"
               />
               <textarea
                 rows={3}
                 value={notes}
                 onChange={(e) => setNotes(e.target.value)}
                 placeholder="Additional requirements (size ratios, mixed editions, courier preference)..."
-                className="w-full rounded-md border border-white/[0.12] bg-[#0E100E] px-3 py-2 text-sm text-[#F6F2E9] focus:border-[#C5A96A] focus:outline-none"
+                className="w-full rounded-md border border-white/[0.12] bg-[#0E100E] px-3 py-2 text-sm text-[#F6F2E9] focus:border-[#A8E6C1] focus:outline-none"
               />
 
               <div className="rounded-md border border-white/[0.08] bg-[#0E100E] p-4 text-sm">
@@ -365,7 +365,7 @@ export function WholesaleView({
                 </div>
                 <div className="mt-2 flex justify-between border-t border-white/[0.08] pt-2 font-semibold">
                   <span>Net Payable</span>
-                  <span className="font-mono tabular-nums text-[#C5A96A]">{formatBDT(total)}</span>
+                  <span className="font-mono tabular-nums text-[#A8E6C1]">{formatBDT(total)}</span>
                 </div>
               </div>
 
@@ -374,7 +374,7 @@ export function WholesaleView({
               <button
                 type="submit"
                 disabled={submitting}
-                className="h-12 w-full rounded-md bg-[#C5A96A] text-sm font-semibold text-[#0A0B0A] transition-colors hover:bg-[#D4BC82] disabled:opacity-50"
+                className="h-12 w-full rounded-md bg-[#A8E6C1] text-sm font-semibold text-[#0A0B0A] transition-colors hover:bg-[#50C878] disabled:opacity-50"
               >
                 {submitting ? 'Submitting Order...' : 'Submit Wholesale Order'}
               </button>
@@ -392,7 +392,7 @@ export function WholesaleView({
                 key={rev.id}
                 className="rounded-lg border border-white/[0.08] bg-[#131614] p-6"
               >
-                <div className="flex gap-0.5 text-[#C5A96A]">
+                <div className="flex gap-0.5 text-[#A8E6C1]">
                   {Array.from({ length: rev.rating }).map((_, i) => (
                     <Star key={i} className="h-3.5 w-3.5 fill-current" />
                   ))}

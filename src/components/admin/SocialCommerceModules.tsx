@@ -302,7 +302,7 @@ export function MetaConnectionModule({
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div className="space-y-1">
             <div className="flex items-center gap-2">
-              <Link2 className="h-5 w-5 text-[#C5A96A]" />
+              <Link2 className="h-5 w-5 text-[#A8E6C1]" />
               <h3 className="font-display text-2xl font-medium text-[#F6F2E9]">
                 Meta Social & Advertising Connections
               </h3>
@@ -356,7 +356,7 @@ export function MetaConnectionModule({
         <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-4">
           <div className="rounded-md border border-white/[0.08] bg-[#0B0D0B] p-3">
             <p className="text-[10px] uppercase tracking-wider text-[#747B76]">Connection</p>
-            <p className={`mt-1 flex items-center gap-1.5 text-xs font-semibold ${metaStatus.oauthConnected ? 'text-[#C5A96A]' : 'text-amber-300'}`}>
+            <p className={`mt-1 flex items-center gap-1.5 text-xs font-semibold ${metaStatus.oauthConnected ? 'text-[#A8E6C1]' : 'text-amber-300'}`}>
               {metaStatus.oauthConnected ? (
                 <CheckCircle2 className="h-3.5 w-3.5" />
               ) : (
@@ -371,7 +371,7 @@ export function MetaConnectionModule({
           <div className="rounded-md border border-white/[0.08] bg-[#0B0D0B] p-3">
             <p className="text-[10px] uppercase tracking-wider text-[#747B76]">Token Protection</p>
             <p className="mt-1 flex items-center gap-1.5 text-xs font-semibold text-[#F6F2E9]">
-              <ShieldCheck className="h-3.5 w-3.5 text-[#C5A96A]" />
+              <ShieldCheck className="h-3.5 w-3.5 text-[#A8E6C1]" />
               <span>{metaStatus.tokenEncryptedAtRest ? 'Encrypted at Rest' : 'Server-only'}</span>
             </p>
             <p className="mt-0.5 text-[11px] text-[#747B76]">
@@ -392,7 +392,7 @@ export function MetaConnectionModule({
           <div className="rounded-md border border-white/[0.08] bg-[#0B0D0B] p-3">
             <p className="text-[10px] uppercase tracking-wider text-[#747B76]">Checkout Destination</p>
             <p className="mt-1 flex items-center gap-1.5 text-xs font-semibold text-[#F6F2E9]">
-              <Globe className="h-3.5 w-3.5 text-[#C5A96A]" />
+              <Globe className="h-3.5 w-3.5 text-[#A8E6C1]" />
               <span>{metaStatus.websiteDestinationOnly ? 'Website Only (BD)' : 'Website Default'}</span>
             </p>
             <p className="mt-0.5 text-[11px] text-[#747B76]">
@@ -434,7 +434,7 @@ export function MetaConnectionModule({
               {metaStatus.missingEnvKeys.map((k) => (
                 <code
                   key={k}
-                  className="rounded border border-white/[0.12] bg-[#141714] px-2 py-0.5 font-mono text-[11px] text-[#C5A96A]"
+                  className="rounded border border-white/[0.12] bg-[#141714] px-2 py-0.5 font-mono text-[11px] text-[#A8E6C1]"
                 >
                   {k}
                 </code>
@@ -518,7 +518,7 @@ export function MetaConnectionModule({
                   <span
                     className={`rounded px-1.5 py-0.5 text-[10px] font-semibold uppercase ${
                       connected
-                        ? 'bg-[#C5A96A]/15 text-[#C5A96A]'
+                        ? 'bg-[#A8E6C1]/15 text-[#A8E6C1]'
                         : 'bg-white/[0.06] text-[#8E9590]'
                     }`}
                   >
@@ -542,8 +542,8 @@ export function MetaConnectionModule({
           metaStatus.availableBusinesses.length > 0 ||
           metaStatus.availableCatalogs.length > 0 ||
           metaStatus.availablePixels.length > 0) && (
-          <div className="mt-5 space-y-3 rounded-md border border-[#C5A96A]/25 bg-[#0B0D0B] p-4">
-            <p className="text-xs font-semibold text-[#C5A96A]">Select Active Meta Assets</p>
+          <div className="mt-5 space-y-3 rounded-md border border-[#A8E6C1]/25 bg-[#0B0D0B] p-4">
+            <p className="text-xs font-semibold text-[#A8E6C1]">Select Active Meta Assets</p>
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
               <Field label="Business Portfolio">
                 <select
@@ -659,14 +659,14 @@ export function MetaConnectionModule({
           <div className="mt-4 space-y-2 text-xs">
             {metaStatus.grantedPermissions.length > 0 && (
               <div>
-                <p className="mb-1.5 text-[11px] font-semibold uppercase tracking-wider text-[#C5A96A]">
+                <p className="mb-1.5 text-[11px] font-semibold uppercase tracking-wider text-[#A8E6C1]">
                   Granted ({metaStatus.grantedPermissions.length})
                 </p>
                 <div className="flex flex-wrap gap-1.5">
                   {metaStatus.grantedPermissions.map((perm) => (
                     <span
                       key={perm}
-                      className="rounded border border-[#C5A96A]/30 bg-[#C5A96A]/10 px-2 py-0.5 font-mono text-[11px] text-[#C5A96A]"
+                      className="rounded border border-[#A8E6C1]/30 bg-[#A8E6C1]/10 px-2 py-0.5 font-mono text-[11px] text-[#A8E6C1]"
                     >
                       {perm}
                     </span>
@@ -917,11 +917,11 @@ export function OrganicSocialManagerModule({
         {editing && (
           <form
             onSubmit={handleSave}
-            className="mb-6 grid grid-cols-1 gap-6 rounded-lg border border-[#C5A96A]/30 bg-[#0D0F0D] p-4 sm:p-5 xl:grid-cols-12"
+            className="mb-6 grid grid-cols-1 gap-6 rounded-lg border border-[#A8E6C1]/30 bg-[#0D0F0D] p-4 sm:p-5 xl:grid-cols-12"
           >
             <div className="space-y-3 xl:col-span-7">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="rounded border border-white/[0.14] bg-white/[0.05] px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-[#C5A96A]">
+                <span className="rounded border border-white/[0.14] bg-white/[0.05] px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-[#A8E6C1]">
                   Organic Post
                 </span>
                 <button
@@ -929,7 +929,7 @@ export function OrganicSocialManagerModule({
                   onClick={generateFromSource}
                   className={btnSecondaryCls}
                 >
-                  <Sparkles className="h-3.5 w-3.5 text-[#C5A96A]" />
+                  <Sparkles className="h-3.5 w-3.5 text-[#A8E6C1]" />
                   <span>Auto-Fill Copy from Selection</span>
                 </button>
               </div>
@@ -973,7 +973,7 @@ export function OrganicSocialManagerModule({
                         key={plat}
                         className={`flex min-h-[38px] cursor-pointer items-center gap-2 rounded-md border px-3 text-xs font-medium capitalize ${
                           checked
-                            ? 'border-[#C5A96A] bg-[#C5A96A]/15 text-[#F6F2E9]'
+                            ? 'border-[#A8E6C1] bg-[#A8E6C1]/15 text-[#F6F2E9]'
                             : 'border-white/[0.12] bg-[#0B0D0B] text-[#9C9890]'
                         }`}
                       >
@@ -981,7 +981,7 @@ export function OrganicSocialManagerModule({
                           type="checkbox"
                           checked={checked}
                           onChange={() => togglePlatform(plat)}
-                          className="accent-[#C5A96A]"
+                          className="accent-[#A8E6C1]"
                         />
                         <span>{plat} (Graph API)</span>
                       </label>
@@ -1162,13 +1162,13 @@ export function OrganicSocialManagerModule({
             {/* Live Organic Post Mockup Preview */}
             <div className="xl:col-span-5">
               <p className="mb-2 flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-[#9C9890]">
-                <Eye className="h-3.5 w-3.5 text-[#C5A96A]" />
+                <Eye className="h-3.5 w-3.5 text-[#A8E6C1]" />
                 <span>Organic Post Preview (No Shop Now Button)</span>
               </p>
               <div className="overflow-hidden rounded-lg border border-white/[0.12] bg-[#0B0D0B]">
                 <div className="flex items-center justify-between border-b border-white/[0.08] px-3.5 py-2.5">
                   <div className="flex items-center gap-2">
-                    <div className="flex h-8 w-8 items-center justify-center rounded-full bg-[#C5A96A] text-xs font-black text-[#0A0B0A]">
+                    <div className="flex h-8 w-8 items-center justify-center rounded-full bg-[#A8E6C1] text-xs font-black text-[#0A0B0A]">
                       TS
                     </div>
                     <div>
@@ -1205,7 +1205,7 @@ export function OrganicSocialManagerModule({
                     {editing.caption || 'Your post caption will appear here...'}
                   </p>
                   {editing.hashtags && (
-                    <p className="text-[#C5A96A]/85">{editing.hashtags}</p>
+                    <p className="text-[#A8E6C1]/85">{editing.hashtags}</p>
                   )}
                   {hasIgSelected && editing.storyLinkStickerUrl && (
                     <p className="rounded border border-white/[0.1] bg-[#141714] px-2 py-1 text-[11px] text-[#C8CFCB]">
@@ -1239,7 +1239,7 @@ export function OrganicSocialManagerModule({
                     <span
                       className={`rounded px-1.5 py-0.5 font-mono text-[10px] font-semibold uppercase ${
                         post.status === 'published'
-                          ? 'bg-[#C5A96A]/15 text-[#C5A96A]'
+                          ? 'bg-[#A8E6C1]/15 text-[#A8E6C1]'
                           : post.status === 'failed'
                             ? 'bg-red-950/50 text-red-300'
                             : post.status === 'scheduled'
@@ -1266,7 +1266,7 @@ export function OrganicSocialManagerModule({
                           key={`${pr.platform}-${idx}`}
                           className={`rounded border px-2 py-0.5 font-mono text-[10px] ${
                             pr.status === 'published'
-                              ? 'border-[#C5A96A]/30 text-[#C5A96A]'
+                              ? 'border-[#A8E6C1]/30 text-[#A8E6C1]'
                               : pr.status === 'failed'
                                 ? 'border-red-500/30 text-red-300'
                                 : 'border-white/[0.12] text-[#9C9890]'
@@ -1565,11 +1565,11 @@ export function MetaAdsManagerModule({
         {editing && (
           <form
             onSubmit={handleSave}
-            className="mb-6 grid grid-cols-1 gap-6 rounded-lg border border-[#C5A96A]/30 bg-[#0D0F0D] p-4 sm:p-5 xl:grid-cols-12"
+            className="mb-6 grid grid-cols-1 gap-6 rounded-lg border border-[#A8E6C1]/30 bg-[#0D0F0D] p-4 sm:p-5 xl:grid-cols-12"
           >
             <div className="space-y-3 xl:col-span-7">
               <div className="flex items-center gap-2">
-                <span className="rounded bg-[#C5A96A]/15 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-[#C5A96A]">
+                <span className="rounded bg-[#A8E6C1]/15 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-[#A8E6C1]">
                   Paid Meta Ad (Sponsored)
                 </span>
                 {metaStatus.websiteDestinationOnly && (
@@ -1768,7 +1768,7 @@ export function MetaAdsManagerModule({
                         key={pl.key}
                         className={`flex cursor-pointer items-center gap-1.5 rounded border px-2.5 py-1.5 text-xs ${
                           checked
-                            ? 'border-[#C5A96A] bg-[#C5A96A]/15 text-[#F6F2E9]'
+                            ? 'border-[#A8E6C1] bg-[#A8E6C1]/15 text-[#F6F2E9]'
                             : 'border-white/[0.12] bg-[#0B0D0B] text-[#9C9890]'
                         }`}
                       >
@@ -1776,7 +1776,7 @@ export function MetaAdsManagerModule({
                           type="checkbox"
                           checked={checked}
                           onChange={() => togglePlacement(pl.key)}
-                          className="accent-[#C5A96A]"
+                          className="accent-[#A8E6C1]"
                         />
                         <span>{pl.label}</span>
                       </label>
@@ -1883,12 +1883,12 @@ export function MetaAdsManagerModule({
               </div>
 
               {/* Explicit Owner Approval Checkbox */}
-              <label className="flex cursor-pointer items-start gap-2.5 rounded-md border border-[#C5A96A]/30 bg-[#C5A96A]/5 p-3 text-xs text-[#E4E7E4]">
+              <label className="flex cursor-pointer items-start gap-2.5 rounded-md border border-[#A8E6C1]/30 bg-[#A8E6C1]/5 p-3 text-xs text-[#E4E7E4]">
                 <input
                   type="checkbox"
                   checked={ownerApproved}
                   onChange={(e) => setOwnerApproved(e.target.checked)}
-                  className="mt-0.5 h-4 w-4 accent-[#C5A96A]"
+                  className="mt-0.5 h-4 w-4 accent-[#A8E6C1]"
                 />
                 <span>
                   <strong className="text-[#F6F2E9]">Owner Approval:</strong> I reviewed the
@@ -1924,12 +1924,12 @@ export function MetaAdsManagerModule({
             <div className="space-y-4 xl:col-span-5">
               <div>
                 <p className="mb-2 flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-[#9C9890]">
-                  <Eye className="h-3.5 w-3.5 text-[#C5A96A]" />
+                  <Eye className="h-3.5 w-3.5 text-[#A8E6C1]" />
                   <span>Sponsored Ad Preview</span>
                 </p>
                 <div className="overflow-hidden rounded-lg border border-white/[0.14] bg-[#0B0D0B]">
                   <div className="flex items-center gap-2 border-b border-white/[0.08] px-3.5 py-2.5">
-                    <div className="flex h-8 w-8 items-center justify-center rounded-full bg-[#C5A96A] text-xs font-black text-[#0A0B0A]">
+                    <div className="flex h-8 w-8 items-center justify-center rounded-full bg-[#A8E6C1] text-xs font-black text-[#0A0B0A]">
                       TS
                     </div>
                     <div>
@@ -1970,7 +1970,7 @@ export function MetaAdsManagerModule({
                         {editing.description || 'tursasports.com'}
                       </p>
                     </div>
-                    <span className="shrink-0 rounded bg-[#C5A96A] px-3 py-1.5 text-[11px] font-bold uppercase text-[#0A0B0A]">
+                    <span className="shrink-0 rounded bg-[#A8E6C1] px-3 py-1.5 text-[11px] font-bold uppercase text-[#0A0B0A]">
                       {(editing.ctaType || 'SHOP_NOW').replace(/_/g, ' ')}
                     </span>
                   </div>
@@ -1986,7 +1986,7 @@ export function MetaAdsManagerModule({
                     estimate. We never display fabricated reach numbers.
                   </p>
                 ) : reachEst.available && reachEst.lowerBound !== undefined ? (
-                  <p className="mt-1 font-mono text-sm font-bold text-[#C5A96A]">
+                  <p className="mt-1 font-mono text-sm font-bold text-[#A8E6C1]">
                     {reachEst.lowerBound.toLocaleString()} –{' '}
                     {(reachEst.upperBound ?? reachEst.lowerBound).toLocaleString()} accounts
                   </p>
@@ -2019,7 +2019,7 @@ export function MetaAdsManagerModule({
                     <span
                       className={`rounded px-1.5 py-0.5 font-mono text-[10px] font-semibold uppercase ${
                         c.status === 'published'
-                          ? 'bg-[#C5A96A]/15 text-[#C5A96A]'
+                          ? 'bg-[#A8E6C1]/15 text-[#A8E6C1]'
                           : c.status === 'failed'
                             ? 'bg-red-950/50 text-red-300'
                             : c.status === 'paused' || c.status === 'stopped'
@@ -2181,7 +2181,7 @@ export function CatalogSyncModule({
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
             <div className="flex items-center gap-2">
-              <Database className="h-5 w-5 text-[#C5A96A]" />
+              <Database className="h-5 w-5 text-[#A8E6C1]" />
               <h3 className="font-display text-2xl font-medium text-[#F6F2E9]">
                 Meta Product Catalog Sync
               </h3>
@@ -2211,7 +2211,7 @@ export function CatalogSyncModule({
           </div>
           <div className="rounded-md border border-white/[0.08] bg-[#0B0D0B] p-3">
             <p className="text-[10px] uppercase tracking-wider text-[#747B76]">In Stock</p>
-            <p className="mt-1 font-mono text-xl font-bold text-[#C5A96A]">
+            <p className="mt-1 font-mono text-xl font-bold text-[#A8E6C1]">
               {cs?.inStockCount ?? products.filter((p) => p.active && p.stock > 0).length}
             </p>
           </div>
@@ -2223,7 +2223,7 @@ export function CatalogSyncModule({
           </div>
           <div className="rounded-md border border-white/[0.08] bg-[#0B0D0B] p-3">
             <p className="text-[10px] uppercase tracking-wider text-[#747B76]">Sync Status</p>
-            <p className={`mt-1 text-sm font-semibold ${cs?.pendingChanges ? 'text-amber-300' : 'text-[#C5A96A]'}`}>
+            <p className={`mt-1 text-sm font-semibold ${cs?.pendingChanges ? 'text-amber-300' : 'text-[#A8E6C1]'}`}>
               {cs?.pendingChanges ? 'Pending Changes' : 'Up to Date'}
             </p>
             <p className="mt-0.5 text-[11px] text-[#747B76]">
@@ -2319,7 +2319,7 @@ export function CatalogSyncModule({
                       <span
                         className={`rounded px-1.5 py-0.5 text-[10px] font-semibold uppercase ${
                           p.stock > 0
-                            ? 'bg-[#C5A96A]/15 text-[#C5A96A]'
+                            ? 'bg-[#A8E6C1]/15 text-[#A8E6C1]'
                             : 'bg-red-950/50 text-red-300'
                         }`}
                       >
@@ -2330,7 +2330,7 @@ export function CatalogSyncModule({
                     <td className="py-2.5">
                       <span
                         className={
-                          ready ? 'text-[#C5A96A]' : !p.active ? 'text-[#747B76]' : 'text-amber-300'
+                          ready ? 'text-[#A8E6C1]' : !p.active ? 'text-[#747B76]' : 'text-amber-300'
                         }
                       >
                         {!p.active ? 'Hidden' : ready ? 'Ready' : 'Needs image'}
@@ -2406,7 +2406,7 @@ export function CampaignAnalyticsModule({
         <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
           <div>
             <div className="flex items-center gap-2">
-              <BarChart3 className="h-5 w-5 text-[#C5A96A]" />
+              <BarChart3 className="h-5 w-5 text-[#A8E6C1]" />
               <h3 className="font-display text-2xl font-medium text-[#F6F2E9]">
                 Meta-Reported Ad Results
               </h3>
@@ -2522,7 +2522,7 @@ export function CampaignAnalyticsModule({
                         <td className="py-2.5 pr-3 font-mono tabular-nums">
                           {r.currency} {r.revenue.toFixed(0)}
                         </td>
-                        <td className="py-2.5 font-mono font-bold text-[#C5A96A]">
+                        <td className="py-2.5 font-mono font-bold text-[#A8E6C1]">
                           {r.roas.toFixed(2)}x
                         </td>
                       </tr>
@@ -2681,7 +2681,7 @@ export function SocialCalendarModule({
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
         <div>
           <div className="flex items-center gap-2">
-            <Calendar className="h-5 w-5 text-[#C5A96A]" />
+            <Calendar className="h-5 w-5 text-[#A8E6C1]" />
             <h3 className="font-display text-2xl font-medium text-[#F6F2E9]">
               Social Content & Ads Calendar
             </h3>
@@ -2698,7 +2698,7 @@ export function SocialCalendarModule({
                 type="button"
                 onClick={() => setViewMode(m)}
                 className={`rounded px-2.5 py-1 text-xs font-medium capitalize ${
-                  viewMode === m ? 'bg-[#C5A96A] text-[#0A0B0A]' : 'text-[#9C9890]'
+                  viewMode === m ? 'bg-[#A8E6C1] text-[#0A0B0A]' : 'text-[#9C9890]'
                 }`}
               >
                 {m}
@@ -2733,7 +2733,7 @@ export function SocialCalendarModule({
           Organic post
         </span>
         <span className="inline-flex items-center gap-1.5">
-          <Megaphone className="h-3.5 w-3.5 text-[#C5A96A]" />
+          <Megaphone className="h-3.5 w-3.5 text-[#A8E6C1]" />
           Paid Meta ad
         </span>
       </div>
@@ -2760,7 +2760,7 @@ export function SocialCalendarModule({
               >
                 <p
                   className={`mb-1 font-mono text-[10px] ${
-                    isToday ? 'font-bold text-[#C5A96A]' : 'text-[#8E9590]'
+                    isToday ? 'font-bold text-[#A8E6C1]' : 'text-[#8E9590]'
                   }`}
                 >
                   {cell.date.getDate()}
@@ -2776,7 +2776,7 @@ export function SocialCalendarModule({
                       title={`${item.title} (${item.platform} · ${item.status})\n${item.preview}`}
                       className={`block w-full truncate rounded border px-1.5 py-1 text-left text-[10px] font-medium ${
                         item.kind === 'paid'
-                          ? 'border-[#C5A96A]/35 bg-[#C5A96A]/10 text-[#C5A96A]'
+                          ? 'border-[#A8E6C1]/35 bg-[#A8E6C1]/10 text-[#A8E6C1]'
                           : item.status === 'failed'
                             ? 'border-red-500/35 bg-red-950/40 text-red-300'
                             : 'border-blue-500/30 bg-blue-950/35 text-blue-200'

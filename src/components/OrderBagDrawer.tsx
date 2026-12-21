@@ -229,7 +229,7 @@ export function OrderBagDrawer({
         <div className="flex-1 overflow-y-auto px-4 py-4 sm:px-6 sm:py-5">
           {confirmation ? (
             <div className="animate-tursa-enter space-y-5">
-              <div className="rounded-lg border border-[#C5A96A]/30 bg-[#C5A96A]/[0.07] p-5">
+              <div className="rounded-lg border border-[#A8E6C1]/30 bg-[#A8E6C1]/[0.07] p-5">
                 <div className="flex items-center gap-2" style={{ color: 'var(--tursa-accent)' }}>
                   <CheckCircle2 className="h-5 w-5" />
                   <span className="font-semibold">Order {confirmation.order.orderNumber} Confirmed</span>
@@ -538,7 +538,7 @@ export function OrderBagDrawer({
                       name="paymentMethod"
                       checked={paymentMethod === 'cod' || !onlineReady}
                       onChange={() => setPaymentMethod('cod')}
-                      className="mt-0.5 h-4 w-4 accent-[#C5A96A]"
+                      className="mt-0.5 h-4 w-4 accent-[#A8E6C1]"
                     />
                     <div>
                       <p className="font-semibold text-[#F6F2E9]">Cash on Delivery</p>

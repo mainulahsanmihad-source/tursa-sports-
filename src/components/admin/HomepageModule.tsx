@@ -243,8 +243,8 @@ export function HomepageModule({
         </div>
 
         {editingSlide && (
-          <form onSubmit={handleSaveSlide} className="mt-5 space-y-4 rounded-lg border border-[#C5A96A]/30 bg-[#0D0F0D] p-5">
-            <h4 className="text-sm font-semibold text-[#C5A96A]">
+          <form onSubmit={handleSaveSlide} className="mt-5 space-y-4 rounded-lg border border-[#A8E6C1]/30 bg-[#0D0F0D] p-5">
+            <h4 className="text-sm font-semibold text-[#A8E6C1]">
               {editingSlide.id ? 'Edit Hero Banner' : 'New Hero Banner'}
             </h4>
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
@@ -502,7 +502,7 @@ export function HomepageModule({
                   className={btnSecondaryCls}
                   title={sec.enabled ? 'Hide section' : 'Show section'}
                 >
-                  {sec.enabled ? <Eye className="h-3.5 w-3.5 text-[#C5A96A]" /> : <EyeOff className="h-3.5 w-3.5 text-[#747B76]" />}
+                  {sec.enabled ? <Eye className="h-3.5 w-3.5 text-[#A8E6C1]" /> : <EyeOff className="h-3.5 w-3.5 text-[#747B76]" />}
                 </button>
                 <button type="button" onClick={() => moveSection(idx, -1)} className={btnSecondaryCls} aria-label="Move up">
                   <ArrowUp className="h-3.5 w-3.5" />

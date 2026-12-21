@@ -54,7 +54,7 @@ export function OrderManagerModule({
               type="button"
               onClick={() => setFilterType(t)}
               className={`rounded px-2.5 py-1.5 text-xs capitalize ${
-                filterType === t ? 'bg-[#C5A96A] font-semibold text-[#0A0B0A]' : 'bg-[#0D0F0D] text-[#9C9890]'
+                filterType === t ? 'bg-[#A8E6C1] font-semibold text-[#0A0B0A]' : 'bg-[#0D0F0D] text-[#9C9890]'
               }`}
             >
               {t}
@@ -69,7 +69,7 @@ export function OrderManagerModule({
             <div className="flex flex-wrap items-start justify-between gap-3">
               <div>
                 <p className="text-sm font-semibold text-[#F6F2E9]">
-                  <span className="font-mono text-[#C5A96A]">{o.orderNumber}</span> · {o.customerName}
+                  <span className="font-mono text-[#A8E6C1]">{o.orderNumber}</span> · {o.customerName}
                   <span className="ml-2 text-xs font-normal capitalize text-[#9C9890]">({o.type})</span>
                 </p>
                 <p className="text-xs text-[#9C9890]">
@@ -77,7 +77,7 @@ export function OrderManagerModule({
                 </p>
                 <p className="mt-1 text-xs text-[#D8DDD9]">{o.itemsSummary}</p>
                 {o.items?.some((it) => it.giftBox) && (
-                  <div className="mt-1.5 space-y-0.5 text-[11px] text-[#C5A96A]">
+                  <div className="mt-1.5 space-y-0.5 text-[11px] text-[#A8E6C1]">
                     {o.items
                       .filter((it) => it.giftBox)
                       .map((it, idx) => (
@@ -202,7 +202,7 @@ export function OrderManagerModule({
                         type="checkbox"
                         checked={cancelRestock}
                         onChange={(e) => setCancelRestock(e.target.checked)}
-                        className="accent-[#C5A96A]"
+                        className="accent-[#A8E6C1]"
                       />
                       <span>Restock items &amp; gift boxes</span>
                     </label>
@@ -300,7 +300,7 @@ export function CustomerManagerModule({
                   <td className="py-2.5 font-semibold text-[#F6F2E9]">{c.name}</td>
                   <td className="py-2.5 font-mono text-[#9C9890]">{c.phone}</td>
                   <td className="py-2.5 font-mono">{c.count}</td>
-                  <td className="py-2.5 font-mono text-[#C5A96A]">{formatBDT(c.spent)}</td>
+                  <td className="py-2.5 font-mono text-[#A8E6C1]">{formatBDT(c.spent)}</td>
                   <td className="py-2.5 text-[#747B76]">{new Date(c.lastDate).toLocaleDateString()}</td>
                 </tr>
               ))}
@@ -355,7 +355,7 @@ export function WebsiteInfoModule({
               notify(err instanceof Error ? err.message : 'Save failed.', true);
             }
           }}
-          className="mb-5 space-y-3 rounded-lg border border-[#C5A96A]/30 bg-[#0D0F0D] p-5"
+          className="mb-5 space-y-3 rounded-lg border border-[#A8E6C1]/30 bg-[#0D0F0D] p-5"
         >
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
             <Field label="Title *">

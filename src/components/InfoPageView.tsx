@@ -42,7 +42,7 @@ export function InfoPageView({
                 onClick={() => onOpenPage(p.slug)}
                 className={`rounded px-3 py-2 text-left text-sm transition-colors ${
                   p.slug === page.slug
-                    ? 'bg-[#C5A96A]/12 font-semibold text-[#C5A96A]'
+                    ? 'bg-[#A8E6C1]/12 font-semibold text-[#A8E6C1]'
                     : 'text-[#9C9890] hover:bg-white/[0.04] hover:text-[#F6F2E9]'
                 }`}
               >
@@ -53,7 +53,7 @@ export function InfoPageView({
         </aside>
 
         <article className="lg:col-span-9">
-          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#C5A96A]">
+          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#A8E6C1]">
             {page.sectionGroup}
           </p>
           <h1 className="font-display mt-2 text-4xl font-medium text-[#F6F2E9] sm:text-5xl">
@@ -71,17 +71,17 @@ export function InfoPageView({
           {page.slug === 'contact' && (
             <div className="mt-10 grid grid-cols-1 gap-4 border-t border-white/[0.08] pt-8 sm:grid-cols-3">
               <div className="rounded-lg border border-white/[0.08] bg-[#131614] p-4">
-                <MapPin className="h-4 w-4 text-[#C5A96A]" />
+                <MapPin className="h-4 w-4 text-[#A8E6C1]" />
                 <p className="mt-2 text-xs font-semibold uppercase tracking-wide text-[#9C9890]">Studio</p>
                 <p className="mt-1 text-sm text-[#F6F2E9]">{settings.mapConfig.fullAddress}</p>
               </div>
               <div className="rounded-lg border border-white/[0.08] bg-[#131614] p-4">
-                <Phone className="h-4 w-4 text-[#C5A96A]" />
+                <Phone className="h-4 w-4 text-[#A8E6C1]" />
                 <p className="mt-2 text-xs font-semibold uppercase tracking-wide text-[#9C9890]">Phone</p>
                 <p className="mt-1 font-mono text-sm text-[#F6F2E9]">{settings.mapConfig.phone}</p>
               </div>
               <div className="rounded-lg border border-white/[0.08] bg-[#131614] p-4">
-                <Mail className="h-4 w-4 text-[#C5A96A]" />
+                <Mail className="h-4 w-4 text-[#A8E6C1]" />
                 <p className="mt-2 text-xs font-semibold uppercase tracking-wide text-[#9C9890]">Email</p>
                 <p className="mt-1 text-sm text-[#F6F2E9]">{settings.supportEmail || 'hello@tursasports.com'}</p>
               </div>

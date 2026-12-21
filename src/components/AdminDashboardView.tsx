@@ -457,7 +457,7 @@ export function AdminDashboardView({ onStoreChanged, onExitAdmin }: AdminDashboa
     return (
       <div className="mx-auto flex min-h-[72vh] max-w-md items-center px-4 py-16">
         <div className="w-full rounded-lg border border-white/[0.1] bg-[#131614] p-7">
-          <div className="flex items-center gap-2 text-[#C5A96A]">
+          <div className="flex items-center gap-2 text-[#A8E6C1]">
             <Lock className="h-5 w-5" />
             <span className="text-xs font-semibold uppercase tracking-[0.16em]">
               Seller Control Center
@@ -483,13 +483,13 @@ export function AdminDashboardView({ onStoreChanged, onExitAdmin }: AdminDashboa
               placeholder={
                 authStatus.configured ? 'Enter seller passcode' : 'Choose new passcode (6+ chars)'
               }
-              className="h-11 w-full rounded-md border border-white/[0.14] bg-[#0E100E] px-3 text-sm text-[#F6F2E9] focus:border-[#C5A96A] focus:outline-none"
+              className="h-11 w-full rounded-md border border-white/[0.14] bg-[#0E100E] px-3 text-sm text-[#F6F2E9] focus:border-[#A8E6C1] focus:outline-none"
             />
             {authError && <p className="text-xs text-red-400">{authError}</p>}
             <button
               type="submit"
               disabled={authLoading}
-              className="h-11 w-full rounded-md bg-[#C5A96A] text-sm font-semibold text-[#0A0B0A] transition-colors hover:bg-[#D4BC82] disabled:opacity-50"
+              className="h-11 w-full rounded-md bg-[#A8E6C1] text-sm font-semibold text-[#0A0B0A] transition-colors hover:bg-[#50C878] disabled:opacity-50"
             >
               {authLoading
                 ? 'Verifying...'
@@ -503,7 +503,7 @@ export function AdminDashboardView({ onStoreChanged, onExitAdmin }: AdminDashboa
             <button
               type="button"
               onClick={handleGoogleConnect}
-              className="h-10 w-full rounded-md border border-white/[0.12] bg-[#0E100E] text-xs font-medium text-[#D8DDD9] transition-colors hover:border-[#C5A96A]/60"
+              className="h-10 w-full rounded-md border border-white/[0.12] bg-[#0E100E] text-xs font-medium text-[#D8DDD9] transition-colors hover:border-[#A8E6C1]/60"
             >
               {firebaseUserEmail
                 ? `Firebase Connected: ${firebaseUserEmail}`
@@ -527,12 +527,12 @@ export function AdminDashboardView({ onStoreChanged, onExitAdmin }: AdminDashboa
             type="button"
             onClick={() => setMobileMenuOpen(true)}
             aria-label="Open dashboard menu"
-            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-md border border-white/[0.14] bg-[#131614] text-[#F6F2E9] transition-colors hover:border-[#C5A96A] lg:hidden"
+            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-md border border-white/[0.14] bg-[#131614] text-[#F6F2E9] transition-colors hover:border-[#A8E6C1] lg:hidden"
           >
             <Menu className="h-5 w-5" />
           </button>
           <div className="min-w-0">
-            <p className="truncate text-[10px] font-semibold uppercase tracking-[0.18em] text-[#C5A96A] sm:text-[11px]">
+            <p className="truncate text-[10px] font-semibold uppercase tracking-[0.18em] text-[#A8E6C1] sm:text-[11px]">
               {settings?.brandName || 'TURSA SPORTS'} · Admin
             </p>
             <h1 className="font-display truncate text-2xl font-medium text-[#F6F2E9] sm:text-4xl">
@@ -547,7 +547,7 @@ export function AdminDashboardView({ onStoreChanged, onExitAdmin }: AdminDashboa
               className={`rounded-md border px-3 py-1.5 text-xs font-medium ${
                 toast.isError
                   ? 'border-red-500/40 bg-red-950/50 text-red-200'
-                  : 'border-[#C5A96A]/40 bg-[#C5A96A]/10 text-[#C5A96A]'
+                  : 'border-[#A8E6C1]/40 bg-[#A8E6C1]/10 text-[#A8E6C1]'
               }`}
             >
               {toast.msg}
@@ -598,7 +598,7 @@ export function AdminDashboardView({ onStoreChanged, onExitAdmin }: AdminDashboa
         <button
           type="button"
           onClick={() => setMobileMenuOpen(true)}
-          className="inline-flex min-h-[36px] shrink-0 items-center gap-1.5 rounded border border-[#C5A96A]/40 bg-[#C5A96A]/10 px-2.5 text-[11px] font-semibold text-[#C5A96A]"
+          className="inline-flex min-h-[36px] shrink-0 items-center gap-1.5 rounded border border-[#A8E6C1]/40 bg-[#A8E6C1]/10 px-2.5 text-[11px] font-semibold text-[#A8E6C1]"
         >
           <span>All Modules ({FLAT_NAV.length})</span>
         </button>
@@ -624,7 +624,7 @@ export function AdminDashboardView({ onStoreChanged, onExitAdmin }: AdminDashboa
               style={{ paddingTop: 'calc(0.875rem + env(safe-area-inset-top, 0px))' }}
             >
               <div>
-                <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#C5A96A]">
+                <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#A8E6C1]">
                   Seller Control
                 </p>
                 <p className="font-display text-xl font-medium text-[#F6F2E9]">
@@ -661,7 +661,7 @@ export function AdminDashboardView({ onStoreChanged, onExitAdmin }: AdminDashboa
                           }}
                           className={`flex min-h-[44px] w-full items-center justify-between gap-2 rounded-md px-3 text-left text-sm font-medium transition-colors ${
                             active
-                              ? 'bg-[#C5A96A] font-semibold text-[#0A0B0A]'
+                              ? 'bg-[#A8E6C1] font-semibold text-[#0A0B0A]'
                               : 'text-[#C8CFCB] hover:bg-white/[0.06] hover:text-[#F6F2E9]'
                           }`}
                         >
@@ -740,7 +740,7 @@ export function AdminDashboardView({ onStoreChanged, onExitAdmin }: AdminDashboa
                         onClick={() => setTab(id)}
                         className={`flex h-9 w-full items-center justify-between gap-2 rounded-md px-2.5 text-left text-xs font-medium transition-colors ${
                           active
-                            ? 'bg-[#C5A96A] font-semibold text-[#0A0B0A]'
+                            ? 'bg-[#A8E6C1] font-semibold text-[#0A0B0A]'
                             : 'text-[#A8AEA9] hover:bg-white/[0.06] hover:text-[#F6F2E9]'
                         }`}
                       >
@@ -810,7 +810,7 @@ export function AdminDashboardView({ onStoreChanged, onExitAdmin }: AdminDashboa
                         <p
                           className={`font-mono mt-1.5 text-xl font-bold tabular-nums sm:mt-2 sm:text-2xl ${
                             kpi.accent
-                              ? 'text-[#C5A96A]'
+                              ? 'text-[#A8E6C1]'
                               : kpi.warn
                                 ? 'text-amber-300'
                                 : 'text-[#F6F2E9]'
@@ -825,7 +825,7 @@ export function AdminDashboardView({ onStoreChanged, onExitAdmin }: AdminDashboa
                   {/* Quick Jump Actions */}
                   <div className={cardCls}>
                     <div className="flex items-center gap-2">
-                      <Activity className="h-4 w-4 text-[#C5A96A]" />
+                      <Activity className="h-4 w-4 text-[#A8E6C1]" />
                       <h2 className="text-sm font-semibold text-[#F6F2E9]">Quick Jump</h2>
                     </div>
                     <div className="mt-3 grid grid-cols-2 gap-2.5 sm:grid-cols-4">
@@ -845,7 +845,7 @@ export function AdminDashboardView({ onStoreChanged, onExitAdmin }: AdminDashboa
                           key={q.id}
                           type="button"
                           onClick={() => setTab(q.id)}
-                          className="rounded-md border border-white/[0.08] bg-[#0B0D0B] px-3 py-2.5 text-left text-xs font-medium text-[#D8DDD9] transition-colors hover:border-[#C5A96A]/60 hover:text-[#F6F2E9]"
+                          className="rounded-md border border-white/[0.08] bg-[#0B0D0B] px-3 py-2.5 text-left text-xs font-medium text-[#D8DDD9] transition-colors hover:border-[#A8E6C1]/60 hover:text-[#F6F2E9]"
                         >
                           {q.label}
                         </button>
@@ -861,7 +861,7 @@ export function AdminDashboardView({ onStoreChanged, onExitAdmin }: AdminDashboa
                         <button
                           type="button"
                           onClick={() => setTab('orders')}
-                          className="text-xs font-medium text-[#C5A96A] hover:underline"
+                          className="text-xs font-medium text-[#A8E6C1] hover:underline"
                         >
                           View all
                         </button>
@@ -880,7 +880,7 @@ export function AdminDashboardView({ onStoreChanged, onExitAdmin }: AdminDashboa
                           <tbody className="divide-y divide-white/[0.06]">
                             {overview.orders.slice(0, 7).map((o) => (
                               <tr key={o.id}>
-                                <td className="py-2.5 pr-3 font-mono text-[#C5A96A]">
+                                <td className="py-2.5 pr-3 font-mono text-[#A8E6C1]">
                                   {o.orderNumber}
                                 </td>
                                 <td className="py-2.5 pr-3 text-[#F6F2E9]">{o.customerName}</td>
@@ -964,7 +964,7 @@ export function AdminDashboardView({ onStoreChanged, onExitAdmin }: AdminDashboa
                             <span
                               className={`shrink-0 rounded px-2 py-0.5 text-[10px] font-semibold uppercase ${
                                 row.ready
-                                  ? 'bg-[#C5A96A]/15 text-[#C5A96A]'
+                                  ? 'bg-[#A8E6C1]/15 text-[#A8E6C1]'
                                   : 'bg-white/[0.06] text-[#9C9890]'
                               }`}
                             >

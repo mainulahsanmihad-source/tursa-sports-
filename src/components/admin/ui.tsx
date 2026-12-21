@@ -3,13 +3,13 @@ import { Upload } from 'lucide-react';
 import { api } from '../../lib/api.ts';
 
 export const inputCls =
-  'h-10 w-full rounded-md border border-white/[0.12] bg-[#0B0D0B] px-3 text-sm text-[#F6F2E9] placeholder-[#68706A] focus:border-[#C5A96A] focus:outline-none';
+  'h-10 w-full rounded-md border border-white/[0.12] bg-[#0B0D0B] px-3 text-sm text-[#F6F2E9] placeholder-[#68706A] focus:border-[#A8E6C1] focus:outline-none';
 export const textareaCls =
-  'w-full rounded-md border border-white/[0.12] bg-[#0B0D0B] px-3 py-2 text-sm text-[#F6F2E9] placeholder-[#68706A] focus:border-[#C5A96A] focus:outline-none';
+  'w-full rounded-md border border-white/[0.12] bg-[#0B0D0B] px-3 py-2 text-sm text-[#F6F2E9] placeholder-[#68706A] focus:border-[#A8E6C1] focus:outline-none';
 export const btnPrimaryCls =
-  'inline-flex h-9 items-center justify-center gap-1.5 rounded-md bg-[#C5A96A] px-4 text-xs font-semibold text-[#0A0B0A] transition-colors hover:bg-[#D4BC82] disabled:opacity-50';
+  'inline-flex h-9 items-center justify-center gap-1.5 rounded-md bg-[#A8E6C1] px-4 text-xs font-semibold text-[#0A0B0A] transition-colors hover:bg-[#50C878] disabled:opacity-50';
 export const btnSecondaryCls =
-  'inline-flex h-9 items-center justify-center gap-1.5 rounded-md border border-white/[0.14] bg-[#141714] px-3.5 text-xs font-medium text-[#E4E7E4] transition-colors hover:border-[#C5A96A]/60 disabled:opacity-50';
+  'inline-flex h-9 items-center justify-center gap-1.5 rounded-md border border-white/[0.14] bg-[#141714] px-3.5 text-xs font-medium text-[#E4E7E4] transition-colors hover:border-[#A8E6C1]/60 disabled:opacity-50';
 export const btnDangerCls =
   'inline-flex h-8 items-center justify-center gap-1 rounded-md border border-red-500/30 bg-red-950/30 px-2.5 text-xs font-medium text-red-300 hover:bg-red-900/40';
 export const cardCls = 'rounded-lg border border-white/[0.08] bg-[#121412] p-5';
@@ -48,8 +48,8 @@ export function MediaUploader({
   const [busy, setBusy] = useState(false);
 
   return (
-    <label className="inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-md border border-dashed border-white/[0.2] bg-[#0E100E] px-3 text-xs font-medium text-[#D8DDD9] hover:border-[#C5A96A]">
-      <Upload className="h-3.5 w-3.5 text-[#C5A96A]" />
+    <label className="inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-md border border-dashed border-white/[0.2] bg-[#0E100E] px-3 text-xs font-medium text-[#D8DDD9] hover:border-[#A8E6C1]">
+      <Upload className="h-3.5 w-3.5 text-[#A8E6C1]" />
       <span>{busy ? 'Uploading...' : label}</span>
       <input
         type="file"
@@ -100,7 +100,7 @@ export function ToggleRow({
         type="checkbox"
         checked={checked}
         onChange={(e) => onChange(e.target.checked)}
-        className="mt-0.5 h-4 w-4 accent-[#C5A96A]"
+        className="mt-0.5 h-4 w-4 accent-[#A8E6C1]"
       />
     </label>
   );

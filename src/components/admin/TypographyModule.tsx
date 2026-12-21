@@ -67,19 +67,19 @@ const ALT_SERIF_OPTIONS: AltSerifFont[] = [
 
 const PALETTE_PRESETS = [
   {
-    name: 'Noir & Champagne',
+    name: 'Noir & Luxury Mint',
     headingColor: '#FAF8F3',
     bodyColor: '#F6F2E9',
     mutedColor: '#9C9890',
-    accent: '#C5A96A',
+    accent: '#A8E6C1',
     bg: '#0A0A0A',
   },
   {
-    name: 'Soft Ivory Atelier',
+    name: 'Soft Ivory & Emerald',
     headingColor: '#FFFFFF',
     bodyColor: '#EDE8DC',
     mutedColor: '#A7A196',
-    accent: '#D4BC82',
+    accent: '#50C878',
     bg: '#100F0D',
   },
   {
@@ -223,7 +223,7 @@ export function TypographySettingsModule({
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div className="space-y-1">
             <div className="flex items-center gap-2">
-              <Type className="h-5 w-5 text-[#C5A96A]" />
+              <Type className="h-5 w-5 text-[#A8E6C1]" />
               <h3 className="font-display text-2xl font-medium text-[#FAF8F3]">
                 Typography Settings
               </h3>
@@ -240,7 +240,7 @@ export function TypographySettingsModule({
               onClick={handleToggleLivePreview}
               className={`${btnSecondaryCls} min-h-[40px]`}
             >
-              <Eye className="h-3.5 w-3.5 text-[#C5A96A]" />
+              <Eye className="h-3.5 w-3.5 text-[#A8E6C1]" />
               <span>{previewLive ? 'Exit Live Preview' : 'Preview Live'}</span>
             </button>
             <button
@@ -273,7 +273,7 @@ export function TypographySettingsModule({
         </div>
 
         {hasDraft && (
-          <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border border-[#C5A96A]/35 bg-[#C5A96A]/10 px-3.5 py-2.5 text-xs text-[#F6F2E9]">
+          <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border border-[#A8E6C1]/35 bg-[#A8E6C1]/10 px-3.5 py-2.5 text-xs text-[#F6F2E9]">
             <span>
               You have an unpublished typography draft
               {settings.typographyDraft?.updatedAt
@@ -283,7 +283,7 @@ export function TypographySettingsModule({
             <button
               type="button"
               onClick={handleLoadDraft}
-              className="font-semibold text-[#C5A96A] hover:underline"
+              className="font-semibold text-[#A8E6C1] hover:underline"
             >
               Load Saved Draft
             </button>
@@ -396,7 +396,7 @@ export function TypographySettingsModule({
                         mutedColor: preset.mutedColor,
                       })
                     }
-                    className="rounded border border-white/[0.12] bg-[#0B0B0A] px-2.5 py-1 text-[10.5px] font-medium text-[#D8D3C8] hover:border-[#C5A96A]"
+                    className="rounded border border-white/[0.12] bg-[#0B0B0A] px-2.5 py-1 text-[10.5px] font-medium text-[#D8D3C8] hover:border-[#A8E6C1]"
                   >
                     {preset.name}
                   </button>
@@ -440,7 +440,7 @@ export function TypographySettingsModule({
                   onClick={() => setDevice('desktop')}
                   className={`inline-flex items-center gap-1.5 rounded px-3 py-1.5 text-xs font-medium ${
                     device === 'desktop'
-                      ? 'bg-[#C5A96A] text-[#0A0A0A]'
+                      ? 'bg-[#A8E6C1] text-[#0A0A0A]'
                       : 'text-[#9C9890] hover:text-[#FAF8F3]'
                   }`}
                 >
@@ -452,7 +452,7 @@ export function TypographySettingsModule({
                   onClick={() => setDevice('mobile')}
                   className={`inline-flex items-center gap-1.5 rounded px-3 py-1.5 text-xs font-medium ${
                     device === 'mobile'
-                      ? 'bg-[#C5A96A] text-[#0A0A0A]'
+                      ? 'bg-[#A8E6C1] text-[#0A0A0A]'
                       : 'text-[#9C9890] hover:text-[#FAF8F3]'
                   }`}
                 >
@@ -473,7 +473,7 @@ export function TypographySettingsModule({
                   onChange={(e) =>
                     updateScale(device, { heroSizeRem: Number(e.target.value) })
                   }
-                  className="w-full accent-[#C5A96A]"
+                  className="w-full accent-[#A8E6C1]"
                 />
               </Field>
               <Field label={`Section Heading Size (${activeScale.sectionSizeRem} rem)`}>
@@ -486,7 +486,7 @@ export function TypographySettingsModule({
                   onChange={(e) =>
                     updateScale(device, { sectionSizeRem: Number(e.target.value) })
                   }
-                  className="w-full accent-[#C5A96A]"
+                  className="w-full accent-[#A8E6C1]"
                 />
               </Field>
               <Field label={`Body Size (${activeScale.bodySizePx} px)`}>
@@ -499,7 +499,7 @@ export function TypographySettingsModule({
                   onChange={(e) =>
                     updateScale(device, { bodySizePx: Number(e.target.value) })
                   }
-                  className="w-full accent-[#C5A96A]"
+                  className="w-full accent-[#A8E6C1]"
                 />
               </Field>
               <Field label="Heading Weight">
@@ -544,7 +544,7 @@ export function TypographySettingsModule({
                   onChange={(e) =>
                     updateScale(device, { headingLineHeight: Number(e.target.value) })
                   }
-                  className="w-full accent-[#C5A96A]"
+                  className="w-full accent-[#A8E6C1]"
                 />
               </Field>
               <Field label={`Body Line Height (${activeScale.bodyLineHeight})`}>
@@ -557,7 +557,7 @@ export function TypographySettingsModule({
                   onChange={(e) =>
                     updateScale(device, { bodyLineHeight: Number(e.target.value) })
                   }
-                  className="w-full accent-[#C5A96A]"
+                  className="w-full accent-[#A8E6C1]"
                 />
               </Field>
               <Field label={`Heading Letter Spacing (${activeScale.headingLetterSpacingEm} em)`}>
@@ -570,7 +570,7 @@ export function TypographySettingsModule({
                   onChange={(e) =>
                     updateScale(device, { headingLetterSpacingEm: Number(e.target.value) })
                   }
-                  className="w-full accent-[#C5A96A]"
+                  className="w-full accent-[#A8E6C1]"
                 />
               </Field>
               <Field label={`Body Letter Spacing (${activeScale.bodyLetterSpacingEm} em)`}>
@@ -583,7 +583,7 @@ export function TypographySettingsModule({
                   onChange={(e) =>
                     updateScale(device, { bodyLetterSpacingEm: Number(e.target.value) })
                   }
-                  className="w-full accent-[#C5A96A]"
+                  className="w-full accent-[#A8E6C1]"
                 />
               </Field>
             </div>
@@ -594,7 +594,7 @@ export function TypographySettingsModule({
         <div className="xl:col-span-6">
           <div className={`${cardCls} sticky top-24`}>
             <div className="mb-4 flex items-center justify-between gap-2">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#C5A96A]">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#A8E6C1]">
                 Editorial Preview ({device === 'mobile' ? '375px Mobile' : 'Desktop'})
               </p>
               <span className="text-[11px] text-[#9C9890]">
@@ -633,7 +633,7 @@ export function TypographySettingsModule({
                   className="text-[10px] font-medium tracking-[0.26em]"
                   style={{
                     fontFamily: FONT_STACKS[typo.bodyFont],
-                    color: settings.theme.accentColor || '#C5A96A',
+                    color: settings.theme.accentColor || '#A8E6C1',
                     textTransform: typo.editorialUppercaseEyebrows ? 'uppercase' : 'none',
                   }}
                 >
@@ -668,7 +668,7 @@ export function TypographySettingsModule({
                 </p>
 
                 {/* Thin Hairline Countdown Specimen */}
-                <div className="inline-flex border border-[#C5A96A]/45 bg-[#121210]">
+                <div className="inline-flex border border-[#50C878]/40 bg-[#121210]">
                   {[
                     ['03', 'Days'],
                     ['14', 'Hrs'],
@@ -687,7 +687,7 @@ export function TypographySettingsModule({
                       >
                         {v}
                       </span>
-                      <span className="mt-0.5 block text-[8.5px] uppercase tracking-[0.2em] text-[#C5A96A]">
+                      <span className="mt-0.5 block text-[8.5px] uppercase tracking-[0.2em] text-[#A8E6C1]">
                         {u}
                       </span>
                     </div>
@@ -696,7 +696,7 @@ export function TypographySettingsModule({
 
                 <div className="pt-1">
                   <span
-                    className="inline-block bg-[#C5A96A] px-6 py-2.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#0A0A0A]"
+                    className="tursa-accent-bg inline-block px-6 py-2.5 text-[11px] font-semibold uppercase tracking-[0.16em]"
                     style={{ fontFamily: FONT_STACKS[typo.bodyFont] }}
                   >
                     Shop Now

@@ -109,7 +109,7 @@ export function CustomJerseyView({
   return (
     <div className="animate-tursa-enter mx-auto max-w-[1400px] px-4 py-12 sm:px-6 lg:px-10">
       <div className="border-b border-white/[0.08] pb-8">
-        <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#C5A96A]">
+        <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#A8E6C1]">
           Minimum Order: {minQty} Pieces
         </p>
         <h1 className="font-display mt-1 text-5xl font-medium text-[#F6F2E9] sm:text-6xl">
@@ -141,7 +141,7 @@ export function CustomJerseyView({
                 onClick={() => setSelectedDesignId(design.id)}
                 className={`group flex flex-col overflow-hidden rounded-lg border text-left transition-colors ${
                   active
-                    ? 'border-[#C5A96A] bg-[#161B16]'
+                    ? 'border-[#A8E6C1] bg-[#161B16]'
                     : 'border-white/[0.08] bg-[#131614] hover:border-white/[0.25]'
                 }`}
               >
@@ -159,7 +159,7 @@ export function CustomJerseyView({
                       {design.teamType}
                     </span>
                     {active && (
-                      <span className="text-[11px] font-semibold text-[#C5A96A]">Selected</span>
+                      <span className="text-[11px] font-semibold text-[#A8E6C1]">Selected</span>
                     )}
                   </div>
                   <h3 className="mt-1 text-base font-semibold text-[#F6F2E9]">{design.title}</h3>
@@ -196,7 +196,7 @@ export function CustomJerseyView({
                   onClick={() => setFabricId(fabric.id)}
                   className={`flex w-full items-start justify-between gap-4 rounded-lg border p-4 text-left transition-colors ${
                     active
-                      ? 'border-[#C5A96A] bg-[#C5A96A]/[0.07]'
+                      ? 'border-[#A8E6C1] bg-[#A8E6C1]/[0.07]'
                       : 'border-white/[0.08] bg-[#131614] hover:border-white/[0.22]'
                   }`}
                 >
@@ -209,7 +209,7 @@ export function CustomJerseyView({
                     <p className="mt-0.5 text-[11px] text-[#8C938E]">Best for: {fabric.bestFor}</p>
                   </div>
                   <div className="shrink-0 text-right">
-                    <span className="font-mono text-lg font-semibold tabular-nums text-[#C5A96A]">
+                    <span className="font-mono text-lg font-semibold tabular-nums text-[#A8E6C1]">
                       {formatBDT(fabric.pricePerPieceBDT)}
                     </span>
                     <span className="block text-[11px] text-[#9C9890]">per piece</span>
@@ -228,8 +228,8 @@ export function CustomJerseyView({
               PNG, JPG, or WebP up to 3 MB. Our designer reviews your file directly before printing.
             </p>
             <div className="mt-4 flex flex-wrap items-center gap-4">
-              <label className="inline-flex h-10 cursor-pointer items-center gap-2 rounded-md border border-white/[0.14] bg-[#0E100E] px-4 text-xs font-semibold text-[#F6F2E9] transition-colors hover:border-[#C5A96A]">
-                <ImagePlus className="h-4 w-4 text-[#C5A96A]" />
+              <label className="inline-flex h-10 cursor-pointer items-center gap-2 rounded-md border border-white/[0.14] bg-[#0E100E] px-4 text-xs font-semibold text-[#F6F2E9] transition-colors hover:border-[#A8E6C1]">
+                <ImagePlus className="h-4 w-4 text-[#A8E6C1]" />
                 <span>{uploading ? 'Uploading...' : 'Select Reference File'}</span>
                 <input
                   type="file"
@@ -246,7 +246,7 @@ export function CustomJerseyView({
                     alt="Uploaded custom jersey reference"
                     className="h-14 w-14 rounded border border-white/[0.12] object-cover"
                   />
-                  <span className="text-xs text-[#C5A96A]">Reference uploaded</span>
+                  <span className="text-xs text-[#A8E6C1]">Reference uploaded</span>
                 </div>
               )}
             </div>
@@ -257,8 +257,8 @@ export function CustomJerseyView({
         {/* Custom order form */}
         <div className="lg:col-span-6">
           {result ? (
-            <div className="space-y-5 rounded-lg border border-[#C5A96A]/35 bg-[#131614] p-7">
-              <div className="flex items-center gap-2 text-[#C5A96A]">
+            <div className="space-y-5 rounded-lg border border-[#A8E6C1]/35 bg-[#131614] p-7">
+              <div className="flex items-center gap-2 text-[#A8E6C1]">
                 <CheckCircle2 className="h-5 w-5" />
                 <h3 className="text-lg font-semibold">
                   Custom Request {result.order.orderNumber} Logged
@@ -277,7 +277,7 @@ export function CustomJerseyView({
                   href={result.googleFormUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="flex h-11 items-center justify-center gap-2 rounded-md bg-[#C5A96A] px-4 text-sm font-semibold text-[#0A0B0A]"
+                  className="flex h-11 items-center justify-center gap-2 rounded-md bg-[#A8E6C1] px-4 text-sm font-semibold text-[#0A0B0A]"
                 >
                   <span>Open Pre-Filled Google Form</span>
                   <ExternalLink className="h-4 w-4" />
@@ -288,7 +288,7 @@ export function CustomJerseyView({
                   rel="noreferrer"
                   className="flex h-11 items-center justify-center gap-2 rounded-md border border-white/[0.16] px-4 text-sm font-semibold text-[#F6F2E9]"
                 >
-                  <MessageCircle className="h-4 w-4 text-[#C5A96A]" />
+                  <MessageCircle className="h-4 w-4 text-[#A8E6C1]" />
                   <span>Send Artwork on WhatsApp</span>
                 </a>
                 <button
@@ -321,7 +321,7 @@ export function CustomJerseyView({
                     max={1000}
                     value={quantity}
                     onChange={(e) => setQuantity(Number(e.target.value))}
-                    className="h-10 w-full rounded-md border border-white/[0.12] bg-[#0E100E] px-3 font-mono text-sm text-[#F6F2E9] focus:border-[#C5A96A] focus:outline-none"
+                    className="h-10 w-full rounded-md border border-white/[0.12] bg-[#0E100E] px-3 font-mono text-sm text-[#F6F2E9] focus:border-[#A8E6C1] focus:outline-none"
                   />
                 </div>
                 <div>
@@ -332,7 +332,7 @@ export function CustomJerseyView({
                     type="date"
                     value={deliveryDate}
                     onChange={(e) => setDeliveryDate(e.target.value)}
-                    className="h-10 w-full rounded-md border border-white/[0.12] bg-[#0E100E] px-3 text-sm text-[#F6F2E9] focus:border-[#C5A96A] focus:outline-none"
+                    className="h-10 w-full rounded-md border border-white/[0.12] bg-[#0E100E] px-3 text-sm text-[#F6F2E9] focus:border-[#A8E6C1] focus:outline-none"
                   />
                 </div>
               </div>
@@ -343,7 +343,7 @@ export function CustomJerseyView({
                   onClick={() => setDeliveryZone('inside_dhaka')}
                   className={`h-10 rounded-md border text-xs font-medium transition-colors ${
                     deliveryZone === 'inside_dhaka'
-                      ? 'border-[#C5A96A] bg-[#C5A96A]/12 text-[#C5A96A]'
+                      ? 'border-[#A8E6C1] bg-[#A8E6C1]/12 text-[#A8E6C1]'
                       : 'border-white/[0.1] text-[#9C9890]'
                   }`}
                 >
@@ -354,7 +354,7 @@ export function CustomJerseyView({
                   onClick={() => setDeliveryZone('outside_dhaka')}
                   className={`h-10 rounded-md border text-xs font-medium transition-colors ${
                     deliveryZone === 'outside_dhaka'
-                      ? 'border-[#C5A96A] bg-[#C5A96A]/12 text-[#C5A96A]'
+                      ? 'border-[#A8E6C1] bg-[#A8E6C1]/12 text-[#A8E6C1]'
                       : 'border-white/[0.1] text-[#9C9890]'
                   }`}
                 >
@@ -369,7 +369,7 @@ export function CustomJerseyView({
                   value={customerName}
                   onChange={(e) => setCustomerName(e.target.value)}
                   placeholder="Captain / Organizer Name *"
-                  className="h-10 w-full rounded-md border border-white/[0.12] bg-[#0E100E] px-3 text-sm text-[#F6F2E9] focus:border-[#C5A96A] focus:outline-none"
+                  className="h-10 w-full rounded-md border border-white/[0.12] bg-[#0E100E] px-3 text-sm text-[#F6F2E9] focus:border-[#A8E6C1] focus:outline-none"
                 />
                 <input
                   required
@@ -377,7 +377,7 @@ export function CustomJerseyView({
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
                   placeholder="Phone Number *"
-                  className="h-10 w-full rounded-md border border-white/[0.12] bg-[#0E100E] px-3 text-sm text-[#F6F2E9] focus:border-[#C5A96A] focus:outline-none"
+                  className="h-10 w-full rounded-md border border-white/[0.12] bg-[#0E100E] px-3 text-sm text-[#F6F2E9] focus:border-[#A8E6C1] focus:outline-none"
                 />
               </div>
 
@@ -387,7 +387,7 @@ export function CustomJerseyView({
                 value={address}
                 onChange={(e) => setAddress(e.target.value)}
                 placeholder="Delivery address / university / club location *"
-                className="h-10 w-full rounded-md border border-white/[0.12] bg-[#0E100E] px-3 text-sm text-[#F6F2E9] focus:border-[#C5A96A] focus:outline-none"
+                className="h-10 w-full rounded-md border border-white/[0.12] bg-[#0E100E] px-3 text-sm text-[#F6F2E9] focus:border-[#A8E6C1] focus:outline-none"
               />
 
               <textarea
@@ -395,7 +395,7 @@ export function CustomJerseyView({
                 value={requirements}
                 onChange={(e) => setRequirements(e.target.value)}
                 placeholder="Roster size breakdown, player names/numbers, collar style, crest notes, or sponsor logo details..."
-                className="w-full rounded-md border border-white/[0.12] bg-[#0E100E] px-3 py-2 text-sm text-[#F6F2E9] focus:border-[#C5A96A] focus:outline-none"
+                className="w-full rounded-md border border-white/[0.12] bg-[#0E100E] px-3 py-2 text-sm text-[#F6F2E9] focus:border-[#A8E6C1] focus:outline-none"
               />
 
               <div className="rounded-md border border-white/[0.08] bg-[#0E100E] p-4 text-sm">
@@ -415,7 +415,7 @@ export function CustomJerseyView({
                 </div>
                 <div className="mt-2 flex justify-between border-t border-white/[0.08] pt-2 font-semibold">
                   <span>Estimated Total</span>
-                  <span className="font-mono tabular-nums text-[#C5A96A]">
+                  <span className="font-mono tabular-nums text-[#A8E6C1]">
                     {formatBDT(estimatedTotal)}
                   </span>
                 </div>
@@ -426,7 +426,7 @@ export function CustomJerseyView({
               <button
                 type="submit"
                 disabled={submitting}
-                className="h-12 w-full rounded-md bg-[#C5A96A] text-sm font-semibold text-[#0A0B0A] transition-colors hover:bg-[#D4BC82] disabled:opacity-50"
+                className="h-12 w-full rounded-md bg-[#A8E6C1] text-sm font-semibold text-[#0A0B0A] transition-colors hover:bg-[#50C878] disabled:opacity-50"
               >
                 {submitting ? 'Submitting Request...' : 'Submit Custom Order Request'}
               </button>
@@ -447,7 +447,7 @@ export function CustomJerseyView({
                 key={rev.id}
                 className="rounded-lg border border-white/[0.08] bg-[#131614] p-6"
               >
-                <div className="flex gap-0.5 text-[#C5A96A]">
+                <div className="flex gap-0.5 text-[#A8E6C1]">
                   {Array.from({ length: rev.rating }).map((_, i) => (
                     <Star key={i} className="h-3.5 w-3.5 fill-current" />
                   ))}

@@ -12,8 +12,8 @@
   --color-pitch-black: var(--tursa-bg, #0a0a0a);
   --color-pitch-surface: var(--tursa-surface, #121210);
   --color-pitch-elevated: var(--tursa-elevated, #191816);
-  --color-pitch-volt: var(--tursa-accent, #c5a96a);
-  --color-pitch-volt-hover: var(--tursa-accent-hover, #d4bc82);
+  --color-pitch-volt: var(--tursa-accent, #a8e6c1);
+  --color-pitch-volt-hover: var(--tursa-accent-hover, #50c878);
   --color-pitch-chalk: var(--tursa-text, #f6f2e9);
   --color-pitch-stone: var(--tursa-muted, #9c9890);
 }
@@ -22,8 +22,9 @@
   --tursa-bg: #0a0a0a;
   --tursa-surface: #121210;
   --tursa-elevated: #191816;
-  --tursa-accent: #c5a96a;
-  --tursa-accent-hover: #d4bc82;
+  --tursa-accent: #a8e6c1;
+  --tursa-accent-secondary: #50c878;
+  --tursa-accent-hover: #50c878;
   --tursa-text: #f6f2e9;
   --tursa-heading-color: #faf8f3;
   --tursa-muted: #9c9890;
@@ -188,11 +189,20 @@
 }
 
 .tursa-accent-bg {
-  background-color: var(--tursa-accent);
+  background: linear-gradient(
+    135deg,
+    var(--tursa-accent, #a8e6c1) 0%,
+    color-mix(in srgb, var(--tursa-accent, #a8e6c1) 58%, var(--tursa-accent-secondary, #50c878) 42%) 100%
+  );
   color: #0a0a0a;
+  transition: filter 180ms ease, background 180ms ease, border-color 180ms ease;
 }
 .tursa-accent-bg:hover {
-  background-color: var(--tursa-accent-hover);
+  background: linear-gradient(
+    135deg,
+    var(--tursa-accent, #a8e6c1) 0%,
+    var(--tursa-accent-secondary, #50c878) 100%
+  );
 }
 
 .tursa-accent-text {
