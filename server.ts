@@ -1,9 +1,9 @@
 import crypto from 'node:crypto';
 import fs from 'node:fs';
+import http from 'node:http';
 import path from 'node:path';
 import dotenv from 'dotenv';
 import express, { type Request, type Response, type NextFunction } from 'express';
-import { createServer as createViteServer } from 'vite';
 import {
   INITIAL_BLOG_POSTS,
   INITIAL_CAMPAIGNS,
@@ -86,15 +86,21 @@ import {
 dotenv.config();
 
 const PORT = Number(process.env.PORT || 3000);
-const DATA_DIR = path.resolve(process.cwd(), 'data');
+const IS_PRODUCTION = process.env.NODE_ENV === 'production';
+const ALLOW_ADMIN_CLAIM = process.env.ALLOW_ADMIN_CLAIM === 'true';
+const DATA_DIR = process.env.DATA_DIR
+  ? path.resolve(process.env.DATA_DIR)
+  : path.resolve(process.cwd(), 'data');
 const STORE_PATH = path.join(DATA_DIR, 'tursa-store.json');
 const UPLOAD_DIR = path.join(DATA_DIR, 'uploads');
 
 // Session signing key from env or cryptographically random in-memory key
-const SESSION_SECRET =
-  process.env.SESSION_SECRET && process.env.SESSION_SECRET.length >= 16
-    ? process.env.SESSION_SECRET
-    : crypto.randomBytes(32).toString('hex');
+const HAS_SESSION_SECRET_ENV = Boolean(
+  process.env.SESSION_SECRET && process.env.SESSION_SECRET.length >= 16,
+);
+const SESSION_SECRET = HAS_SESSION_SECRET_ENV
+  ? (process.env.SESSION_SECRET as string)
+  : crypto.randomBytes(32).toString('hex');
 
 const ENV_ADMIN_PASSCODE = (process.env.ADMIN_PASSCODE || '').trim();
 const WEBHOOK_SECRET = (process.env.GOOGLE_FORM_WEBHOOK_SECRET || '').trim();
@@ -120,6 +126,7 @@ const ENV_META_PAGE_ID = (process.env.META_PAGE_ID || '').trim();
 const ENV_META_IG_ACCOUNT_ID = (process.env.META_IG_ACCOUNT_ID || '').trim();
 const ENV_META_BUSINESS_ID = (process.env.META_BUSINESS_ID || '').trim();
 const ENV_META_CATALOG_ID = (process.env.META_CATALOG_ID || '').trim();
+const HAS_META_ENC_KEY_ENV = Boolean(process.env.META_TOKEN_ENCRYPTION_KEY?.trim());
 const META_TOKEN_ENC_KEY = crypto
   .createHash('sha256')
   .update(process.env.META_TOKEN_ENCRYPTION_KEY || SESSION_SECRET, 'utf8')
@@ -581,7 +588,16 @@ function loadStore() {
       persistStore();
     }
   } catch (err) {
-    console.warn('Could not read store file, using defaults:', err);
+    console.error('Could not read store file, using defaults:', err);
+    try {
+      if (fs.existsSync(STORE_PATH)) {
+        const backupPath = `${STORE_PATH}.corrupt-${Date.now()}`;
+        fs.copyFileSync(STORE_PATH, backupPath);
+        console.error('Backed up unreadable store file to:', backupPath);
+      }
+    } catch {
+      // Ignore backup write errors
+    }
   }
 }
 
@@ -609,8 +625,6 @@ function logAudit(action: string, target: string, summary: string, actor = 'sell
     store.auditLogs.length = 250;
   }
 }
-
-loadStore();
 
 // --- Cryptographic Helpers ---
 function safeEqualString(a: string, b: string): boolean {
@@ -1187,7 +1201,12 @@ function parseCookieHeader(cookieHeader: string | undefined): Record<string, str
     if (idx === -1) continue;
     const key = part.slice(0, idx).trim();
     const val = part.slice(idx + 1).trim();
-    if (key) out[key] = decodeURIComponent(val);
+    if (!key) continue;
+    try {
+      out[key] = decodeURIComponent(val);
+    } catch {
+      out[key] = val;
+    }
   }
   return out;
 }
@@ -1729,14 +1748,21 @@ function makeUploadHandler(allowVideo: boolean) {
   };
 }
 
+// Initialize persistent store AFTER all validator constants & sanitizers are declared
+loadStore();
+
 // --- Express App Setup ---
 const app = express();
 app.disable('x-powered-by');
 app.set('trust proxy', 1); // Required behind reverse proxy for Secure cookies
-app.use((_req, res, next) => {
+app.use((req, res, next) => {
   res.setHeader('X-Content-Type-Options', 'nosniff');
   res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
   res.setHeader('Permissions-Policy', 'camera=(), microphone=(), geolocation=()');
+  const isHttps = req.secure || req.headers['x-forwarded-proto'] === 'https';
+  if (IS_PRODUCTION && isHttps) {
+    res.setHeader('Strict-Transport-Security', 'max-age=31536000; includeSubDomains');
+  }
   next();
 });
 app.use(express.json({ limit: '1mb' }));
@@ -1791,8 +1817,81 @@ app.get('/api/uploads/:filename', (req, res) => {
     return;
   }
   res.setHeader('X-Content-Type-Options', 'nosniff');
+  res.setHeader('Cache-Control', 'public, max-age=86400');
   res.sendFile(resolved);
 });
+
+// Public health check for Render / container orchestrators (no secrets exposed)
+app.get('/api/health', (_req, res) => {
+  let storageWritable = false;
+  try {
+    fs.accessSync(DATA_DIR, fs.constants.R_OK | fs.constants.W_OK);
+    storageWritable = true;
+  } catch {
+    storageWritable = false;
+  }
+  const adminConfigured =
+    ENV_ADMIN_PASSCODE.length > 0 ||
+    Boolean(store.adminPasscodeHash && store.adminPasscodeSalt);
+  res.status(storageWritable ? 200 : 503).json({
+    status: storageWritable ? 'ok' : 'degraded',
+    uptimeSeconds: Math.round(process.uptime()),
+    timestamp: new Date().toISOString(),
+    environment: IS_PRODUCTION ? 'production' : 'development',
+    storageWritable,
+    adminConfigured,
+    sessionSecretConfigured: HAS_SESSION_SECRET_ENV,
+    metaEncryptionKeyConfigured: HAS_META_ENC_KEY_ENV,
+    appUrlConfigured: APP_URL.length > 0,
+  });
+});
+
+// Lightweight reusable IP rate limiter for public write endpoints
+function createIpRateLimiter(maxRequests: number, windowMs: number, message: string) {
+  const buckets = new Map<string, { count: number; resetAt: number }>();
+  return (req: Request, res: Response, next: NextFunction): void => {
+    const key = getClientIp(req);
+    const now = Date.now();
+    const entry = buckets.get(key);
+    if (!entry || now > entry.resetAt) {
+      if (buckets.size > 2000) {
+        for (const [k, v] of buckets.entries()) {
+          if (now > v.resetAt) buckets.delete(k);
+        }
+      }
+      buckets.set(key, { count: 1, resetAt: now + windowMs });
+      next();
+      return;
+    }
+    if (entry.count >= maxRequests) {
+      res.status(429).json({ error: message });
+      return;
+    }
+    entry.count += 1;
+    next();
+  };
+}
+
+const publicUploadRateLimit = createIpRateLimiter(
+  20,
+  15 * 60 * 1000,
+  'Upload limit reached. Please wait 15 minutes and try again.',
+);
+const orderSubmitRateLimit = createIpRateLimiter(
+  25,
+  15 * 60 * 1000,
+  'Too many orders submitted from this connection. Please wait 15 minutes or call us.',
+);
+const authRegisterRateLimit = createIpRateLimiter(
+  10,
+  15 * 60 * 1000,
+  'Too many account registration attempts. Please wait 15 minutes and try again.',
+);
+const reviewSubmitRateLimit = createIpRateLimiter(
+  10,
+  15 * 60 * 1000,
+  'Too many reviews submitted recently. Please wait 15 minutes and try again.',
+);
 
 // --- Public Store Endpoints ---
 app.get('/api/store', (_req, res) => {
@@ -1873,7 +1972,7 @@ app.post('/api/orders/quote', (req, res) => {
   res.json(result.quote);
 });
 
-app.post('/api/orders', (req, res) => {
+app.post('/api/orders', orderSubmitRateLimit, (req, res) => {
   const customerName = sanitizeText(req.body?.customerName, 100);
   const phone = sanitizeText(req.body?.phone, 24);
   const email = sanitizeText(req.body?.email, 120);
@@ -2018,7 +2117,7 @@ app.post('/api/orders', (req, res) => {
   });
 });
 
-app.post('/api/orders/custom', (req, res) => {
+app.post('/api/orders/custom', orderSubmitRateLimit, (req, res) => {
   const customerName = sanitizeText(req.body?.customerName, 100);
   const phone = sanitizeText(req.body?.phone, 24);
   const address = sanitizeText(req.body?.address, 300);
@@ -2134,7 +2233,7 @@ app.post('/api/orders/custom', (req, res) => {
   res.status(201).json({ order, googleFormUrl, whatsappUrl });
 });
 
-app.post('/api/orders/wholesale', (req, res) => {
+app.post('/api/orders/wholesale', orderSubmitRateLimit, (req, res) => {
   const customerName = sanitizeText(req.body?.customerName, 100);
   const phone = sanitizeText(req.body?.phone, 24);
   const address = sanitizeText(req.body?.address, 300);
@@ -2281,7 +2380,7 @@ app.get('/api/orders/track', (req, res) => {
 });
 
 // --- Customer Accounts (Optional Sign-in for Order History) ---
-app.post('/api/auth/register', (req, res) => {
+app.post('/api/auth/register', authRegisterRateLimit, (req, res) => {
   const name = sanitizeText(req.body?.name, 80);
   const phone = sanitizeText(req.body?.phone, 24);
   const email = sanitizeText(req.body?.email, 120).toLowerCase();
@@ -2371,7 +2470,7 @@ app.get('/api/auth/me', (req, res) => {
 });
 
 // Public Reviews submission (supports optional customer photo upload)
-app.post('/api/reviews', (req, res) => {
+app.post('/api/reviews', reviewSubmitRateLimit, (req, res) => {
   const customerName = sanitizeText(req.body?.customerName, 80);
   const location = sanitizeText(req.body?.location, 60) || 'Dhaka';
   const comment = sanitizeText(req.body?.comment, 600);
@@ -2464,7 +2563,7 @@ app.post('/api/analytics/event', (req, res) => {
   res.status(204).end();
 });
 
-app.post('/api/upload/reference', makeUploadHandler(false));
+app.post('/api/upload/reference', publicUploadRateLimit, makeUploadHandler(false));
 
 // Optional Google Apps Script webhook sync with secret header check
 app.post('/api/webhooks/google-form', (req, res) => {
@@ -2504,6 +2603,13 @@ app.get('/api/admin/auth/status', (_req, res) => {
 app.post('/api/admin/auth/claim', (req, res) => {
   if (ENV_ADMIN_PASSCODE.length > 0 || (store.adminPasscodeHash && store.adminPasscodeSalt)) {
     res.status(409).json({ error: 'Seller passcode is already configured. Please sign in.' });
+    return;
+  }
+  if (IS_PRODUCTION && !ALLOW_ADMIN_CLAIM) {
+    res.status(403).json({
+      error:
+        'Initial passcode claiming is disabled in production. Set ADMIN_PASSCODE in your host environment variables (or temporarily set ALLOW_ADMIN_CLAIM=true).',
+    });
     return;
   }
   const passcode = String(req.body?.passcode || '').trim();
@@ -4672,7 +4778,8 @@ app.get('/api/admin/meta/oauth/start', requireSellerAuth, (_req, res) => {
     httpOnly: true,
     secure: true,
     sameSite: 'none',
-    path: '/auth/callback',
+    partitioned: true,
+    path: '/',
     maxAge: OAUTH_STATE_TTL_MS,
   });
   const scopes = REQUIRED_META_PERMISSIONS.join(',');
@@ -4691,7 +4798,8 @@ async function handleMetaOAuthCallback(req: Request, res: Response) {
     httpOnly: true,
     secure: true,
     sameSite: 'none',
-    path: '/auth/callback',
+    partitioned: true,
+    path: '/',
   });
 
   if (errorDesc) {
@@ -5981,23 +6089,64 @@ app.use('/api', (_req, res) => {
   res.status(404).json({ error: 'API endpoint not found.' });
 });
 
+// Global error handler — returns clean JSON errors without HTML stack traces
+app.use((err: unknown, _req: Request, res: Response, _next: NextFunction) => {
+  const e = err as { type?: string; status?: number; statusCode?: number; message?: string };
+  if (e?.type === 'entity.parse.failed') {
+    res.status(400).json({ error: 'Invalid JSON request payload.' });
+    return;
+  }
+  if (e?.type === 'entity.too.large') {
+    res.status(413).json({ error: 'Request payload is too large.' });
+    return;
+  }
+  console.error('Unhandled server error:', e?.message || err);
+  const status = typeof e?.status === 'number' && e.status >= 400 && e.status < 600 ? e.status : 500;
+  res.status(status).json({
+    error: status === 500 ? 'An unexpected server error occurred.' : e?.message || 'Request failed.',
+  });
+});
+
 async function start() {
-  if (process.env.NODE_ENV === 'production') {
+  const httpServer = http.createServer(app);
+  if (IS_PRODUCTION) {
+    if (!HAS_SESSION_SECRET_ENV) {
+      console.warn(
+        '[TURSA WARNING] SESSION_SECRET is missing or shorter than 16 chars; sessions will reset on restart.',
+      );
+    }
+    if (!HAS_META_ENC_KEY_ENV || (process.env.META_TOKEN_ENCRYPTION_KEY || '').length < 16) {
+      console.warn(
+        '[TURSA WARNING] META_TOKEN_ENCRYPTION_KEY is missing or shorter than 16 chars; set a permanent key in production.',
+      );
+    }
+    if (!ENV_ADMIN_PASSCODE && !(store.adminPasscodeHash && store.adminPasscodeSalt)) {
+      console.warn(
+        '[TURSA WARNING] No ADMIN_PASSCODE configured. Set ADMIN_PASSCODE in host environment variables to sign into /admin.',
+      );
+    }
     const distDir = path.resolve(process.cwd(), 'dist');
-    app.use(express.static(distDir));
+    app.use(express.static(distDir, { maxAge: '1h' }));
     app.get('*', (_req, res) => {
       res.sendFile(path.join(distDir, 'index.html'));
     });
   } else {
+    const { createServer: createViteServer } = await import('vite');
+    const hmrDisabled = process.env.DISABLE_HMR === 'true';
     const vite = await createViteServer({
-      server: { middlewareMode: true },
+      server: {
+        middlewareMode: true,
+        hmr: hmrDisabled ? false : { server: httpServer },
+      },
       appType: 'spa',
     });
     app.use(vite.middlewares);
   }
 
-  app.listen(PORT, '0.0.0.0', () => {
-    console.log(`TURSA SPORTS server listening on http://localhost:${PORT}`);
+  httpServer.listen(PORT, '0.0.0.0', () => {
+    console.log(
+      `TURSA SPORTS server listening on http://localhost:${PORT} (${IS_PRODUCTION ? 'production' : 'development'})`,
+    );
   });
 }
 

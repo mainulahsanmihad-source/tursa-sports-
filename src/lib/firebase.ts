@@ -9,8 +9,6 @@ import {
 } from 'firebase/auth';
 import {
   getFirestore,
-  doc,
-  getDocFromServer,
   type Firestore,
 } from 'firebase/firestore';
 
@@ -99,22 +97,48 @@ export function handleFirestoreError(
   throw new Error(JSON.stringify(errInfo));
 }
 
+let cachedConnectionResult: 'connected' | 'offline' | 'unconfigured' | null = null;
+let pendingConnectionCheck: Promise<'connected' | 'offline' | 'unconfigured'> | null = null;
+
 export async function testConnection(): Promise<'connected' | 'offline' | 'unconfigured'> {
   if (!db) return 'unconfigured';
-  try {
-    await getDocFromServer(doc(db, 'test', 'connection'));
-    return 'connected';
-  } catch (error) {
-    if (error instanceof Error) {
-      const msg = error.message.toLowerCase();
-      if (msg.includes('offline') || msg.includes('not found') || msg.includes('unavailable')) {
-        // Avoid noisy fatal console errors when Firestore database is not provisioned or unreachable
-        return 'offline';
+  if (cachedConnectionResult) return cachedConnectionResult;
+  if (pendingConnectionCheck) return pendingConnectionCheck;
+
+  pendingConnectionCheck = (async () => {
+    const databaseId = optionalDatabaseId || '(default)';
+    const probeUrl =
+      `https://firestore.googleapis.com/v1/projects/${encodeURIComponent(firebaseConfig.projectId)}` +
+      `/databases/${encodeURIComponent(databaseId)}/documents/test/connection` +
+      `?key=${encodeURIComponent(firebaseConfig.apiKey)}`;
+
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 5000);
+    try {
+      // Lightweight single-shot REST probe avoids starting Firestore SDK WebChannel
+      // retry loops and console errors when the (default) database has not been created yet.
+      const res = await fetch(probeUrl, { method: 'GET', signal: controller.signal });
+      if (res.status === 200 || res.status === 403) {
+        // 200 or 403 (permission denied by rules) confirms the Firestore database exists and responded.
+        cachedConnectionResult = 'connected';
+        return cachedConnectionResult;
       }
+      if (res.status === 404) {
+        cachedConnectionResult = 'unconfigured';
+        return cachedConnectionResult;
+      }
+      cachedConnectionResult = 'offline';
+      return cachedConnectionResult;
+    } catch {
+      cachedConnectionResult = 'offline';
+      return cachedConnectionResult;
+    } finally {
+      clearTimeout(timer);
+      pendingConnectionCheck = null;
     }
-    // Permission denied confirms Firestore endpoint responded online
-    return 'connected';
-  }
+  })();
+
+  return pendingConnectionCheck;
 }
 
 export async function signInWithGoogleSeller(): Promise<User | null> {

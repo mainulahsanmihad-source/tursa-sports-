@@ -410,6 +410,9 @@ export function LocationView({ settings }: { settings: SiteSettings }) {
                 >
                   {phone}
                 </a>
+                <p className="mt-1 text-xs text-[#9C9890]">
+                  Feel free to call us anytime if you need assistance.
+                </p>
               </div>
             </div>
 

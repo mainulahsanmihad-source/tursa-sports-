@@ -32,8 +32,8 @@ export function FloatingContactButtons({
       {cfg.phoneEnabled && telDigits && (
         <a
           href={`tel:${telDigits}`}
-          aria-label="Call TURSA SPORTS"
-          title={`Call ${cfg.phoneNumber || settings.shopPhone}`}
+          aria-label="Call TURSA SPORTS. Feel free to call us anytime if you need assistance."
+          title={`Call ${cfg.phoneNumber || settings.shopPhone} — Feel free to call us anytime if you need assistance.`}
           className="pointer-events-auto flex h-11 w-11 items-center justify-center rounded-full border border-white/[0.16] bg-[#131614]/95 text-[#F6F2E9] shadow-xl backdrop-blur-md transition-transform hover:scale-105 hover:border-[#A8E6C1]"
         >
           <Phone className="h-4 w-4 text-[#A8E6C1]" />

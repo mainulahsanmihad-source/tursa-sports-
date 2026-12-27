@@ -146,9 +146,19 @@ export function Footer({ settings, infoPages, onNavigate }: FooterProps) {
                   <p className="mt-1 text-xs text-[#7B827D]">{settings.mapConfig?.openingHours || settings.shopHours}</p>
                 </div>
               </div>
-              <div className="flex items-center gap-2.5">
-                <Phone className="h-4 w-4 shrink-0" style={{ color: 'var(--tursa-accent)' }} />
-                <span className="font-mono text-xs text-[#D5DAD6]">{settings.mapConfig?.phone || settings.shopPhone}</span>
+              <div className="flex items-start gap-2.5">
+                <Phone className="mt-0.5 h-4 w-4 shrink-0" style={{ color: 'var(--tursa-accent)' }} />
+                <div>
+                  <a
+                    href={`tel:${(settings.mapConfig?.phone || settings.shopPhone || '').replace(/[^\d+]/g, '')}`}
+                    className="font-mono text-xs text-[#D5DAD6] hover:text-[#FAF8F3] hover:underline"
+                  >
+                    {settings.mapConfig?.phone || settings.shopPhone}
+                  </a>
+                  <p className="mt-0.5 text-xs text-[#AAA49A]">
+                    Feel free to call us anytime if you need assistance.
+                  </p>
+                </div>
               </div>
               {settings.supportEmail && (
                 <div className="flex items-center gap-2.5">
