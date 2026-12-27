@@ -1,0 +1,1300 @@
+%PDF-1.4
+%âãÏÓ
+1 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+2 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+3 0 obj
+<< /Type /Pages /Kids [ 6 0 R 8 0 R 10 0 R 12 0 R 14 0 R 16 0 R 18 0 R 20 0 R 22 0 R 24 0 R 26 0 R 28 0 R 30 0 R 32 0 R 34 0 R 36 0 R 38 0 R 40 0 R 42 0 R 44 0 R 46 0 R 48 0 R 50 0 R 52 0 R 54 0 R ] /Count 25 >>
+endobj
+4 0 obj
+<< /Type /Catalog /Pages 3 0 R >>
+endobj
+5 0 obj
+<< /Length 2340 >>
+stream
+0.043 0.067 0.125 rg 0 0 960 540 re f
+0.231 0.510 0.965 rg 0.0 533.0 240.0 7 re f
+0.024 0.714 0.831 rg 240.0 533.0 240.0 7 re f
+0.545 0.361 0.965 rg 480.0 533.0 240.0 7 re f
+0.976 0.451 0.086 rg 720.0 533.0 240.0 7 re f
+0.059 0.090 0.165 rg 36 46 888 462 re f
+0.8 w 0.176 0.227 0.322 RG 36 46 888 462 re S
+BT /F2 10 Tf 0.024 0.714 0.831 rg 62 478 Td (COVER) Tj ET
+BT /F2 36 Tf 0.973 0.980 0.988 rg 62 442 Td (TURSA SPORTS) Tj ET
+BT /F1 12.5 Tf 0.580 0.639 0.722 rg 62 420 Td (Complete E-commerce Website & Technical Overview) Tj ET
+1.2 w 0.545 0.361 0.965 RG 62 408 m 898 408 l S
+0.094 0.137 0.239 rg 62 360 836 36 re f
+1 w 0.024 0.714 0.831 RG 62 360 836 36 re S
+0.024 0.714 0.831 rg 62 360 5 36 re f
+BT /F2 11 Tf 0.973 0.980 0.988 rg 78 380.0 Td (Digital Commerce Platform, System Architecture & Bangladesh Production Deployment Blueprint) Tj ET
+0.071 0.102 0.180 rg 62.0 230.0 408.0 112.0 re f
+1.0 w 0.231 0.510 0.965 RG 62.0 230.0 408.0 112.0 re S
+0.231 0.510 0.965 rg 62.0 336.0 408.0 6 re f
+BT /F2 13 Tf 0.973 0.980 0.988 rg 78.0 314.0 Td (89 Express Handlers) Tj ET
+BT /F1 11 Tf 0.843 0.878 0.933 rg 78.0 294.0 Td (REST API + Static SPA + Feeds) Tj ET
+0.071 0.102 0.180 rg 490.0 230.0 408.0 112.0 re f
+1.0 w 0.545 0.361 0.965 RG 490.0 230.0 408.0 112.0 re S
+0.545 0.361 0.965 rg 490.0 336.0 408.0 6 re f
+BT /F2 13 Tf 0.973 0.980 0.988 rg 506.0 314.0 Td (36 Admin Modules) Tj ET
+BT /F1 11 Tf 0.843 0.878 0.933 rg 506.0 294.0 Td (Full Seller Control Center) Tj ET
+0.071 0.102 0.180 rg 62.0 102.0 408.0 112.0 re f
+1.0 w 0.063 0.725 0.506 RG 62.0 102.0 408.0 112.0 re S
+0.063 0.725 0.506 rg 62.0 208.0 408.0 6 re f
+BT /F2 13 Tf 0.973 0.980 0.988 rg 78.0 186.0 Td (30/30 Audit Passed) Tj ET
+BT /F1 11 Tf 0.843 0.878 0.933 rg 78.0 166.0 Td (0 Security Vulnerabilities) Tj ET
+0.071 0.102 0.180 rg 490.0 102.0 408.0 112.0 re f
+1.0 w 0.976 0.451 0.086 RG 490.0 102.0 408.0 112.0 re S
+0.976 0.451 0.086 rg 490.0 208.0 408.0 6 re f
+BT /F2 13 Tf 0.973 0.980 0.988 rg 506.0 186.0 Td (tursasports.com) Tj ET
+BT /F1 11 Tf 0.843 0.878 0.933 rg 506.0 166.0 Td (Target BD Production Launch) Tj ET
+BT /F1 9 Tf 0.580 0.639 0.722 rg 40 24 Td (Project: 97261536-0cc1-4d72-96d5-df9a965aed1c  |  December 27, 2026  |  Source-verified facts only) Tj ET
+BT /F2 9.5 Tf 0.024 0.714 0.831 rg 867.4 24 Td (Slide 1 of 25) Tj ET
+0.231 0.510 0.965 rg 0 0 38.4 4 re f
+endstream
+endobj
+6 0 obj
+<< /Type /Page /Parent 3 0 R /MediaBox [0 0 960 540] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 5 0 R >>
+endobj
+7 0 obj
+<< /Length 2858 >>
+stream
+0.043 0.067 0.125 rg 0 0 960 540 re f
+0.231 0.510 0.965 rg 0.0 533.0 240.0 7 re f
+0.024 0.714 0.831 rg 240.0 533.0 240.0 7 re f
+0.545 0.361 0.965 rg 480.0 533.0 240.0 7 re f
+0.976 0.451 0.086 rg 720.0 533.0 240.0 7 re f
+0.059 0.090 0.165 rg 36 46 888 462 re f
+0.8 w 0.176 0.227 0.322 RG 36 46 888 462 re S
+BT /F2 10 Tf 0.024 0.714 0.831 rg 62 478 Td (01 · EXECUTIVE OVERVIEW) Tj ET
+BT /F2 25 Tf 0.973 0.980 0.988 rg 62 442 Td (Project Overview ? TURSA SPORTS) Tj ET
+BT /F1 12.5 Tf 0.580 0.639 0.722 rg 62 420 Td (Luxury football merchandise commerce for Bangladesh) Tj ET
+1.2 w 0.545 0.361 0.965 RG 62 408 m 898 408 l S
+0.094 0.137 0.239 rg 62 360 836 36 re f
+1 w 0.024 0.714 0.831 RG 62 360 836 36 re S
+0.024 0.714 0.831 rg 62 360 5 36 re f
+BT /F2 11 Tf 0.973 0.980 0.988 rg 78 380.0 Td (Serves retail fans, university/club squads & wholesale buyers with server-authoritative pricing.) Tj ET
+0.071 0.102 0.180 rg 62.0 230.0 408.0 112.0 re f
+1.0 w 0.231 0.510 0.965 RG 62.0 230.0 408.0 112.0 re S
+0.231 0.510 0.965 rg 62.0 336.0 408.0 6 re f
+BT /F2 13 Tf 0.973 0.980 0.988 rg 78.0 314.0 Td (Business Purpose) Tj ET
+BT /F1 11 Tf 0.843 0.878 0.933 rg 78.0 294.0 Td (Club kits, national teams, retro classics, special editions, gift boxes,) Tj ET
+BT /F1 11 Tf 0.843 0.878 0.933 rg 78.0 279.0 Td (custom teamwear & bulk wholesale.) Tj ET
+0.071 0.102 0.180 rg 490.0 230.0 408.0 112.0 re f
+1.0 w 0.024 0.714 0.831 RG 490.0 230.0 408.0 112.0 re S
+0.024 0.714 0.831 rg 490.0 336.0 408.0 6 re f
+BT /F2 13 Tf 0.973 0.980 0.988 rg 506.0 314.0 Td (Buyer Segments) Tj ET
+BT /F1 11 Tf 0.843 0.878 0.933 rg 506.0 294.0 Td (Retail fans \(1+ kits\) · Custom squads \(10+ pcs\) · Shops & tournaments) Tj ET
+BT /F1 11 Tf 0.843 0.878 0.933 rg 506.0 279.0 Td (\(10+ wholesale net rate\).) Tj ET
+0.071 0.102 0.180 rg 62.0 102.0 408.0 112.0 re f
+1.0 w 0.545 0.361 0.965 RG 62.0 102.0 408.0 112.0 re S
+0.545 0.361 0.965 rg 62.0 208.0 408.0 6 re f
+BT /F2 13 Tf 0.973 0.980 0.988 rg 78.0 186.0 Td (Core Capabilities) Tj ET
+BT /F1 11 Tf 0.843 0.878 0.933 rg 78.0 166.0 Td (Night & Day themes · 36-tab Admin CMS · Live quotes & offers · Google) Tj ET
+BT /F1 11 Tf 0.843 0.878 0.933 rg 78.0 151.0 Td (Forms · WhatsApp · Meta feeds.) Tj ET
+0.071 0.102 0.180 rg 490.0 102.0 408.0 112.0 re f
+1.0 w 0.976 0.451 0.086 RG 490.0 102.0 408.0 112.0 re S
+0.976 0.451 0.086 rg 490.0 208.0 408.0 6 re f
+BT /F2 13 Tf 0.973 0.980 0.988 rg 506.0 186.0 Td (Live Counts) Tj ET
+BT /F1 11 Tf 0.843 0.878 0.933 rg 506.0 166.0 Td (9 active jerseys · 9 categories · 6 offer types \(4 live\) · 3 gift boxes ·) Tj ET
+BT /F1 11 Tf 0.843 0.878 0.933 rg 506.0 151.0 Td (~31.8k LOC · Node >=20.19.) Tj ET
+BT /F1 9 Tf 0.580 0.639 0.722 rg 40 24 Td (Status: READY FOR DEPLOYMENT WITH MANUAL CONFIGURATION) Tj ET
+BT /F2 9.5 Tf 0.024 0.714 0.831 rg 867.4 24 Td (Slide 2 of 25) Tj ET
+0.231 0.510 0.965 rg 0 0 76.8 4 re f
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 3 0 R /MediaBox [0 0 960 540] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 7 0 R >>
+endobj
+9 0 obj
+<< /Length 2565 >>
+stream
+0.043 0.067 0.125 rg 0 0 960 540 re f
+0.231 0.510 0.965 rg 0.0 533.0 240.0 7 re f
+0.024 0.714 0.831 rg 240.0 533.0 240.0 7 re f
+0.545 0.361 0.965 rg 480.0 533.0 240.0 7 re f
+0.976 0.451 0.086 rg 720.0 533.0 240.0 7 re f
+0.059 0.090 0.165 rg 36 46 888 462 re f
+0.8 w 0.176 0.227 0.322 RG 36 46 888 462 re S
+BT /F2 10 Tf 0.024 0.714 0.831 rg 62 478 Td (02 · INFORMATION ARCHITECTURE) Tj ET
+BT /F2 25 Tf 0.973 0.980 0.988 rg 62 442 Td (Visual Website Sitemap \(Hash Router\)) Tj ET
+BT /F1 12.5 Tf 0.580 0.639 0.722 rg 62 420 Td (Client-side routing inside src/App.tsx) Tj ET
+1.2 w 0.545 0.361 0.965 RG 62 408 m 898 408 l S
+0.094 0.137 0.239 rg 62 360 836 36 re f
+1 w 0.024 0.714 0.831 RG 62 360 836 36 re S
+0.024 0.714 0.831 rg 62 360 5 36 re f
+BT /F2 11 Tf 0.973 0.980 0.988 rg 78 380.0 Td (Home \(#/\) -> Sticky Header: Shop | Offers | Custom Jersey | History | Wholesale | About) Tj ET
+0.071 0.102 0.180 rg 62.0 230.0 408.0 112.0 re f
+1.0 w 0.231 0.510 0.965 RG 62.0 230.0 408.0 112.0 re S
+0.231 0.510 0.965 rg 62.0 336.0 408.0 6 re f
+BT /F2 13 Tf 0.973 0.980 0.988 rg 78.0 314.0 Td (Commerce) Tj ET
+BT /F1 11 Tf 0.843 0.878 0.933 rg 78.0 294.0 Td (#/shop · #/category/:slug · #/product/:slug · #/gifts · OrderBagDrawer) Tj ET
+0.071 0.102 0.180 rg 490.0 230.0 408.0 112.0 re f
+1.0 w 0.545 0.361 0.965 RG 490.0 230.0 408.0 112.0 re S
+0.545 0.361 0.965 rg 490.0 336.0 408.0 6 re f
+BT /F2 13 Tf 0.973 0.980 0.988 rg 506.0 314.0 Td (Campaigns & Brand) Tj ET
+BT /F1 11 Tf 0.843 0.878 0.933 rg 506.0 294.0 Td (#/offers · #/campaign/:slug · #/history · #/blog · #/blog/:slug) Tj ET
+0.071 0.102 0.180 rg 62.0 102.0 408.0 112.0 re f
+1.0 w 0.976 0.451 0.086 RG 62.0 102.0 408.0 112.0 re S
+0.976 0.451 0.086 rg 62.0 208.0 408.0 6 re f
+BT /F2 13 Tf 0.973 0.980 0.988 rg 78.0 186.0 Td (Team & Bulk) Tj ET
+BT /F1 11 Tf 0.843 0.878 0.933 rg 78.0 166.0 Td (#/custom \(Fabric + Upload\) · #/wholesale \(Net B2B pricing\)) Tj ET
+0.071 0.102 0.180 rg 490.0 102.0 408.0 112.0 re f
+1.0 w 0.063 0.725 0.506 RG 490.0 102.0 408.0 112.0 re S
+0.063 0.725 0.506 rg 490.0 208.0 408.0 6 re f
+BT /F2 13 Tf 0.973 0.980 0.988 rg 506.0 186.0 Td (Support & Admin) Tj ET
+BT /F1 11 Tf 0.843 0.878 0.933 rg 506.0 166.0 Td (#/page/:slug \(7 CMS\) · #/location · #/reviews · #/track · #/account ·) Tj ET
+BT /F1 11 Tf 0.843 0.878 0.933 rg 506.0 151.0 Td (#/admin) Tj ET
+BT /F1 9 Tf 0.580 0.639 0.722 rg 40 24 Td (12 simple routes + 5 parameterized routes | Dynamic /robots.txt & /sitemap.xml) Tj ET
+BT /F2 9.5 Tf 0.024 0.714 0.831 rg 867.4 24 Td (Slide 3 of 25) Tj ET
+0.231 0.510 0.965 rg 0 0 115.2 4 re f
+endstream
+endobj
+10 0 obj
+<< /Type /Page /Parent 3 0 R /MediaBox [0 0 960 540] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 9 0 R >>
+endobj
+11 0 obj
+<< /Length 2904 >>
+stream
+0.043 0.067 0.125 rg 0 0 960 540 re f
+0.231 0.510 0.965 rg 0.0 533.0 240.0 7 re f
+0.024 0.714 0.831 rg 240.0 533.0 240.0 7 re f
+0.545 0.361 0.965 rg 480.0 533.0 240.0 7 re f
+0.976 0.451 0.086 rg 720.0 533.0 240.0 7 re f
+0.059 0.090 0.165 rg 36 46 888 462 re f
+0.8 w 0.176 0.227 0.322 RG 36 46 888 462 re S
+BT /F2 10 Tf 0.024 0.714 0.831 rg 62 478 Td (03 · STOREFRONT DESIGN) Tj ET
+BT /F2 25 Tf 0.973 0.980 0.988 rg 62 442 Td (Homepage Breakdown) Tj ET
+BT /F1 12.5 Tf 0.580 0.639 0.722 rg 62 420 Td (Illustrative layout diagram \(no live Chromium screenshot in container\)) Tj ET
+1.2 w 0.545 0.361 0.965 RG 62 408 m 898 408 l S
+0.094 0.137 0.239 rg 62 360 836 36 re f
+1 w 0.024 0.714 0.831 RG 62 360 836 36 re S
+0.024 0.714 0.831 rg 62 360 5 36 re f
+BT /F2 11 Tf 0.973 0.980 0.988 rg 78 380.0 Td (Exact section order rendered by HomeView.tsx using bundled assets in src/assets/images/.) Tj ET
+0.071 0.102 0.180 rg 62.0 230.0 408.0 112.0 re f
+1.0 w 0.231 0.510 0.965 RG 62.0 230.0 408.0 112.0 re S
+0.231 0.510 0.965 rg 62.0 336.0 408.0 6 re f
+BT /F2 13 Tf 0.973 0.980 0.988 rg 78.0 314.0 Td (1. Header & Announcement) Tj ET
+BT /F1 11 Tf 0.843 0.878 0.933 rg 78.0 294.0 Td (Dismissible banner, brand wordmark, 6 nav items, Night/Day toggle, search,) Tj ET
+BT /F1 11 Tf 0.843 0.878 0.933 rg 78.0 279.0 Td (account, admin & bag.) Tj ET
+0.071 0.102 0.180 rg 490.0 230.0 408.0 112.0 re f
+1.0 w 0.024 0.714 0.831 RG 490.0 230.0 408.0 112.0 re S
+0.024 0.714 0.831 rg 490.0 336.0 408.0 6 re f
+BT /F2 13 Tf 0.973 0.980 0.988 rg 506.0 314.0 Td (2. Hero Split Slideshow) Tj ET
+BT /F1 11 Tf 0.843 0.878 0.933 rg 506.0 294.0 Td (3 scheduled slides ? photo beside text on desktop, stacked beneath text on) Tj ET
+BT /F1 11 Tf 0.843 0.878 0.933 rg 506.0 279.0 Td (mobile.) Tj ET
+0.071 0.102 0.180 rg 62.0 102.0 408.0 112.0 re f
+1.0 w 0.976 0.451 0.086 RG 62.0 102.0 408.0 112.0 re S
+0.976 0.451 0.086 rg 62.0 208.0 408.0 6 re f
+BT /F2 13 Tf 0.973 0.980 0.988 rg 78.0 186.0 Td (3. Promo + 2x2 Feature Grid) Tj ET
+BT /F1 11 Tf 0.843 0.878 0.933 rg 78.0 166.0 Td (60 Second Goal Rush banner + Jersey History, Special Edition, Custom) Tj ET
+BT /F1 11 Tf 0.843 0.878 0.933 rg 78.0 151.0 Td (Jersey & Gift Box cards.) Tj ET
+0.071 0.102 0.180 rg 490.0 102.0 408.0 112.0 re f
+1.0 w 0.545 0.361 0.965 RG 490.0 102.0 408.0 112.0 re S
+0.545 0.361 0.965 rg 490.0 208.0 408.0 6 re f
+BT /F2 13 Tf 0.973 0.980 0.988 rg 506.0 186.0 Td (4. 14 CMS Sections & Footer) Tj ET
+BT /F1 11 Tf 0.843 0.878 0.933 rg 506.0 166.0 Td (Categories, Best Sellers, Latest, Special, Offers, History, Custom,) Tj ET
+BT /F1 11 Tf 0.843 0.878 0.933 rg 506.0 151.0 Td (Wholesale, Social, Studio & tel: link.) Tj ET
+BT /F1 9 Tf 0.580 0.639 0.722 rg 40 24 Td (Night & Day modes preserve legibility over dark photography via [data-tursa-overlay=dark]) Tj ET
+BT /F2 9.5 Tf 0.024 0.714 0.831 rg 867.4 24 Td (Slide 4 of 25) Tj ET
+0.231 0.510 0.965 rg 0 0 153.6 4 re f
+endstream
+endobj
+12 0 obj
+<< /Type /Page /Parent 3 0 R /MediaBox [0 0 960 540] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 11 0 R >>
+endobj
+13 0 obj
+<< /Length 2833 >>
+stream
+0.043 0.067 0.125 rg 0 0 960 540 re f
+0.231 0.510 0.965 rg 0.0 533.0 240.0 7 re f
+0.024 0.714 0.831 rg 240.0 533.0 240.0 7 re f
+0.545 0.361 0.965 rg 480.0 533.0 240.0 7 re f
+0.976 0.451 0.086 rg 720.0 533.0 240.0 7 re f
+0.059 0.090 0.165 rg 36 46 888 462 re f
+0.8 w 0.176 0.227 0.322 RG 36 46 888 462 re S
+BT /F2 10 Tf 0.024 0.714 0.831 rg 62 478 Td (04 · CATALOG) Tj ET
+BT /F2 25 Tf 0.973 0.980 0.988 rg 62 442 Td (Product Catalogue & Variations) Tj ET
+BT /F1 12.5 Tf 0.580 0.639 0.722 rg 62 420 Td (9 active jerseys across 9 categories) Tj ET
+1.2 w 0.545 0.361 0.965 RG 62 408 m 898 408 l S
+0.094 0.137 0.239 rg 62 360 836 36 re f
+1 w 0.024 0.714 0.831 RG 62 360 836 36 re S
+0.024 0.714 0.831 rg 62 360 5 36 re f
+BT /F2 11 Tf 0.973 0.980 0.988 rg 78 380.0 Td (Example: Real Madrid Home Match Jersey 24/25 ? Base BDT 1,150 | Wholesale BDT 720 | Stock 44.) Tj ET
+0.071 0.102 0.180 rg 62.0 230.0 408.0 112.0 re f
+1.0 w 0.231 0.510 0.965 RG 62.0 230.0 408.0 112.0 re S
+0.231 0.510 0.965 rg 62.0 336.0 408.0 6 re f
+BT /F2 13 Tf 0.973 0.980 0.988 rg 78.0 314.0 Td (Variant Matrix) Tj ET
+BT /F1 11 Tf 0.843 0.878 0.933 rg 78.0 294.0 Td (Sizes: S, M, L, XL, XXL · Sleeves: Half / Full \(+BDT 180\) · Editions: BD) Tj ET
+BT /F1 11 Tf 0.843 0.878 0.933 rg 78.0 279.0 Td (Premium / Player \(+BDT 350\).) Tj ET
+0.071 0.102 0.180 rg 490.0 230.0 408.0 112.0 re f
+1.0 w 0.545 0.361 0.965 RG 490.0 230.0 408.0 112.0 re S
+0.545 0.361 0.965 rg 490.0 336.0 408.0 6 re f
+BT /F2 13 Tf 0.973 0.980 0.988 rg 506.0 314.0 Td (Gift Box Add-Ons) Tj ET
+BT /F1 11 Tf 0.843 0.878 0.933 rg 506.0 294.0 Td (Matchday Ribbon Sleeve \(BDT 90\) · Matte Black Collector Box \(BDT 150\) ·) Tj ET
+BT /F1 11 Tf 0.843 0.878 0.933 rg 506.0 279.0 Td (Gold Crest Box \(BDT 220\).) Tj ET
+0.071 0.102 0.180 rg 62.0 102.0 408.0 112.0 re f
+1.0 w 0.024 0.714 0.831 RG 62.0 102.0 408.0 112.0 re S
+0.024 0.714 0.831 rg 62.0 208.0 408.0 6 re f
+BT /F2 13 Tf 0.973 0.980 0.988 rg 78.0 186.0 Td (9 Categories) Tj ET
+BT /F1 11 Tf 0.843 0.878 0.933 rg 78.0 166.0 Td (Football, Club, National Teams, Retro, Special Editions, Custom, Wholesale,) Tj ET
+BT /F1 11 Tf 0.843 0.878 0.933 rg 78.0 151.0 Td (Sportswear, Accessories.) Tj ET
+0.071 0.102 0.180 rg 490.0 102.0 408.0 112.0 re f
+1.0 w 0.961 0.620 0.043 RG 490.0 102.0 408.0 112.0 re S
+0.961 0.620 0.043 rg 490.0 208.0 408.0 6 re f
+BT /F2 13 Tf 0.973 0.980 0.988 rg 506.0 186.0 Td (Honest Note) Tj ET
+BT /F1 11 Tf 0.843 0.878 0.933 rg 506.0 166.0 Td (Gift boxes currently reuse jersey photos; no 'Other Products' SKUs) Tj ET
+BT /F1 11 Tf 0.843 0.878 0.933 rg 506.0 151.0 Td (populated yet.) Tj ET
+BT /F1 9 Tf 0.580 0.639 0.722 rg 40 24 Td (Components: ShopView.tsx · ProductCard.tsx · ProductDetailView.tsx · KitArtwork.tsx) Tj ET
+BT /F2 9.5 Tf 0.024 0.714 0.831 rg 867.4 24 Td (Slide 5 of 25) Tj ET
+0.231 0.510 0.965 rg 0 0 192.0 4 re f
+endstream
+endobj
+14 0 obj
+<< /Type /Page /Parent 3 0 R /MediaBox [0 0 960 540] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 13 0 R >>
+endobj
+15 0 obj
+<< /Length 2851 >>
+stream
+0.043 0.067 0.125 rg 0 0 960 540 re f
+0.231 0.510 0.965 rg 0.0 533.0 240.0 7 re f
+0.024 0.714 0.831 rg 240.0 533.0 240.0 7 re f
+0.545 0.361 0.965 rg 480.0 533.0 240.0 7 re f
+0.976 0.451 0.086 rg 720.0 533.0 240.0 7 re f
+0.059 0.090 0.165 rg 36 46 888 462 re f
+0.8 w 0.176 0.227 0.322 RG 36 46 888 462 re S
+BT /F2 10 Tf 0.024 0.714 0.831 rg 62 478 Td (05 · CONVERSION FLOW) Tj ET
+BT /F2 25 Tf 0.973 0.980 0.988 rg 62 442 Td (Customer Purchase Journey) Tj ET
+BT /F1 12.5 Tf 0.580 0.639 0.722 rg 62 420 Td (8-step server-validated shopping flow) Tj ET
+1.2 w 0.545 0.361 0.965 RG 62 408 m 898 408 l S
+0.094 0.137 0.239 rg 62 360 836 36 re f
+1 w 0.024 0.714 0.831 RG 62 360 836 36 re S
+0.024 0.714 0.831 rg 62 360 5 36 re f
+BT /F2 11 Tf 0.973 0.980 0.988 rg 78 380.0 Td (Visit -> Browse -> Select Product -> Choose Variant -> Add to Cart -> Quote/Checkout -> Order -> Confirm) Tj ET
+0.071 0.102 0.180 rg 62.0 230.0 408.0 112.0 re f
+1.0 w 0.231 0.510 0.965 RG 62.0 230.0 408.0 112.0 re S
+0.231 0.510 0.965 rg 62.0 336.0 408.0 6 re f
+BT /F2 13 Tf 0.973 0.980 0.988 rg 78.0 314.0 Td (Step 1?4: Discovery) Tj ET
+BT /F1 11 Tf 0.843 0.878 0.933 rg 78.0 294.0 Td (Home/Search/Ad -> Shop filters -> Product Detail -> Size, Sleeve, Edition) Tj ET
+BT /F1 11 Tf 0.843 0.878 0.933 rg 78.0 279.0 Td (& Gift Box picker.) Tj ET
+0.071 0.102 0.180 rg 490.0 230.0 408.0 112.0 re f
+1.0 w 0.024 0.714 0.831 RG 490.0 230.0 408.0 112.0 re S
+0.024 0.714 0.831 rg 490.0 336.0 408.0 6 re f
+BT /F2 13 Tf 0.973 0.980 0.988 rg 506.0 314.0 Td (Step 5?6: Bag & Quote) Tj ET
+BT /F1 11 Tf 0.843 0.878 0.933 rg 506.0 294.0 Td (Saved in localStorage bag -> POST /api/orders/quote verifies exact stock,) Tj ET
+BT /F1 11 Tf 0.843 0.878 0.933 rg 506.0 279.0 Td (offer & delivery.) Tj ET
+0.071 0.102 0.180 rg 62.0 102.0 408.0 112.0 re f
+1.0 w 0.063 0.725 0.506 RG 62.0 102.0 408.0 112.0 re S
+0.063 0.725 0.506 rg 62.0 208.0 408.0 6 re f
+BT /F2 13 Tf 0.973 0.980 0.988 rg 78.0 186.0 Td (Step 7: Submit \(COD\)) Tj ET
+BT /F1 11 Tf 0.843 0.878 0.933 rg 78.0 166.0 Td (POST /api/orders generates TS-####, decrements stock, persists) Tj ET
+BT /F1 11 Tf 0.843 0.878 0.933 rg 78.0 151.0 Td (atomically to DATA_DIR.) Tj ET
+0.071 0.102 0.180 rg 490.0 102.0 408.0 112.0 re f
+1.0 w 0.976 0.451 0.086 RG 490.0 102.0 408.0 112.0 re S
+0.976 0.451 0.086 rg 490.0 208.0 408.0 6 re f
+BT /F2 13 Tf 0.973 0.980 0.988 rg 506.0 186.0 Td (Step 8: Confirmation) Tj ET
+BT /F1 11 Tf 0.843 0.878 0.933 rg 506.0 166.0 Td (Separate WhatsApp Business link + Google Form Backup link + Order) Tj ET
+BT /F1 11 Tf 0.843 0.878 0.933 rg 506.0 151.0 Td (Tracking ID.) Tj ET
+BT /F1 9 Tf 0.580 0.639 0.722 rg 40 24 Td (Online payment flag activates only with gateway env secrets; live IPN callbacks not yet implemented) Tj ET
+BT /F2 9.5 Tf 0.024 0.714 0.831 rg 867.4 24 Td (Slide 6 of 25) Tj ET
+0.231 0.510 0.965 rg 0 0 230.4 4 re f
+endstream
+endobj
+16 0 obj
+<< /Type /Page /Parent 3 0 R /MediaBox [0 0 960 540] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 15 0 R >>
+endobj
+17 0 obj
+<< /Length 2487 >>
+stream
+0.043 0.067 0.125 rg 0 0 960 540 re f
+0.231 0.510 0.965 rg 0.0 533.0 240.0 7 re f
+0.024 0.714 0.831 rg 240.0 533.0 240.0 7 re f
+0.545 0.361 0.965 rg 480.0 533.0 240.0 7 re f
+0.976 0.451 0.086 rg 720.0 533.0 240.0 7 re f
+0.059 0.090 0.165 rg 36 46 888 462 re f
+0.8 w 0.176 0.227 0.322 RG 36 46 888 462 re S
+BT /F2 10 Tf 0.024 0.714 0.831 rg 62 478 Td (06 · TEAMWEAR STUDIO) Tj ET
+BT /F2 25 Tf 0.973 0.980 0.988 rg 62 442 Td (Custom Jersey Ordering) Tj ET
+BT /F1 12.5 Tf 0.580 0.639 0.722 rg 62 420 Td (Minimum 10 pieces \(max 1,000\) via CustomJerseyView.tsx) Tj ET
+1.2 w 0.545 0.361 0.965 RG 62 408 m 898 408 l S
+0.094 0.137 0.239 rg 62 360 836 36 re f
+1 w 0.024 0.714 0.831 RG 62 360 836 36 re S
+0.024 0.714 0.831 rg 62 360 5 36 re f
+BT /F2 11 Tf 0.973 0.980 0.988 rg 78 380.0 Td (Pick Fabric -> Pick Template / Upload Reference -> Squad Details -> Submit -> Mockup & Confirm) Tj ET
+0.071 0.102 0.180 rg 62.0 230.0 408.0 112.0 re f
+1.0 w 0.231 0.510 0.965 RG 62.0 230.0 408.0 112.0 re S
+0.231 0.510 0.965 rg 62.0 336.0 408.0 6 re f
+BT /F2 13 Tf 0.973 0.980 0.988 rg 78.0 314.0 Td (PP Interlock \(150 GSM\)) Tj ET
+BT /F1 11 Tf 0.843 0.878 0.933 rg 78.0 294.0 Td (BDT 460 / piece ? Standard breathable teamwear) Tj ET
+0.071 0.102 0.180 rg 490.0 230.0 408.0 112.0 re f
+1.0 w 0.024 0.714 0.831 RG 490.0 230.0 408.0 112.0 re S
+0.024 0.714 0.831 rg 490.0 336.0 408.0 6 re f
+BT /F2 13 Tf 0.973 0.980 0.988 rg 506.0 314.0 Td (Birdseye Micro-Mesh \(165\)) Tj ET
+BT /F1 11 Tf 0.843 0.878 0.933 rg 506.0 294.0 Td (BDT 540 / piece ? Tournament grade mesh) Tj ET
+0.071 0.102 0.180 rg 62.0 102.0 408.0 112.0 re f
+1.0 w 0.545 0.361 0.965 RG 62.0 102.0 408.0 112.0 re S
+0.545 0.361 0.965 rg 62.0 208.0 408.0 6 re f
+BT /F2 13 Tf 0.973 0.980 0.988 rg 78.0 186.0 Td (Dot-Net Ultra Light \(155\)) Tj ET
+BT /F1 11 Tf 0.843 0.878 0.933 rg 78.0 166.0 Td (BDT 590 / piece ? Lightweight sweat-wicking weave) Tj ET
+0.071 0.102 0.180 rg 490.0 102.0 408.0 112.0 re f
+1.0 w 0.976 0.451 0.086 RG 490.0 102.0 408.0 112.0 re S
+0.976 0.451 0.086 rg 490.0 208.0 408.0 6 re f
+BT /F2 13 Tf 0.973 0.980 0.988 rg 506.0 186.0 Td (Jacquard Player \(175 GSM\)) Tj ET
+BT /F1 11 Tf 0.843 0.878 0.933 rg 506.0 166.0 Td (BDT 640 / piece ? Textured pro finish | Delivery: BDT 200/350) Tj ET
+BT /F1 9 Tf 0.580 0.639 0.722 rg 40 24 Td (Uploads: PNG/JPG/WebP <=4 MB \(magic-byte check, 20/15m\) | Promo discounts excluded) Tj ET
+BT /F2 9.5 Tf 0.024 0.714 0.831 rg 867.4 24 Td (Slide 7 of 25) Tj ET
+0.231 0.510 0.965 rg 0 0 268.8 4 re f
+endstream
+endobj
+18 0 obj
+<< /Type /Page /Parent 3 0 R /MediaBox [0 0 960 540] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 17 0 R >>
+endobj
+19 0 obj
+<< /Length 2653 >>
+stream
+0.043 0.067 0.125 rg 0 0 960 540 re f
+0.231 0.510 0.965 rg 0.0 533.0 240.0 7 re f
+0.024 0.714 0.831 rg 240.0 533.0 240.0 7 re f
+0.545 0.361 0.965 rg 480.0 533.0 240.0 7 re f
+0.976 0.451 0.086 rg 720.0 533.0 240.0 7 re f
+0.059 0.090 0.165 rg 36 46 888 462 re f
+0.8 w 0.176 0.227 0.322 RG 36 46 888 462 re S
+BT /F2 10 Tf 0.024 0.714 0.831 rg 62 478 Td (07 · PRICING ENGINE) Tj ET
+BT /F2 25 Tf 0.973 0.980 0.988 rg 62 442 Td (Shopping Cart & Pricing Example) Tj ET
+BT /F1 12.5 Tf 0.580 0.639 0.722 rg 62 420 Td (Labelled real example verified via POST /api/orders/quote) Tj ET
+1.2 w 0.545 0.361 0.965 RG 62 408 m 898 408 l S
+0.094 0.137 0.239 rg 62 360 836 36 re f
+1 w 0.024 0.714 0.831 RG 62 360 836 36 re S
+0.024 0.714 0.831 rg 62 360 5 36 re f
+BT /F2 11 Tf 0.973 0.980 0.988 rg 78 380.0 Td (Real Madrid Home 24/25 \(BD Premium, Half Sleeve\) x 2 ? Inside Dhaka) Tj ET
+0.071 0.102 0.180 rg 62.0 230.0 408.0 112.0 re f
+1.0 w 0.231 0.510 0.965 RG 62.0 230.0 408.0 112.0 re S
+0.231 0.510 0.965 rg 62.0 336.0 408.0 6 re f
+BT /F2 13 Tf 0.973 0.980 0.988 rg 78.0 314.0 Td (Subtotal) Tj ET
+BT /F1 11 Tf 0.843 0.878 0.933 rg 78.0 294.0 Td (BDT 1,150 x 2 = BDT 2,300 \(non-authoritative UI preview replaced by server) Tj ET
+BT /F1 11 Tf 0.843 0.878 0.933 rg 78.0 279.0 Td (quote\).) Tj ET
+0.071 0.102 0.180 rg 490.0 230.0 408.0 112.0 re f
+1.0 w 0.063 0.725 0.506 RG 490.0 230.0 408.0 112.0 re S
+0.063 0.725 0.506 rg 490.0 336.0 408.0 6 re f
+BT /F2 13 Tf 0.973 0.980 0.988 rg 506.0 314.0 Td (Auto Offer Discount) Tj ET
+BT /F1 11 Tf 0.843 0.878 0.933 rg 506.0 294.0 Td (15% Couple Goal \(min qty 2\) = -BDT 345 applied automatically by server.) Tj ET
+0.071 0.102 0.180 rg 62.0 102.0 408.0 112.0 re f
+1.0 w 0.976 0.451 0.086 RG 62.0 102.0 408.0 112.0 re S
+0.976 0.451 0.086 rg 62.0 208.0 408.0 6 re f
+BT /F2 13 Tf 0.973 0.980 0.988 rg 78.0 186.0 Td (Delivery Charge) Tj ET
+BT /F1 11 Tf 0.843 0.878 0.933 rg 78.0 166.0 Td (Inside Dhaka retail fee = +BDT 70 \(Wholesale: BDT 200 Dhaka / BDT 350) Tj ET
+BT /F1 11 Tf 0.843 0.878 0.933 rg 78.0 151.0 Td (outside\).) Tj ET
+0.071 0.102 0.180 rg 490.0 102.0 408.0 112.0 re f
+1.0 w 0.545 0.361 0.965 RG 490.0 102.0 408.0 112.0 re S
+0.545 0.361 0.965 rg 490.0 208.0 408.0 6 re f
+BT /F2 13 Tf 0.973 0.980 0.988 rg 506.0 186.0 Td (Final Payable Total) Tj ET
+BT /F1 11 Tf 0.843 0.878 0.933 rg 506.0 166.0 Td (BDT 2,025 ? computed server-side before TS-#### counter advances.) Tj ET
+BT /F1 9 Tf 0.580 0.639 0.722 rg 40 24 Td (Optional surcharges: Player Edition +BDT 350 | Full Sleeve +BDT 180 | Gift Box +BDT 90-220) Tj ET
+BT /F2 9.5 Tf 0.024 0.714 0.831 rg 867.4 24 Td (Slide 8 of 25) Tj ET
+0.231 0.510 0.965 rg 0 0 307.2 4 re f
+endstream
+endobj
+20 0 obj
+<< /Type /Page /Parent 3 0 R /MediaBox [0 0 960 540] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 19 0 R >>
+endobj
+21 0 obj
+<< /Length 2592 >>
+stream
+0.043 0.067 0.125 rg 0 0 960 540 re f
+0.231 0.510 0.965 rg 0.0 533.0 240.0 7 re f
+0.024 0.714 0.831 rg 240.0 533.0 240.0 7 re f
+0.545 0.361 0.965 rg 480.0 533.0 240.0 7 re f
+0.976 0.451 0.086 rg 720.0 533.0 240.0 7 re f
+0.059 0.090 0.165 rg 36 46 888 462 re f
+0.8 w 0.176 0.227 0.322 RG 36 46 888 462 re S
+BT /F2 10 Tf 0.024 0.714 0.831 rg 62 478 Td (08 · GROWTH) Tj ET
+BT /F2 25 Tf 0.973 0.980 0.988 rg 62 442 Td (Offers & Promotions Engine) Tj ET
+BT /F1 12.5 Tf 0.580 0.639 0.722 rg 62 420 Td (6 offer types supported \(4 active in live schedule\)) Tj ET
+1.2 w 0.545 0.361 0.965 RG 62 408 m 898 408 l S
+0.094 0.137 0.239 rg 62 360 836 36 re f
+1 w 0.024 0.714 0.831 RG 62 360 836 36 re S
+0.024 0.714 0.831 rg 62 360 5 36 re f
+BT /F2 11 Tf 0.973 0.980 0.988 rg 78 380.0 Td (Admin Schedule -> stripOfferSecrets\(\) -> Best Eligible Offer Selection -> Wholesale/Custom Excluded) Tj ET
+0.071 0.102 0.180 rg 62.0 230.0 408.0 112.0 re f
+1.0 w 0.231 0.510 0.965 RG 62.0 230.0 408.0 112.0 re S
+0.231 0.510 0.965 rg 62.0 336.0 408.0 6 re f
+BT /F2 13 Tf 0.973 0.980 0.988 rg 78.0 314.0 Td (Couple Goal \(LIVE\)) Tj ET
+BT /F1 11 Tf 0.843 0.878 0.933 rg 78.0 294.0 Td (15% OFF · Minimum 2 retail jerseys auto-applied at checkout.) Tj ET
+0.071 0.102 0.180 rg 490.0 230.0 408.0 112.0 re f
+1.0 w 0.024 0.714 0.831 RG 490.0 230.0 408.0 112.0 re S
+0.024 0.714 0.831 rg 490.0 336.0 408.0 6 re f
+BT /F2 13 Tf 0.973 0.980 0.988 rg 506.0 314.0 Td (All Kit Collection \(LIVE\)) Tj ET
+BT /F1 11 Tf 0.843 0.878 0.933 rg 506.0 294.0 Td (10% OFF · Minimum 1 jersey baseline campaign discount.) Tj ET
+0.071 0.102 0.180 rg 62.0 102.0 408.0 112.0 re f
+1.0 w 0.545 0.361 0.965 RG 62.0 102.0 408.0 112.0 re S
+0.545 0.361 0.965 rg 62.0 208.0 408.0 6 re f
+BT /F2 13 Tf 0.973 0.980 0.988 rg 78.0 186.0 Td (Guess the Player \(LIVE\)) Tj ET
+BT /F1 11 Tf 0.843 0.878 0.933 rg 78.0 166.0 Td (14% OFF · Interactive quiz; expectedAnswer stripped from public API.) Tj ET
+0.071 0.102 0.180 rg 490.0 102.0 408.0 112.0 re f
+1.0 w 0.976 0.451 0.086 RG 490.0 102.0 408.0 112.0 re S
+0.976 0.451 0.086 rg 490.0 208.0 408.0 6 re f
+BT /F2 13 Tf 0.973 0.980 0.988 rg 506.0 186.0 Td (EWU Student & Flash Types) Tj ET
+BT /F1 11 Tf 0.843 0.878 0.933 rg 506.0 166.0 Td (EWU Student 15% OFF \(LIVE\) · 60 Second Goal Rush & Barca Score types) Tj ET
+BT /F1 11 Tf 0.843 0.878 0.933 rg 506.0 151.0 Td (supported.) Tj ET
+BT /F1 9 Tf 0.580 0.639 0.722 rg 40 24 Td (Components: OffersView.tsx · Admin: MarketingModules.tsx · lib/pricing.ts) Tj ET
+BT /F2 9.5 Tf 0.024 0.714 0.831 rg 867.4 24 Td (Slide 9 of 25) Tj ET
+0.231 0.510 0.965 rg 0 0 345.6 4 re f
+endstream
+endobj
+22 0 obj
+<< /Type /Page /Parent 3 0 R /MediaBox [0 0 960 540] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 21 0 R >>
+endobj
+23 0 obj
+<< /Length 2728 >>
+stream
+0.043 0.067 0.125 rg 0 0 960 540 re f
+0.231 0.510 0.965 rg 0.0 533.0 240.0 7 re f
+0.024 0.714 0.831 rg 240.0 533.0 240.0 7 re f
+0.545 0.361 0.965 rg 480.0 533.0 240.0 7 re f
+0.976 0.451 0.086 rg 720.0 533.0 240.0 7 re f
+0.059 0.090 0.165 rg 36 46 888 462 re f
+0.8 w 0.176 0.227 0.322 RG 36 46 888 462 re S
+BT /F2 10 Tf 0.024 0.714 0.831 rg 62 478 Td (09 · TOUCHPOINTS) Tj ET
+BT /F2 25 Tf 0.973 0.980 0.988 rg 62 442 Td (Communication System) Tj ET
+BT /F1 12.5 Tf 0.580 0.639 0.722 rg 62 420 Td (WhatsApp, Phone Calls, Google Forms & Maps kept separate) Tj ET
+1.2 w 0.545 0.361 0.965 RG 62 408 m 898 408 l S
+0.094 0.137 0.239 rg 62 360 836 36 re f
+1 w 0.024 0.714 0.831 RG 62 360 836 36 re S
+0.024 0.714 0.831 rg 62 360 5 36 re f
+BT /F2 11 Tf 0.973 0.980 0.988 rg 78 380.0 Td (Every channel serves a distinct purpose ? WhatsApp never replaces Google Forms.) Tj ET
+0.071 0.102 0.180 rg 62.0 230.0 408.0 112.0 re f
+1.0 w 0.063 0.725 0.506 RG 62.0 230.0 408.0 112.0 re S
+0.063 0.725 0.506 rg 62.0 336.0 408.0 6 re f
+BT /F2 13 Tf 0.973 0.980 0.988 rg 78.0 314.0 Td (WhatsApp Business) Tj ET
+BT /F1 11 Tf 0.843 0.878 0.933 rg 78.0 294.0 Td (Pre-filled https://wa.me/ chat for confirmations & quotes. \(Placeholder:) Tj ET
+BT /F1 11 Tf 0.843 0.878 0.933 rg 78.0 279.0 Td (8801700000000\)) Tj ET
+0.071 0.102 0.180 rg 490.0 230.0 408.0 112.0 re f
+1.0 w 0.231 0.510 0.965 RG 490.0 230.0 408.0 112.0 re S
+0.231 0.510 0.965 rg 490.0 336.0 408.0 6 re f
+BT /F2 13 Tf 0.973 0.980 0.988 rg 506.0 314.0 Td (Direct Phone Call) Tj ET
+BT /F1 11 Tf 0.843 0.878 0.933 rg 506.0 294.0 Td (Dedicated tel: links: 'Feel free to call us anytime if you need assistance.') Tj ET
+0.071 0.102 0.180 rg 62.0 102.0 408.0 112.0 re f
+1.0 w 0.545 0.361 0.965 RG 62.0 102.0 408.0 112.0 re S
+0.545 0.361 0.965 rg 62.0 208.0 408.0 6 re f
+BT /F2 13 Tf 0.973 0.980 0.988 rg 78.0 186.0 Td (Google Forms) Tj ET
+BT /F1 11 Tf 0.843 0.878 0.933 rg 78.0 166.0 Td (Pre-filled intake/backup URL mapped via googleFormEntries + optional) Tj ET
+BT /F1 11 Tf 0.843 0.878 0.933 rg 78.0 151.0 Td (webhook.) Tj ET
+0.071 0.102 0.180 rg 490.0 102.0 408.0 112.0 re f
+1.0 w 0.976 0.451 0.086 RG 490.0 102.0 408.0 112.0 re S
+0.976 0.451 0.086 rg 490.0 208.0 408.0 6 re f
+BT /F2 13 Tf 0.973 0.980 0.988 rg 506.0 186.0 Td (Studio & Google Maps) Tj ET
+BT /F1 11 Tf 0.843 0.878 0.933 rg 506.0 166.0 Td (Aftabnagar studio address, hours, landmark & domain-allowlisted Maps) Tj ET
+BT /F1 11 Tf 0.843 0.878 0.933 rg 506.0 151.0 Td (embed.) Tj ET
+BT /F1 9 Tf 0.580 0.639 0.722 rg 40 24 Td (Files: FloatingContactButtons.tsx · Footer.tsx · StoreCommunityViews.tsx · OrderBagDrawer.tsx) Tj ET
+BT /F2 9.5 Tf 0.024 0.714 0.831 rg 862.6 24 Td (Slide 10 of 25) Tj ET
+0.231 0.510 0.965 rg 0 0 384.0 4 re f
+endstream
+endobj
+24 0 obj
+<< /Type /Page /Parent 3 0 R /MediaBox [0 0 960 540] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 23 0 R >>
+endobj
+25 0 obj
+<< /Length 2854 >>
+stream
+0.043 0.067 0.125 rg 0 0 960 540 re f
+0.231 0.510 0.965 rg 0.0 533.0 240.0 7 re f
+0.024 0.714 0.831 rg 240.0 533.0 240.0 7 re f
+0.545 0.361 0.965 rg 480.0 533.0 240.0 7 re f
+0.976 0.451 0.086 rg 720.0 533.0 240.0 7 re f
+0.059 0.090 0.165 rg 36 46 888 462 re f
+0.8 w 0.176 0.227 0.322 RG 36 46 888 462 re S
+BT /F2 10 Tf 0.024 0.714 0.831 rg 62 478 Td (10 · ADMIN CONSOLE) Tj ET
+BT /F2 25 Tf 0.973 0.980 0.988 rg 62 442 Td (Admin Dashboard \(36 Modules\)) Tj ET
+BT /F1 12.5 Tf 0.580 0.639 0.722 rg 62 420 Td (Illustrative console map of #/admin \(no live screenshot\)) Tj ET
+1.2 w 0.545 0.361 0.965 RG 62 408 m 898 408 l S
+0.094 0.137 0.239 rg 62 360 836 36 re f
+1 w 0.024 0.714 0.831 RG 62 360 836 36 re S
+0.024 0.714 0.831 rg 62 360 5 36 re f
+BT /F2 11 Tf 0.973 0.980 0.988 rg 78 380.0 Td (Passcode-gated Seller Control Center ? changes update storefront immediately via GET /api/store.) Tj ET
+0.071 0.102 0.180 rg 62.0 230.0 408.0 112.0 re f
+1.0 w 0.231 0.510 0.965 RG 62.0 230.0 408.0 112.0 re S
+0.231 0.510 0.965 rg 62.0 336.0 408.0 6 re f
+BT /F2 13 Tf 0.973 0.980 0.988 rg 78.0 314.0 Td (Insights & Design \(10\)) Tj ET
+BT /F1 11 Tf 0.843 0.878 0.933 rg 78.0 294.0 Td (Overview, Analytics · Homepage, Theme, Colors, Buttons, Typography, Blog,) Tj ET
+BT /F1 11 Tf 0.843 0.878 0.933 rg 78.0 279.0 Td (Info, Maps.) Tj ET
+0.071 0.102 0.180 rg 490.0 230.0 408.0 112.0 re f
+1.0 w 0.976 0.451 0.086 RG 490.0 230.0 408.0 112.0 re S
+0.976 0.451 0.086 rg 490.0 336.0 408.0 6 re f
+BT /F2 13 Tf 0.973 0.980 0.988 rg 506.0 314.0 Td (Catalog & Stock \(5\)) Tj ET
+BT /F1 11 Tf 0.843 0.878 0.933 rg 506.0 294.0 Td (Products, Categories, Filter Attributes, Gift Boxes, Inventory \(low-stock) Tj ET
+BT /F1 11 Tf 0.843 0.878 0.933 rg 506.0 279.0 Td (<=10\).) Tj ET
+0.071 0.102 0.180 rg 62.0 102.0 408.0 112.0 re f
+1.0 w 0.545 0.361 0.965 RG 62.0 102.0 408.0 112.0 re S
+0.545 0.361 0.965 rg 62.0 208.0 408.0 6 re f
+BT /F2 13 Tf 0.973 0.980 0.988 rg 78.0 186.0 Td (Marketing & Social \(11\)) Tj ET
+BT /F1 11 Tf 0.843 0.878 0.933 rg 78.0 166.0 Td (Offers, Flash Sales, Campaigns, Meta Ads/Analytics/Connect/Sync, Posts,) Tj ET
+BT /F1 11 Tf 0.843 0.878 0.933 rg 78.0 151.0 Td (Reviews.) Tj ET
+0.071 0.102 0.180 rg 490.0 102.0 408.0 112.0 re f
+1.0 w 0.063 0.725 0.506 RG 490.0 102.0 408.0 112.0 re S
+0.063 0.725 0.506 rg 490.0 208.0 408.0 6 re f
+BT /F2 13 Tf 0.973 0.980 0.988 rg 506.0 186.0 Td (Ops & System \(10\)) Tj ET
+BT /F1 11 Tf 0.843 0.878 0.933 rg 506.0 166.0 Td (Orders, Custom, Wholesale, Customers, Delivery · SEO, WA/Call, Payments,) Tj ET
+BT /F1 11 Tf 0.843 0.878 0.933 rg 506.0 151.0 Td (Backup, Settings.) Tj ET
+BT /F1 9 Tf 0.580 0.639 0.722 rg 40 24 Td (Auth: 12h HMAC-SHA256 Bearer token in JS memory only | Audit log keeps latest 250 events) Tj ET
+BT /F2 9.5 Tf 0.024 0.714 0.831 rg 862.6 24 Td (Slide 11 of 25) Tj ET
+0.231 0.510 0.965 rg 0 0 422.4 4 re f
+endstream
+endobj
+26 0 obj
+<< /Type /Page /Parent 3 0 R /MediaBox [0 0 960 540] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 25 0 R >>
+endobj
+27 0 obj
+<< /Length 2797 >>
+stream
+0.043 0.067 0.125 rg 0 0 960 540 re f
+0.231 0.510 0.965 rg 0.0 533.0 240.0 7 re f
+0.024 0.714 0.831 rg 240.0 533.0 240.0 7 re f
+0.545 0.361 0.965 rg 480.0 533.0 240.0 7 re f
+0.976 0.451 0.086 rg 720.0 533.0 240.0 7 re f
+0.059 0.090 0.165 rg 36 46 888 462 re f
+0.8 w 0.176 0.227 0.322 RG 36 46 888 462 re S
+BT /F2 10 Tf 0.024 0.714 0.831 rg 62 478 Td (11 · CATALOG OPS) Tj ET
+BT /F2 25 Tf 0.973 0.980 0.988 rg 62 442 Td (Product & Inventory Management) Tj ET
+BT /F1 12.5 Tf 0.580 0.639 0.722 rg 62 420 Td (Complete CRUD + media pipeline + stock guards) Tj ET
+1.2 w 0.545 0.361 0.965 RG 62 408 m 898 408 l S
+0.094 0.137 0.239 rg 62 360 836 36 re f
+1 w 0.024 0.714 0.831 RG 62 360 836 36 re S
+0.024 0.714 0.831 rg 62 360 5 36 re f
+BT /F2 11 Tf 0.973 0.980 0.988 rg 78 380.0 Td (Admin Edit -> requireSellerAuth + Sanitizers -> Atomic JSON Persist -> Live Store & Feeds) Tj ET
+0.071 0.102 0.180 rg 62.0 230.0 408.0 112.0 re f
+1.0 w 0.231 0.510 0.965 RG 62.0 230.0 408.0 112.0 re S
+0.231 0.510 0.965 rg 62.0 336.0 408.0 6 re f
+BT /F2 13 Tf 0.973 0.980 0.988 rg 78.0 314.0 Td (Product Editor) Tj ET
+BT /F1 11 Tf 0.843 0.878 0.933 rg 78.0 294.0 Td (Name, Club, Season, SKU, BDT retail/wholesale prices, surcharges, SEO &) Tj ET
+BT /F1 11 Tf 0.843 0.878 0.933 rg 78.0 279.0 Td (showcase flags.) Tj ET
+0.071 0.102 0.180 rg 490.0 230.0 408.0 112.0 re f
+1.0 w 0.024 0.714 0.831 RG 490.0 230.0 408.0 112.0 re S
+0.024 0.714 0.831 rg 490.0 336.0 408.0 6 re f
+BT /F2 13 Tf 0.973 0.980 0.988 rg 506.0 314.0 Td (Media Uploads) Tj ET
+BT /F1 11 Tf 0.843 0.878 0.933 rg 506.0 294.0 Td (Admin PNG/JPG/WebP \(<=4 MB\) or MP4/WebM \(<=12 MB\) stored inside) Tj ET
+BT /F1 11 Tf 0.843 0.878 0.933 rg 506.0 279.0 Td (DATA_DIR/uploads/.) Tj ET
+0.071 0.102 0.180 rg 62.0 102.0 408.0 112.0 re f
+1.0 w 0.976 0.451 0.086 RG 62.0 102.0 408.0 112.0 re S
+0.976 0.451 0.086 rg 62.0 208.0 408.0 6 re f
+BT /F2 13 Tf 0.973 0.980 0.988 rg 78.0 186.0 Td (Stock Control) Tj ET
+BT /F1 11 Tf 0.843 0.878 0.933 rg 78.0 166.0 Td (Auto-decrement on checkout, optional restock on cancel, <=10 low-stock) Tj ET
+BT /F1 11 Tf 0.843 0.878 0.933 rg 78.0 151.0 Td (warning.) Tj ET
+0.071 0.102 0.180 rg 490.0 102.0 408.0 112.0 re f
+1.0 w 0.545 0.361 0.965 RG 490.0 102.0 408.0 112.0 re S
+0.545 0.361 0.965 rg 490.0 208.0 408.0 6 re f
+BT /F2 13 Tf 0.973 0.980 0.988 rg 506.0 186.0 Td (Gift Box & Duplication) Tj ET
+BT /F1 11 Tf 0.843 0.878 0.933 rg 506.0 166.0 Td (Full Gift Box CRUD + one-click product duplication. Size-level stock is) Tj ET
+BT /F1 11 Tf 0.843 0.878 0.933 rg 506.0 151.0 Td (planned.) Tj ET
+BT /F1 9 Tf 0.580 0.639 0.722 rg 40 24 Td (Endpoints: /api/admin/products, /categories, /filter-attributes, /gift-boxes, /upload) Tj ET
+BT /F2 9.5 Tf 0.024 0.714 0.831 rg 862.6 24 Td (Slide 12 of 25) Tj ET
+0.231 0.510 0.965 rg 0 0 460.8 4 re f
+endstream
+endobj
+28 0 obj
+<< /Type /Page /Parent 3 0 R /MediaBox [0 0 960 540] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 27 0 R >>
+endobj
+29 0 obj
+<< /Length 2816 >>
+stream
+0.043 0.067 0.125 rg 0 0 960 540 re f
+0.231 0.510 0.965 rg 0.0 533.0 240.0 7 re f
+0.024 0.714 0.831 rg 240.0 533.0 240.0 7 re f
+0.545 0.361 0.965 rg 480.0 533.0 240.0 7 re f
+0.976 0.451 0.086 rg 720.0 533.0 240.0 7 re f
+0.059 0.090 0.165 rg 36 46 888 462 re f
+0.8 w 0.176 0.227 0.322 RG 36 46 888 462 re S
+BT /F2 10 Tf 0.024 0.714 0.831 rg 62 478 Td (12 · FULFILLMENT) Tj ET
+BT /F2 25 Tf 0.973 0.980 0.988 rg 62 442 Td (Order Management & Lifecycle) Tj ET
+BT /F1 12.5 Tf 0.580 0.639 0.722 rg 62 420 Td (Unified queue for Retail, Custom & Wholesale orders) Tj ET
+1.2 w 0.545 0.361 0.965 RG 62 408 m 898 408 l S
+0.094 0.137 0.239 rg 62 360 836 36 re f
+1 w 0.024 0.714 0.831 RG 62 360 836 36 re S
+0.024 0.714 0.831 rg 62 360 5 36 re f
+BT /F2 11 Tf 0.973 0.980 0.988 rg 78 380.0 Td (Pending -> Confirmed -> Printing -> Dispatched -> Delivered | Alternative: Cancelled \(w/ restock\)) Tj ET
+0.071 0.102 0.180 rg 62.0 230.0 408.0 112.0 re f
+1.0 w 0.231 0.510 0.965 RG 62.0 230.0 408.0 112.0 re S
+0.231 0.510 0.965 rg 62.0 336.0 408.0 6 re f
+BT /F2 13 Tf 0.973 0.980 0.988 rg 78.0 314.0 Td (3 Order Types) Tj ET
+BT /F1 11 Tf 0.843 0.878 0.933 rg 78.0 294.0 Td (Retail \(promo-eligible\) · Custom \(fabric & ref image\) · Wholesale \(net) Tj ET
+BT /F1 11 Tf 0.843 0.878 0.933 rg 78.0 279.0 Td (rate, no promos\).) Tj ET
+0.071 0.102 0.180 rg 490.0 230.0 408.0 112.0 re f
+1.0 w 0.545 0.361 0.965 RG 490.0 230.0 408.0 112.0 re S
+0.545 0.361 0.965 rg 490.0 336.0 408.0 6 re f
+BT /F2 13 Tf 0.973 0.980 0.988 rg 506.0 314.0 Td (Seller Actions) Tj ET
+BT /F1 11 Tf 0.843 0.878 0.933 rg 506.0 294.0 Td (Update status, tracking note, payment status, review notification log,) Tj ET
+BT /F1 11 Tf 0.843 0.878 0.933 rg 506.0 279.0 Td (cancel & restock.) Tj ET
+0.071 0.102 0.180 rg 62.0 102.0 408.0 112.0 re f
+1.0 w 0.063 0.725 0.506 RG 62.0 102.0 408.0 112.0 re S
+0.063 0.725 0.506 rg 62.0 208.0 408.0 6 re f
+BT /F2 13 Tf 0.973 0.980 0.988 rg 78.0 186.0 Td (Tracking PII Guard) Tj ET
+BT /F1 11 Tf 0.843 0.878 0.933 rg 78.0 166.0 Td (GET /api/orders/track requires BOTH orderNumber + phone; omits) Tj ET
+BT /F1 11 Tf 0.843 0.878 0.933 rg 78.0 151.0 Td (address/phone/email.) Tj ET
+0.071 0.102 0.180 rg 490.0 102.0 408.0 112.0 re f
+1.0 w 0.024 0.714 0.831 RG 490.0 102.0 408.0 112.0 re S
+0.024 0.714 0.831 rg 490.0 208.0 408.0 6 re f
+BT /F2 13 Tf 0.973 0.980 0.988 rg 506.0 186.0 Td (Customer Accounts) Tj ET
+BT /F1 11 Tf 0.843 0.878 0.933 rg 506.0 166.0 Td (Optional sign-up/in \(#/account\) links past orders cleanly by account ID or) Tj ET
+BT /F1 11 Tf 0.843 0.878 0.933 rg 506.0 151.0 Td (phone.) Tj ET
+BT /F1 9 Tf 0.580 0.639 0.722 rg 40 24 Td (Endpoints: PATCH /api/admin/orders/:id · POST /api/admin/orders/:id/cancel) Tj ET
+BT /F2 9.5 Tf 0.024 0.714 0.831 rg 862.6 24 Td (Slide 13 of 25) Tj ET
+0.231 0.510 0.965 rg 0 0 499.2 4 re f
+endstream
+endobj
+30 0 obj
+<< /Type /Page /Parent 3 0 R /MediaBox [0 0 960 540] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 29 0 R >>
+endobj
+31 0 obj
+<< /Length 2749 >>
+stream
+0.043 0.067 0.125 rg 0 0 960 540 re f
+0.231 0.510 0.965 rg 0.0 533.0 240.0 7 re f
+0.024 0.714 0.831 rg 240.0 533.0 240.0 7 re f
+0.545 0.361 0.965 rg 480.0 533.0 240.0 7 re f
+0.976 0.451 0.086 rg 720.0 533.0 240.0 7 re f
+0.059 0.090 0.165 rg 36 46 888 462 re f
+0.8 w 0.176 0.227 0.322 RG 36 46 888 462 re S
+BT /F2 10 Tf 0.024 0.714 0.831 rg 62 478 Td (13 · DEPENDENCIES) Tj ET
+BT /F2 25 Tf 0.973 0.980 0.988 rg 62 442 Td (Verified Technology Stack) Tj ET
+BT /F1 12.5 Tf 0.580 0.639 0.722 rg 62 420 Td (Actual installed versions from node_modules/*/package.json) Tj ET
+1.2 w 0.545 0.361 0.965 RG 62 408 m 898 408 l S
+0.094 0.137 0.239 rg 62 360 836 36 re f
+1 w 0.024 0.714 0.831 RG 62 360 836 36 re S
+0.024 0.714 0.831 rg 62 360 5 36 re f
+BT /F2 11 Tf 0.973 0.980 0.988 rg 78 380.0 Td (Clear distinction between active runtime dependencies and partial/installed SDKs.) Tj ET
+0.071 0.102 0.180 rg 62.0 230.0 408.0 112.0 re f
+1.0 w 0.231 0.510 0.965 RG 62.0 230.0 408.0 112.0 re S
+0.231 0.510 0.965 rg 62.0 336.0 408.0 6 re f
+BT /F2 13 Tf 0.973 0.980 0.988 rg 78.0 314.0 Td (Frontend \(Active\)) Tj ET
+BT /F1 11 Tf 0.843 0.878 0.933 rg 78.0 294.0 Td (React 19.3.1 · TypeScript 7.1.2 · Vite 8.4.4 · Tailwind CSS 4.3.5 ·) Tj ET
+BT /F1 11 Tf 0.843 0.878 0.933 rg 78.0 279.0 Td (lucide-react 0.546.0) Tj ET
+0.071 0.102 0.180 rg 490.0 230.0 408.0 112.0 re f
+1.0 w 0.024 0.714 0.831 RG 490.0 230.0 408.0 112.0 re S
+0.024 0.714 0.831 rg 490.0 336.0 408.0 6 re f
+BT /F2 13 Tf 0.973 0.980 0.988 rg 506.0 314.0 Td (Backend \(Active\)) Tj ET
+BT /F1 11 Tf 0.843 0.878 0.933 rg 506.0 294.0 Td (Node v22.24.0 \(>=20.19\) · Express 4.22.3 · esbuild 0.28.2 · tsx 4.23.16 \(dev\)) Tj ET
+BT /F1 11 Tf 0.843 0.878 0.933 rg 506.0 279.0 Td (· dotenv 17.4.2) Tj ET
+0.071 0.102 0.180 rg 62.0 102.0 408.0 112.0 re f
+1.0 w 0.961 0.620 0.043 RG 62.0 102.0 408.0 112.0 re S
+0.961 0.620 0.043 rg 62.0 208.0 408.0 6 re f
+BT /F2 13 Tf 0.973 0.980 0.988 rg 78.0 186.0 Td (Firebase \(Partial\)) Tj ET
+BT /F1 11 Tf 0.843 0.878 0.933 rg 78.0 166.0 Td (firebase 13.5.1 ? Google Auth helper active; Firestore \(default\) DB not) Tj ET
+BT /F1 11 Tf 0.843 0.878 0.933 rg 78.0 151.0 Td (created yet.) Tj ET
+0.071 0.102 0.180 rg 490.0 102.0 408.0 112.0 re f
+1.0 w 0.545 0.361 0.965 RG 490.0 102.0 408.0 112.0 re S
+0.545 0.361 0.965 rg 490.0 208.0 408.0 6 re f
+BT /F2 13 Tf 0.973 0.980 0.988 rg 506.0 186.0 Td (Installed / Unused) Tj ET
+BT /F1 11 Tf 0.843 0.878 0.933 rg 506.0 166.0 Td (@google/genai 2.32.0 \(runtime capability only; no AI calls on storefront\).) Tj ET
+BT /F1 9 Tf 0.580 0.639 0.722 rg 40 24 Td (npm install --dry-run: CLEAN | 0 vulnerabilities \(352 packages\)) Tj ET
+BT /F2 9.5 Tf 0.024 0.714 0.831 rg 862.6 24 Td (Slide 14 of 25) Tj ET
+0.231 0.510 0.965 rg 0 0 537.6 4 re f
+endstream
+endobj
+32 0 obj
+<< /Type /Page /Parent 3 0 R /MediaBox [0 0 960 540] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 31 0 R >>
+endobj
+33 0 obj
+<< /Length 2831 >>
+stream
+0.043 0.067 0.125 rg 0 0 960 540 re f
+0.231 0.510 0.965 rg 0.0 533.0 240.0 7 re f
+0.024 0.714 0.831 rg 240.0 533.0 240.0 7 re f
+0.545 0.361 0.965 rg 480.0 533.0 240.0 7 re f
+0.976 0.451 0.086 rg 720.0 533.0 240.0 7 re f
+0.059 0.090 0.165 rg 36 46 888 462 re f
+0.8 w 0.176 0.227 0.322 RG 36 46 888 462 re S
+BT /F2 10 Tf 0.024 0.714 0.831 rg 62 478 Td (14 · HIGH-LEVEL DESIGN) Tj ET
+BT /F2 25 Tf 0.973 0.980 0.988 rg 62 442 Td (System Architecture Diagram) Tj ET
+BT /F1 12.5 Tf 0.580 0.639 0.722 rg 62 420 Td (Single-port Express server serving SPA, API, uploads & feeds) Tj ET
+1.2 w 0.545 0.361 0.965 RG 62 408 m 898 408 l S
+0.094 0.137 0.239 rg 62 360 836 36 re f
+1 w 0.024 0.714 0.831 RG 62 360 836 36 re S
+0.024 0.714 0.831 rg 62 360 5 36 re f
+BT /F2 11 Tf 0.973 0.980 0.988 rg 78 380.0 Td (Browser -> React 19 SPA -> HTTPS API -> Express 4 Server -> Business Logic -> DATA_DIR / Integrations) Tj ET
+0.071 0.102 0.180 rg 62.0 230.0 408.0 112.0 re f
+1.0 w 0.231 0.510 0.965 RG 62.0 230.0 408.0 112.0 re S
+0.231 0.510 0.965 rg 62.0 336.0 408.0 6 re f
+BT /F2 13 Tf 0.973 0.980 0.988 rg 78.0 314.0 Td (Client Layer) Tj ET
+BT /F1 11 Tf 0.843 0.878 0.933 rg 78.0 294.0 Td (React 19 hash router, CSS variable Night/Day theme, in-memory tokens,) Tj ET
+BT /F1 11 Tf 0.843 0.878 0.933 rg 78.0 279.0 Td (localStorage bag.) Tj ET
+0.071 0.102 0.180 rg 490.0 230.0 408.0 112.0 re f
+1.0 w 0.545 0.361 0.965 RG 490.0 230.0 408.0 112.0 re S
+0.545 0.361 0.965 rg 490.0 336.0 408.0 6 re f
+BT /F2 13 Tf 0.973 0.980 0.988 rg 506.0 314.0 Td (API & Logic Layer) Tj ET
+BT /F1 11 Tf 0.843 0.878 0.933 rg 506.0 294.0 Td (Express 4 \(node server.js\), pricing authority, scrypt/HMAC auth, rate) Tj ET
+BT /F1 11 Tf 0.843 0.878 0.933 rg 506.0 279.0 Td (limits, uploads.) Tj ET
+0.071 0.102 0.180 rg 62.0 102.0 408.0 112.0 re f
+1.0 w 0.063 0.725 0.506 RG 62.0 102.0 408.0 112.0 re S
+0.063 0.725 0.506 rg 62.0 208.0 408.0 6 re f
+BT /F2 13 Tf 0.973 0.980 0.988 rg 78.0 186.0 Td (Primary Storage) Tj ET
+BT /F1 11 Tf 0.843 0.878 0.933 rg 78.0 166.0 Td (Persistent DATA_DIR: atomic tursa-store.json + jailed uploads/ media) Tj ET
+BT /F1 11 Tf 0.843 0.878 0.933 rg 78.0 151.0 Td (directory.) Tj ET
+0.071 0.102 0.180 rg 490.0 102.0 408.0 112.0 re f
+1.0 w 0.976 0.451 0.086 RG 490.0 102.0 408.0 112.0 re S
+0.976 0.451 0.086 rg 490.0 208.0 408.0 6 re f
+BT /F2 13 Tf 0.973 0.980 0.988 rg 506.0 186.0 Td (External Services) Tj ET
+BT /F1 11 Tf 0.843 0.878 0.933 rg 506.0 166.0 Td (Google Forms, WhatsApp, Maps, Meta Feeds/OAuth/CAPI, Firebase Auth) Tj ET
+BT /F1 11 Tf 0.843 0.878 0.933 rg 506.0 151.0 Td (\(Firestore pending\).) Tj ET
+BT /F1 9 Tf 0.580 0.639 0.722 rg 40 24 Td (Production runs zero Vite code; dev attaches Vite middleware + HTTP HMR cleanly) Tj ET
+BT /F2 9.5 Tf 0.024 0.714 0.831 rg 862.6 24 Td (Slide 15 of 25) Tj ET
+0.231 0.510 0.965 rg 0 0 576.0 4 re f
+endstream
+endobj
+34 0 obj
+<< /Type /Page /Parent 3 0 R /MediaBox [0 0 960 540] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 33 0 R >>
+endobj
+35 0 obj
+<< /Length 2808 >>
+stream
+0.043 0.067 0.125 rg 0 0 960 540 re f
+0.231 0.510 0.965 rg 0.0 533.0 240.0 7 re f
+0.024 0.714 0.831 rg 240.0 533.0 240.0 7 re f
+0.545 0.361 0.965 rg 480.0 533.0 240.0 7 re f
+0.976 0.451 0.086 rg 720.0 533.0 240.0 7 re f
+0.059 0.090 0.165 rg 36 46 888 462 re f
+0.8 w 0.176 0.227 0.322 RG 36 46 888 462 re S
+BT /F2 10 Tf 0.024 0.714 0.831 rg 62 478 Td (15 · SERVER INTERNALS) Tj ET
+BT /F2 25 Tf 0.973 0.980 0.988 rg 62 442 Td (Backend Architecture) Tj ET
+BT /F1 12.5 Tf 0.580 0.639 0.722 rg 62 420 Td (server.ts \(6,151 lines\) -> server.js \(285 KB bundle\)) Tj ET
+1.2 w 0.545 0.361 0.965 RG 62 408 m 898 408 l S
+0.094 0.137 0.239 rg 62 360 836 36 re f
+1 w 0.024 0.714 0.831 RG 62 360 836 36 re S
+0.024 0.714 0.831 rg 62 360 5 36 re f
+BT /F2 11 Tf 0.973 0.980 0.988 rg 78 380.0 Td (Startup -> Security Middleware -> Auth/Rate Limits -> Routes -> Static dist/ -> JSON Error Handler) Tj ET
+0.071 0.102 0.180 rg 62.0 230.0 408.0 112.0 re f
+1.0 w 0.231 0.510 0.965 RG 62.0 230.0 408.0 112.0 re S
+0.231 0.510 0.965 rg 62.0 336.0 408.0 6 re f
+BT /F2 13 Tf 0.973 0.980 0.988 rg 78.0 314.0 Td (Startup Order \(Fixed\)) Tj ET
+BT /F1 11 Tf 0.843 0.878 0.933 rg 78.0 294.0 Td (dotenv -> env flags -> ALL validators/font constants -> loadStore\(\)) Tj ET
+BT /F1 11 Tf 0.843 0.878 0.933 rg 78.0 279.0 Td (\(TDZ-safe\).) Tj ET
+0.071 0.102 0.180 rg 490.0 230.0 408.0 112.0 re f
+1.0 w 0.024 0.714 0.831 RG 490.0 230.0 408.0 112.0 re S
+0.024 0.714 0.831 rg 490.0 336.0 408.0 6 re f
+BT /F2 13 Tf 0.973 0.980 0.988 rg 506.0 314.0 Td (Proxy & Headers) Tj ET
+BT /F1 11 Tf 0.843 0.878 0.933 rg 506.0 294.0 Td (trust proxy: 1 · X-Powered-By off · HSTS · nosniff · Referrer &) Tj ET
+BT /F1 11 Tf 0.843 0.878 0.933 rg 506.0 279.0 Td (Permissions policies.) Tj ET
+0.071 0.102 0.180 rg 62.0 102.0 408.0 112.0 re f
+1.0 w 0.545 0.361 0.965 RG 62.0 102.0 408.0 112.0 re S
+0.545 0.361 0.965 rg 62.0 208.0 408.0 6 re f
+BT /F2 13 Tf 0.973 0.980 0.988 rg 78.0 186.0 Td (Auth & Throttling) Tj ET
+BT /F1 11 Tf 0.843 0.878 0.933 rg 78.0 166.0 Td (scrypt + timingSafeEqual · 12h/7d HMAC tokens · 5 per-IP rate limiters) Tj ET
+BT /F1 11 Tf 0.843 0.878 0.933 rg 78.0 151.0 Td (\(429\).) Tj ET
+0.071 0.102 0.180 rg 490.0 102.0 408.0 112.0 re f
+1.0 w 0.976 0.451 0.086 RG 490.0 102.0 408.0 112.0 re S
+0.976 0.451 0.086 rg 490.0 208.0 408.0 6 re f
+BT /F2 13 Tf 0.973 0.980 0.988 rg 506.0 186.0 Td (Resilience) Tj ET
+BT /F1 11 Tf 0.843 0.878 0.933 rg 506.0 166.0 Td (4-arg JSON error handler \(400/413/500, no HTML stacks\) · .corrupt-<ts>) Tj ET
+BT /F1 11 Tf 0.843 0.878 0.933 rg 506.0 151.0 Td (auto-backup.) Tj ET
+BT /F1 9 Tf 0.580 0.639 0.722 rg 40 24 Td (Critical audit bug fixed: loadStore\(\) no longer wipes data on server restart) Tj ET
+BT /F2 9.5 Tf 0.024 0.714 0.831 rg 862.6 24 Td (Slide 16 of 25) Tj ET
+0.231 0.510 0.965 rg 0 0 614.4 4 re f
+endstream
+endobj
+36 0 obj
+<< /Type /Page /Parent 3 0 R /MediaBox [0 0 960 540] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 35 0 R >>
+endobj
+37 0 obj
+<< /Length 2820 >>
+stream
+0.043 0.067 0.125 rg 0 0 960 540 re f
+0.231 0.510 0.965 rg 0.0 533.0 240.0 7 re f
+0.024 0.714 0.831 rg 240.0 533.0 240.0 7 re f
+0.545 0.361 0.965 rg 480.0 533.0 240.0 7 re f
+0.976 0.451 0.086 rg 720.0 533.0 240.0 7 re f
+0.059 0.090 0.165 rg 36 46 888 462 re f
+0.8 w 0.176 0.227 0.322 RG 36 46 888 462 re S
+BT /F2 10 Tf 0.024 0.714 0.831 rg 62 478 Td (16 · PERSISTENCE) Tj ET
+BT /F2 25 Tf 0.973 0.980 0.988 rg 62 442 Td (Database, DATA_DIR & Firestore Status) Tj ET
+BT /F1 12.5 Tf 0.580 0.639 0.722 rg 62 420 Td (Honest status of JSON store vs missing Firestore \(default\) DB) Tj ET
+1.2 w 0.545 0.361 0.965 RG 62 408 m 898 408 l S
+0.094 0.137 0.239 rg 62 360 836 36 re f
+1 w 0.024 0.714 0.831 RG 62 360 836 36 re S
+0.024 0.714 0.831 rg 62 360 5 36 re f
+BT /F2 11 Tf 0.973 0.980 0.988 rg 78 380.0 Td (All storefront & admin operations persist reliably to DATA_DIR/tursa-store.json today.) Tj ET
+0.071 0.102 0.180 rg 62.0 230.0 408.0 112.0 re f
+1.0 w 0.063 0.725 0.506 RG 62.0 230.0 408.0 112.0 re S
+0.063 0.725 0.506 rg 62.0 336.0 408.0 6 re f
+BT /F2 13 Tf 0.973 0.980 0.988 rg 78.0 314.0 Td (JSON Store \(ACTIVE\)) Tj ET
+BT /F1 11 Tf 0.843 0.878 0.933 rg 78.0 294.0 Td (DATA_DIR/tursa-store.json ? atomic .tmp -> renameSync. Verified across) Tj ET
+BT /F1 11 Tf 0.843 0.878 0.933 rg 78.0 279.0 Td (SIGTERM restart.) Tj ET
+0.071 0.102 0.180 rg 490.0 230.0 408.0 112.0 re f
+1.0 w 0.024 0.714 0.831 RG 490.0 230.0 408.0 112.0 re S
+0.024 0.714 0.831 rg 490.0 336.0 408.0 6 re f
+BT /F2 13 Tf 0.973 0.980 0.988 rg 506.0 314.0 Td (Media Dir \(ACTIVE\)) Tj ET
+BT /F1 11 Tf 0.843 0.878 0.933 rg 506.0 294.0 Td (DATA_DIR/uploads/ ? magic-byte validated PNG/JPG/WebP/MP4/WebM) Tj ET
+BT /F1 11 Tf 0.843 0.878 0.933 rg 506.0 279.0 Td (with 24h cache.) Tj ET
+0.071 0.102 0.180 rg 62.0 102.0 408.0 112.0 re f
+1.0 w 0.957 0.247 0.369 RG 62.0 102.0 408.0 112.0 re S
+0.957 0.247 0.369 rg 62.0 208.0 408.0 6 re f
+BT /F2 13 Tf 0.973 0.980 0.988 rg 78.0 186.0 Td (Firestore Root Cause) Tj ET
+BT /F1 11 Tf 0.843 0.878 0.933 rg 78.0 166.0 Td (Project independent-rainfall-t6t0w returns 404: \(default\) DB does not) Tj ET
+BT /F1 11 Tf 0.843 0.878 0.933 rg 78.0 151.0 Td (exist yet.) Tj ET
+0.071 0.102 0.180 rg 490.0 102.0 408.0 112.0 re f
+1.0 w 0.961 0.620 0.043 RG 490.0 102.0 408.0 112.0 re S
+0.961 0.620 0.043 rg 490.0 208.0 408.0 6 re f
+BT /F2 13 Tf 0.973 0.980 0.988 rg 506.0 186.0 Td (Impact & Fix) Tj ET
+BT /F1 11 Tf 0.843 0.878 0.933 rg 506.0 166.0 Td (Store is NOT broken. Single-shot REST probe stops retries; create DB in) Tj ET
+BT /F1 11 Tf 0.843 0.878 0.933 rg 506.0 151.0 Td (Console to enable.) Tj ET
+BT /F1 9 Tf 0.580 0.639 0.722 rg 40 24 Td (firestore.rules & firebase-blueprint.json are already hardened & ready) Tj ET
+BT /F2 9.5 Tf 0.024 0.714 0.831 rg 862.6 24 Td (Slide 17 of 25) Tj ET
+0.231 0.510 0.965 rg 0 0 652.8 4 re f
+endstream
+endobj
+38 0 obj
+<< /Type /Page /Parent 3 0 R /MediaBox [0 0 960 540] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 37 0 R >>
+endobj
+39 0 obj
+<< /Length 2768 >>
+stream
+0.043 0.067 0.125 rg 0 0 960 540 re f
+0.231 0.510 0.965 rg 0.0 533.0 240.0 7 re f
+0.024 0.714 0.831 rg 240.0 533.0 240.0 7 re f
+0.545 0.361 0.965 rg 480.0 533.0 240.0 7 re f
+0.976 0.451 0.086 rg 720.0 533.0 240.0 7 re f
+0.059 0.090 0.165 rg 36 46 888 462 re f
+0.8 w 0.176 0.227 0.322 RG 36 46 888 462 re S
+BT /F2 10 Tf 0.024 0.714 0.831 rg 62 478 Td (17 · ECOSYSTEM) Tj ET
+BT /F2 25 Tf 0.973 0.980 0.988 rg 62 442 Td (Third-Party Integrations Status) Tj ET
+BT /F1 12.5 Tf 0.580 0.639 0.722 rg 62 420 Td (Verified honesty matrix ? zero invented live tests) Tj ET
+1.2 w 0.545 0.361 0.965 RG 62 408 m 898 408 l S
+0.094 0.137 0.239 rg 62 360 836 36 re f
+1 w 0.024 0.714 0.831 RG 62 360 836 36 re S
+0.024 0.714 0.831 rg 62 360 5 36 re f
+BT /F2 11 Tf 0.973 0.980 0.988 rg 78 380.0 Td (Clearly distinguishes operational features from unconfigured credentials.) Tj ET
+0.071 0.102 0.180 rg 62.0 230.0 408.0 112.0 re f
+1.0 w 0.063 0.725 0.506 RG 62.0 230.0 408.0 112.0 re S
+0.063 0.725 0.506 rg 62.0 336.0 408.0 6 re f
+BT /F2 13 Tf 0.973 0.980 0.988 rg 78.0 314.0 Td (Operational & Tested) Tj ET
+BT /F1 11 Tf 0.843 0.878 0.933 rg 78.0 294.0 Td (Meta Product Feeds \(/api/catalog/meta-feed.csv & .json return HTTP) Tj ET
+BT /F1 11 Tf 0.843 0.878 0.933 rg 78.0 279.0 Td (200\).) Tj ET
+0.071 0.102 0.180 rg 490.0 230.0 408.0 112.0 re f
+1.0 w 0.961 0.620 0.043 RG 490.0 230.0 408.0 112.0 re S
+0.961 0.620 0.043 rg 490.0 336.0 408.0 6 re f
+BT /F2 13 Tf 0.973 0.980 0.988 rg 506.0 314.0 Td (Configured / Manual QA) Tj ET
+BT /F1 11 Tf 0.843 0.878 0.933 rg 506.0 294.0 Td (Google Forms URLs · WhatsApp wa.me · Phone tel: · Firebase Google) Tj ET
+BT /F1 11 Tf 0.843 0.878 0.933 rg 506.0 279.0 Td (Sign-In · Maps.) Tj ET
+0.071 0.102 0.180 rg 62.0 102.0 408.0 112.0 re f
+1.0 w 0.957 0.247 0.369 RG 62.0 102.0 408.0 112.0 re S
+0.957 0.247 0.369 rg 62.0 208.0 408.0 6 re f
+BT /F2 13 Tf 0.973 0.980 0.988 rg 78.0 186.0 Td (Not Configured \(No Keys\)) Tj ET
+BT /F1 11 Tf 0.843 0.878 0.933 rg 78.0 166.0 Td (Meta OAuth/Ads/Sync · Meta CAPI · Google Form Webhook · Firestore) Tj ET
+BT /F1 11 Tf 0.843 0.878 0.933 rg 78.0 151.0 Td (\(default\) DB.) Tj ET
+0.071 0.102 0.180 rg 490.0 102.0 408.0 112.0 re f
+1.0 w 0.545 0.361 0.965 RG 490.0 102.0 408.0 112.0 re S
+0.545 0.361 0.965 rg 490.0 208.0 408.0 6 re f
+BT /F2 13 Tf 0.973 0.980 0.988 rg 506.0 186.0 Td (Not Implemented) Tj ET
+BT /F1 11 Tf 0.843 0.878 0.933 rg 506.0 166.0 Td (Live SSLCommerz / bKash / Nagad gateway redirects & IPN callbacks \(COD) Tj ET
+BT /F1 11 Tf 0.843 0.878 0.933 rg 506.0 151.0 Td (active\).) Tj ET
+BT /F1 9 Tf 0.580 0.639 0.722 rg 40 24 Td (Meta OAuth Callback URI: https://tursasports.com/auth/callback) Tj ET
+BT /F2 9.5 Tf 0.024 0.714 0.831 rg 862.6 24 Td (Slide 18 of 25) Tj ET
+0.231 0.510 0.965 rg 0 0 691.2 4 re f
+endstream
+endobj
+40 0 obj
+<< /Type /Page /Parent 3 0 R /MediaBox [0 0 960 540] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 39 0 R >>
+endobj
+41 0 obj
+<< /Length 2793 >>
+stream
+0.043 0.067 0.125 rg 0 0 960 540 re f
+0.231 0.510 0.965 rg 0.0 533.0 240.0 7 re f
+0.024 0.714 0.831 rg 240.0 533.0 240.0 7 re f
+0.545 0.361 0.965 rg 480.0 533.0 240.0 7 re f
+0.976 0.451 0.086 rg 720.0 533.0 240.0 7 re f
+0.059 0.090 0.165 rg 36 46 888 462 re f
+0.8 w 0.176 0.227 0.322 RG 36 46 888 462 re S
+BT /F2 10 Tf 0.024 0.714 0.831 rg 62 478 Td (18 · DEFENSE IN DEPTH) Tj ET
+BT /F2 25 Tf 0.973 0.980 0.988 rg 62 442 Td (Security Architecture) Tj ET
+BT /F1 12.5 Tf 0.580 0.639 0.722 rg 62 420 Td (4-layer hardening protecting customers, orders & admin API) Tj ET
+1.2 w 0.545 0.361 0.965 RG 62 408 m 898 408 l S
+0.094 0.137 0.239 rg 62 360 836 36 re f
+1 w 0.024 0.714 0.831 RG 62 360 836 36 re S
+0.024 0.714 0.831 rg 62 360 5 36 re f
+BT /F2 11 Tf 0.973 0.980 0.988 rg 78 380.0 Td (Transport -> Rate Limiting -> Auth & Encryption -> Input Validation & PII Isolation) Tj ET
+0.071 0.102 0.180 rg 62.0 230.0 408.0 112.0 re f
+1.0 w 0.231 0.510 0.965 RG 62.0 230.0 408.0 112.0 re S
+0.231 0.510 0.965 rg 62.0 336.0 408.0 6 re f
+BT /F2 13 Tf 0.973 0.980 0.988 rg 78.0 314.0 Td (L1: Transport & Headers) Tj ET
+BT /F1 11 Tf 0.843 0.878 0.933 rg 78.0 294.0 Td (HTTPS HSTS \(1yr\), nosniff, Referrer-Policy, Permissions-Policy, no) Tj ET
+BT /F1 11 Tf 0.843 0.878 0.933 rg 78.0 279.0 Td (X-Powered-By.) Tj ET
+0.071 0.102 0.180 rg 490.0 230.0 408.0 112.0 re f
+1.0 w 0.024 0.714 0.831 RG 490.0 230.0 408.0 112.0 re S
+0.024 0.714 0.831 rg 490.0 336.0 408.0 6 re f
+BT /F2 13 Tf 0.973 0.980 0.988 rg 506.0 314.0 Td (L2: Rate Limits) Tj ET
+BT /F1 11 Tf 0.843 0.878 0.933 rg 506.0 294.0 Td (Logins 10 fail/15m · Orders 25/15m · Uploads 20/15m · Register/Reviews) Tj ET
+BT /F1 11 Tf 0.843 0.878 0.933 rg 506.0 279.0 Td (10/15m.) Tj ET
+0.071 0.102 0.180 rg 62.0 102.0 408.0 112.0 re f
+1.0 w 0.545 0.361 0.965 RG 62.0 102.0 408.0 112.0 re S
+0.545 0.361 0.965 rg 62.0 208.0 408.0 6 re f
+BT /F2 13 Tf 0.973 0.980 0.988 rg 78.0 186.0 Td (L3: Auth & Crypto) Tj ET
+BT /F1 11 Tf 0.843 0.878 0.933 rg 78.0 166.0 Td (scrypt hashes · HMAC tokens \(memory\) · AES-256-GCM Meta tokens ·) Tj ET
+BT /F1 11 Tf 0.843 0.878 0.933 rg 78.0 151.0 Td (Claim blocked \(403\).) Tj ET
+0.071 0.102 0.180 rg 490.0 102.0 408.0 112.0 re f
+1.0 w 0.976 0.451 0.086 RG 490.0 102.0 408.0 112.0 re S
+0.976 0.451 0.086 rg 490.0 208.0 408.0 6 re f
+BT /F2 13 Tf 0.973 0.980 0.988 rg 506.0 186.0 Td (L4: Uploads & PII) Tj ET
+BT /F1 11 Tf 0.843 0.878 0.933 rg 506.0 166.0 Td (Magic-byte guard · path.resolve jail · Track hides PII · Partitioned OAuth) Tj ET
+BT /F1 11 Tf 0.843 0.878 0.933 rg 506.0 151.0 Td (cookie.) Tj ET
+BT /F1 9 Tf 0.580 0.639 0.722 rg 40 24 Td (0 unauthenticated /api/admin routes · 0 vulnerabilities \(bun audit\)) Tj ET
+BT /F2 9.5 Tf 0.024 0.714 0.831 rg 862.6 24 Td (Slide 19 of 25) Tj ET
+0.231 0.510 0.965 rg 0 0 729.6 4 re f
+endstream
+endobj
+42 0 obj
+<< /Type /Page /Parent 3 0 R /MediaBox [0 0 960 540] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 41 0 R >>
+endobj
+43 0 obj
+<< /Length 2726 >>
+stream
+0.043 0.067 0.125 rg 0 0 960 540 re f
+0.231 0.510 0.965 rg 0.0 533.0 240.0 7 re f
+0.024 0.714 0.831 rg 240.0 533.0 240.0 7 re f
+0.545 0.361 0.965 rg 480.0 533.0 240.0 7 re f
+0.976 0.451 0.086 rg 720.0 533.0 240.0 7 re f
+0.059 0.090 0.165 rg 36 46 888 462 re f
+0.8 w 0.176 0.227 0.322 RG 36 46 888 462 re S
+BT /F2 10 Tf 0.024 0.714 0.831 rg 62 478 Td (19 · API REFERENCE) Tj ET
+BT /F2 25 Tf 0.973 0.980 0.988 rg 62 442 Td (API Architecture \(89 Handlers\)) Tj ET
+BT /F1 12.5 Tf 0.580 0.639 0.722 rg 62 420 Td (Compact grouped reference of implemented Express routes) Tj ET
+1.2 w 0.545 0.361 0.965 RG 62 408 m 898 408 l S
+0.094 0.137 0.239 rg 62 360 836 36 re f
+1 w 0.024 0.714 0.831 RG 62 360 836 36 re S
+0.024 0.714 0.831 rg 62 360 5 36 re f
+BT /F2 11 Tf 0.973 0.980 0.988 rg 78 380.0 Td (Every /api/* path validated; unknown routes return JSON 404.) Tj ET
+0.071 0.102 0.180 rg 62.0 230.0 408.0 112.0 re f
+1.0 w 0.231 0.510 0.965 RG 62.0 230.0 408.0 112.0 re S
+0.231 0.510 0.965 rg 62.0 336.0 408.0 6 re f
+BT /F2 13 Tf 0.973 0.980 0.988 rg 78.0 314.0 Td (Public Store & Feeds) Tj ET
+BT /F1 11 Tf 0.843 0.878 0.933 rg 78.0 294.0 Td (GET /api/health · /api/store · /robots.txt · /sitemap.xml ·) Tj ET
+BT /F1 11 Tf 0.843 0.878 0.933 rg 78.0 279.0 Td (/api/catalog/meta-feed.*) Tj ET
+0.071 0.102 0.180 rg 490.0 230.0 408.0 112.0 re f
+1.0 w 0.024 0.714 0.831 RG 490.0 230.0 408.0 112.0 re S
+0.024 0.714 0.831 rg 490.0 336.0 408.0 6 re f
+BT /F2 13 Tf 0.973 0.980 0.988 rg 506.0 314.0 Td (Orders & Tracking) Tj ET
+BT /F1 11 Tf 0.843 0.878 0.933 rg 506.0 294.0 Td (POST /api/orders/quote · /orders · /custom · /wholesale · GET) Tj ET
+BT /F1 11 Tf 0.843 0.878 0.933 rg 506.0 279.0 Td (/api/orders/track) Tj ET
+0.071 0.102 0.180 rg 62.0 102.0 408.0 112.0 re f
+1.0 w 0.545 0.361 0.965 RG 62.0 102.0 408.0 112.0 re S
+0.545 0.361 0.965 rg 62.0 208.0 408.0 6 re f
+BT /F2 13 Tf 0.973 0.980 0.988 rg 78.0 186.0 Td (Auth, Reviews & Upload) Tj ET
+BT /F1 11 Tf 0.843 0.878 0.933 rg 78.0 166.0 Td (POST /api/auth/register|login · GET /me · POST /reviews ·) Tj ET
+BT /F1 11 Tf 0.843 0.878 0.933 rg 78.0 151.0 Td (/upload/reference) Tj ET
+0.071 0.102 0.180 rg 490.0 102.0 408.0 112.0 re f
+1.0 w 0.976 0.451 0.086 RG 490.0 102.0 408.0 112.0 re S
+0.976 0.451 0.086 rg 490.0 208.0 408.0 6 re f
+BT /F2 13 Tf 0.973 0.980 0.988 rg 506.0 186.0 Td (Admin & Meta \(Bearer\)) Tj ET
+BT /F1 11 Tf 0.843 0.878 0.933 rg 506.0 166.0 Td (/api/admin/products|offers|orders|settings|gift-boxes|blog|meta/*|security/backup) Tj ET
+BT /F1 9 Tf 0.580 0.639 0.722 rg 40 24 Td (Full 89-handler table documented inside TURSA_SPORTS_Technical_Documentation.md) Tj ET
+BT /F2 9.5 Tf 0.024 0.714 0.831 rg 862.6 24 Td (Slide 20 of 25) Tj ET
+0.231 0.510 0.965 rg 0 0 768.0 4 re f
+endstream
+endobj
+44 0 obj
+<< /Type /Page /Parent 3 0 R /MediaBox [0 0 960 540] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 43 0 R >>
+endobj
+45 0 obj
+<< /Length 2789 >>
+stream
+0.043 0.067 0.125 rg 0 0 960 540 re f
+0.231 0.510 0.965 rg 0.0 533.0 240.0 7 re f
+0.024 0.714 0.831 rg 240.0 533.0 240.0 7 re f
+0.545 0.361 0.965 rg 480.0 533.0 240.0 7 re f
+0.976 0.451 0.086 rg 720.0 533.0 240.0 7 re f
+0.059 0.090 0.165 rg 36 46 888 462 re f
+0.8 w 0.176 0.227 0.322 RG 36 46 888 462 re S
+BT /F2 10 Tf 0.024 0.714 0.831 rg 62 478 Td (20 · QUALITY ASSURANCE) Tj ET
+BT /F2 25 Tf 0.973 0.980 0.988 rg 62 442 Td (Testing & QA Status Dashboard) Tj ET
+BT /F1 12.5 Tf 0.580 0.639 0.722 rg 62 420 Td (Actual executed checks ? zero fabricated passes) Tj ET
+1.2 w 0.545 0.361 0.965 RG 62 408 m 898 408 l S
+0.094 0.137 0.239 rg 62 360 836 36 re f
+1 w 0.024 0.714 0.831 RG 62 360 836 36 re S
+0.024 0.714 0.831 rg 62 360 5 36 re f
+BT /F2 11 Tf 0.973 0.980 0.988 rg 78 380.0 Td (30/30 Full Audit Passed | 9/9 Post-Fix Checks Passed | 0 TS Errors | 0 __dirname Warnings) Tj ET
+0.071 0.102 0.180 rg 62.0 230.0 408.0 112.0 re f
+1.0 w 0.063 0.725 0.506 RG 62.0 230.0 408.0 112.0 re S
+0.063 0.725 0.506 rg 62.0 336.0 408.0 6 re f
+BT /F2 13 Tf 0.973 0.980 0.988 rg 78.0 314.0 Td (PASS ? Core & Build) Tj ET
+BT /F1 11 Tf 0.843 0.878 0.933 rg 78.0 294.0 Td (npm install --dry-run · tsc · vite build · esbuild · 11 assets copied · no) Tj ET
+BT /F1 11 Tf 0.843 0.878 0.933 rg 78.0 279.0 Td (Vite in prod.) Tj ET
+0.071 0.102 0.180 rg 490.0 230.0 408.0 112.0 re f
+1.0 w 0.024 0.714 0.831 RG 490.0 230.0 408.0 112.0 re S
+0.024 0.714 0.831 rg 490.0 336.0 408.0 6 re f
+BT /F2 13 Tf 0.973 0.980 0.988 rg 506.0 314.0 Td (PASS ? Flows & Security) Tj ET
+BT /F1 11 Tf 0.843 0.878 0.933 rg 506.0 294.0 Td (Quote · Retail/Custom/Wholesale · Track PII · Admin 401/403 · 429 limits ·) Tj ET
+BT /F1 11 Tf 0.843 0.878 0.933 rg 506.0 279.0 Td (restart persist.) Tj ET
+0.071 0.102 0.180 rg 62.0 102.0 408.0 112.0 re f
+1.0 w 0.961 0.620 0.043 RG 62.0 102.0 408.0 112.0 re S
+0.961 0.620 0.043 rg 62.0 208.0 408.0 6 re f
+BT /F2 13 Tf 0.973 0.980 0.988 rg 78.0 186.0 Td (NOT TESTED ? Browser) Tj ET
+BT /F1 11 Tf 0.843 0.878 0.933 rg 78.0 166.0 Td (6-viewport visual QA \(360-1920px\) ? Playwright Chromium unavailable in) Tj ET
+BT /F1 11 Tf 0.843 0.878 0.933 rg 78.0 151.0 Td (container.) Tj ET
+0.071 0.102 0.180 rg 490.0 102.0 408.0 112.0 re f
+1.0 w 0.957 0.247 0.369 RG 490.0 102.0 408.0 112.0 re S
+0.957 0.247 0.369 rg 490.0 208.0 408.0 6 re f
+BT /F2 13 Tf 0.973 0.980 0.988 rg 506.0 186.0 Td (MANUAL / NO KEYS) Tj ET
+BT /F1 11 Tf 0.843 0.878 0.933 rg 506.0 166.0 Td (Live Google Form · WhatsApp · Meta OAuth/CAPI · Payment gateways ·) Tj ET
+BT /F1 11 Tf 0.843 0.878 0.933 rg 506.0 151.0 Td (Firestore DB.) Tj ET
+BT /F1 9 Tf 0.580 0.639 0.722 rg 40 24 Td (Full PoC evidence recorded in walkthrough.md) Tj ET
+BT /F2 9.5 Tf 0.024 0.714 0.831 rg 862.6 24 Td (Slide 21 of 25) Tj ET
+0.231 0.510 0.965 rg 0 0 806.4 4 re f
+endstream
+endobj
+46 0 obj
+<< /Type /Page /Parent 3 0 R /MediaBox [0 0 960 540] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 45 0 R >>
+endobj
+47 0 obj
+<< /Length 2679 >>
+stream
+0.043 0.067 0.125 rg 0 0 960 540 re f
+0.231 0.510 0.965 rg 0.0 533.0 240.0 7 re f
+0.024 0.714 0.831 rg 240.0 533.0 240.0 7 re f
+0.545 0.361 0.965 rg 480.0 533.0 240.0 7 re f
+0.976 0.451 0.086 rg 720.0 533.0 240.0 7 re f
+0.059 0.090 0.165 rg 36 46 888 462 re f
+0.8 w 0.176 0.227 0.322 RG 36 46 888 462 re S
+BT /F2 10 Tf 0.024 0.714 0.831 rg 62 478 Td (21 · DEPLOYMENT) Tj ET
+BT /F2 25 Tf 0.973 0.980 0.988 rg 62 442 Td (Deployment Architecture \(tursasports.com\)) Tj ET
+BT /F1 12.5 Tf 0.580 0.639 0.722 rg 62 420 Td (Bangladesh Node.js hosting \(~BDT 500/month budget\)) Tj ET
+1.2 w 0.545 0.361 0.965 RG 62 408 m 898 408 l S
+0.094 0.137 0.239 rg 62 360 836 36 re f
+1 w 0.024 0.714 0.831 RG 62 360 836 36 re S
+0.024 0.714 0.831 rg 62 360 5 36 re f
+BT /F2 11 Tf 0.973 0.980 0.988 rg 78 380.0 Td (Domain -> DNS/SSL -> Reverse Proxy -> Node.js \(server.js\) -> Persistent DATA_DIR -> External APIs) Tj ET
+0.071 0.102 0.180 rg 62.0 230.0 408.0 112.0 re f
+1.0 w 0.024 0.714 0.831 RG 62.0 230.0 408.0 112.0 re S
+0.024 0.714 0.831 rg 62.0 336.0 408.0 6 re f
+BT /F2 13 Tf 0.973 0.980 0.988 rg 78.0 314.0 Td (Option A: BD cPanel Node) Tj ET
+BT /F1 11 Tf 0.843 0.878 0.933 rg 78.0 294.0 Td (~BDT 300-600/mo. Verify Node 20.19+, SSH, >=1 GB RAM & persistent disk.) Tj ET
+0.071 0.102 0.180 rg 490.0 230.0 408.0 112.0 re f
+1.0 w 0.545 0.361 0.965 RG 490.0 230.0 408.0 112.0 re S
+0.545 0.361 0.965 rg 490.0 336.0 408.0 6 re f
+BT /F2 13 Tf 0.973 0.980 0.988 rg 506.0 314.0 Td (Option B: Small Linux VPS) Tj ET
+BT /F1 11 Tf 0.843 0.878 0.933 rg 506.0 294.0 Td (~USD 4-6/mo \(Recommended\). Ubuntu + Nginx \(15M body\) + PM2 + Certbot) Tj ET
+BT /F1 11 Tf 0.843 0.878 0.933 rg 506.0 279.0 Td (SSL.) Tj ET
+0.071 0.102 0.180 rg 62.0 102.0 408.0 112.0 re f
+1.0 w 0.231 0.510 0.965 RG 62.0 102.0 408.0 112.0 re S
+0.231 0.510 0.965 rg 62.0 208.0 408.0 6 re f
+BT /F2 13 Tf 0.973 0.980 0.988 rg 78.0 186.0 Td (Build & Start Commands) Tj ET
+BT /F1 11 Tf 0.843 0.878 0.933 rg 78.0 166.0 Td (npm install -> npm run build -> NODE_ENV=production npm start) Tj ET
+0.071 0.102 0.180 rg 490.0 102.0 408.0 112.0 re f
+1.0 w 0.063 0.725 0.506 RG 490.0 102.0 408.0 112.0 re S
+0.063 0.725 0.506 rg 490.0 208.0 408.0 6 re f
+BT /F2 13 Tf 0.973 0.980 0.988 rg 506.0 186.0 Td (Storage Requirement) Tj ET
+BT /F1 11 Tf 0.843 0.878 0.933 rg 506.0 166.0 Td (Keep DATA_DIR outside release dir so deploys never erase orders or) Tj ET
+BT /F1 11 Tf 0.843 0.878 0.933 rg 506.0 151.0 Td (uploads.) Tj ET
+BT /F1 9 Tf 0.580 0.639 0.722 rg 40 24 Td (Verify health after launch: curl -s https://tursasports.com/api/health) Tj ET
+BT /F2 9.5 Tf 0.024 0.714 0.831 rg 862.6 24 Td (Slide 22 of 25) Tj ET
+0.231 0.510 0.965 rg 0 0 844.8 4 re f
+endstream
+endobj
+48 0 obj
+<< /Type /Page /Parent 3 0 R /MediaBox [0 0 960 540] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 47 0 R >>
+endobj
+49 0 obj
+<< /Length 2735 >>
+stream
+0.043 0.067 0.125 rg 0 0 960 540 re f
+0.231 0.510 0.965 rg 0.0 533.0 240.0 7 re f
+0.024 0.714 0.831 rg 240.0 533.0 240.0 7 re f
+0.545 0.361 0.965 rg 480.0 533.0 240.0 7 re f
+0.976 0.451 0.086 rg 720.0 533.0 240.0 7 re f
+0.059 0.090 0.165 rg 36 46 888 462 re f
+0.8 w 0.176 0.227 0.322 RG 36 46 888 462 re S
+BT /F2 10 Tf 0.024 0.714 0.831 rg 62 478 Td (22 · LAUNCH GATE) Tj ET
+BT /F2 25 Tf 0.973 0.980 0.988 rg 62 442 Td (10-Step Deployment Checklist) Tj ET
+BT /F1 12.5 Tf 0.580 0.639 0.722 rg 62 420 Td (Complete every item before opening live customer traffic) Tj ET
+1.2 w 0.545 0.361 0.965 RG 62 408 m 898 408 l S
+0.094 0.137 0.239 rg 62 360 836 36 re f
+1 w 0.024 0.714 0.831 RG 62 360 836 36 re S
+0.024 0.714 0.831 rg 62 360 5 36 re f
+BT /F2 11 Tf 0.973 0.980 0.988 rg 78 380.0 Td (No hardcoded secrets ? set all keys strictly inside hosting environment panel.) Tj ET
+0.071 0.102 0.180 rg 62.0 230.0 408.0 112.0 re f
+1.0 w 0.231 0.510 0.965 RG 62.0 230.0 408.0 112.0 re S
+0.231 0.510 0.965 rg 62.0 336.0 408.0 6 re f
+BT /F2 13 Tf 0.973 0.980 0.988 rg 78.0 314.0 Td (1-5: Infrastructure) Tj ET
+BT /F1 11 Tf 0.843 0.878 0.933 rg 78.0 294.0 Td (Register .com · DNS A/CNAME · Node >=20.19 host · Persistent DATA_DIR) Tj ET
+BT /F1 11 Tf 0.843 0.878 0.933 rg 78.0 279.0 Td (· Build pass.) Tj ET
+0.071 0.102 0.180 rg 490.0 230.0 408.0 112.0 re f
+1.0 w 0.545 0.361 0.965 RG 490.0 230.0 408.0 112.0 re S
+0.545 0.361 0.965 rg 490.0 336.0 408.0 6 re f
+BT /F2 13 Tf 0.973 0.980 0.988 rg 506.0 314.0 Td (6-7: Secrets & SSL) Tj ET
+BT /F1 11 Tf 0.843 0.878 0.933 rg 506.0 294.0 Td (NODE_ENV · APP_URL · SESSION_SECRET · META_TOKEN_ENC_KEY ·) Tj ET
+BT /F1 11 Tf 0.843 0.878 0.933 rg 506.0 279.0 Td (ADMIN_PASSCODE · SSL.) Tj ET
+0.071 0.102 0.180 rg 62.0 102.0 408.0 112.0 re f
+1.0 w 0.063 0.725 0.506 RG 62.0 102.0 408.0 112.0 re S
+0.063 0.725 0.506 rg 62.0 208.0 408.0 6 re f
+BT /F2 13 Tf 0.973 0.980 0.988 rg 78.0 186.0 Td (8-9: Settings & Health) Tj ET
+BT /F1 11 Tf 0.843 0.878 0.933 rg 78.0 166.0 Td (ALLOW_ADMIN_CLAIM=false · Check /api/health · Replace) Tj ET
+BT /F1 11 Tf 0.843 0.878 0.933 rg 78.0 151.0 Td (Form/WA/Phone placeholders.) Tj ET
+0.071 0.102 0.180 rg 490.0 102.0 408.0 112.0 re f
+1.0 w 0.976 0.451 0.086 RG 490.0 102.0 408.0 112.0 re S
+0.976 0.451 0.086 rg 490.0 208.0 408.0 6 re f
+BT /F2 13 Tf 0.973 0.980 0.988 rg 506.0 186.0 Td (10: Live QA) Tj ET
+BT /F1 11 Tf 0.843 0.878 0.933 rg 506.0 166.0 Td (Test on Android \(360px\), iPhone & Desktop + place & clean 1 test COD order.) Tj ET
+BT /F1 9 Tf 0.580 0.639 0.722 rg 40 24 Td (Optional post-launch: Firestore DB, Meta OAuth callback & payment gateway integration) Tj ET
+BT /F2 9.5 Tf 0.024 0.714 0.831 rg 862.6 24 Td (Slide 23 of 25) Tj ET
+0.231 0.510 0.965 rg 0 0 883.2 4 re f
+endstream
+endobj
+50 0 obj
+<< /Type /Page /Parent 3 0 R /MediaBox [0 0 960 540] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 49 0 R >>
+endobj
+51 0 obj
+<< /Length 2573 >>
+stream
+0.043 0.067 0.125 rg 0 0 960 540 re f
+0.231 0.510 0.965 rg 0.0 533.0 240.0 7 re f
+0.024 0.714 0.831 rg 240.0 533.0 240.0 7 re f
+0.545 0.361 0.965 rg 480.0 533.0 240.0 7 re f
+0.976 0.451 0.086 rg 720.0 533.0 240.0 7 re f
+0.059 0.090 0.165 rg 36 46 888 462 re f
+0.8 w 0.176 0.227 0.322 RG 36 46 888 462 re S
+BT /F2 10 Tf 0.024 0.714 0.831 rg 62 478 Td (23 · OPERATIONS) Tj ET
+BT /F2 25 Tf 0.973 0.980 0.988 rg 62 442 Td (Maintenance & Troubleshooting) Tj ET
+BT /F1 12.5 Tf 0.580 0.639 0.722 rg 62 420 Td (Simple routines to keep tursasports.com healthy) Tj ET
+1.2 w 0.545 0.361 0.965 RG 62 408 m 898 408 l S
+0.094 0.137 0.239 rg 62 360 836 36 re f
+1 w 0.024 0.714 0.831 RG 62 360 836 36 re S
+0.024 0.714 0.831 rg 62 360 5 36 re f
+BT /F2 11 Tf 0.973 0.980 0.988 rg 78 380.0 Td (Daily: /api/health uptime | Weekly: Backup JSON + uploads | Monthly: Audit logs & npm audit) Tj ET
+0.071 0.102 0.180 rg 62.0 230.0 408.0 112.0 re f
+1.0 w 0.231 0.510 0.965 RG 62.0 230.0 408.0 112.0 re S
+0.231 0.510 0.965 rg 62.0 336.0 408.0 6 re f
+BT /F2 13 Tf 0.973 0.980 0.988 rg 78.0 314.0 Td (502 / Server Down) Tj ET
+BT /F1 11 Tf 0.843 0.878 0.933 rg 78.0 294.0 Td (Check PM2/cPanel logs, confirm PORT, restart node server.js.) Tj ET
+0.071 0.102 0.180 rg 490.0 230.0 408.0 112.0 re f
+1.0 w 0.545 0.361 0.965 RG 490.0 230.0 408.0 112.0 re S
+0.545 0.361 0.965 rg 490.0 336.0 408.0 6 re f
+BT /F2 13 Tf 0.973 0.980 0.988 rg 506.0 314.0 Td (Admin Login / 403) Tj ET
+BT /F1 11 Tf 0.843 0.878 0.933 rg 506.0 294.0 Td (Check ADMIN_PASSCODE env var \(overrides hash\); wait 15m if 429.) Tj ET
+0.071 0.102 0.180 rg 62.0 102.0 408.0 112.0 re f
+1.0 w 0.976 0.451 0.086 RG 62.0 102.0 408.0 112.0 re S
+0.976 0.451 0.086 rg 62.0 208.0 408.0 6 re f
+BT /F2 13 Tf 0.973 0.980 0.988 rg 78.0 186.0 Td (Upload 413 / Missing Img) Tj ET
+BT /F1 11 Tf 0.843 0.878 0.933 rg 78.0 166.0 Td (Set Nginx client_max_body_size 15M; rebuild dist/src/assets; check) Tj ET
+BT /F1 11 Tf 0.843 0.878 0.933 rg 78.0 151.0 Td (DATA_DIR.) Tj ET
+0.071 0.102 0.180 rg 490.0 102.0 408.0 112.0 re f
+1.0 w 0.957 0.247 0.369 RG 490.0 102.0 408.0 112.0 re S
+0.957 0.247 0.369 rg 490.0 208.0 408.0 6 re f
+BT /F2 13 Tf 0.973 0.980 0.988 rg 506.0 186.0 Td (Firestore 404 Log) Tj ET
+BT /F1 11 Tf 0.843 0.878 0.933 rg 506.0 166.0 Td (Create \(default\) DB in Firebase Console for independent-rainfall-t6t0w.) Tj ET
+BT /F1 9 Tf 0.580 0.639 0.722 rg 40 24 Td (Unreadable store files auto-backup to tursa-store.json.corrupt-<timestamp>) Tj ET
+BT /F2 9.5 Tf 0.024 0.714 0.831 rg 862.6 24 Td (Slide 24 of 25) Tj ET
+0.231 0.510 0.965 rg 0 0 921.6 4 re f
+endstream
+endobj
+52 0 obj
+<< /Type /Page /Parent 3 0 R /MediaBox [0 0 960 540] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 51 0 R >>
+endobj
+53 0 obj
+<< /Length 2723 >>
+stream
+0.043 0.067 0.125 rg 0 0 960 540 re f
+0.231 0.510 0.965 rg 0.0 533.0 240.0 7 re f
+0.024 0.714 0.831 rg 240.0 533.0 240.0 7 re f
+0.545 0.361 0.965 rg 480.0 533.0 240.0 7 re f
+0.976 0.451 0.086 rg 720.0 533.0 240.0 7 re f
+0.059 0.090 0.165 rg 36 46 888 462 re f
+0.8 w 0.176 0.227 0.322 RG 36 46 888 462 re S
+BT /F2 10 Tf 0.024 0.714 0.831 rg 62 478 Td (24 · ECOSYSTEM & ROADMAP) Tj ET
+BT /F2 25 Tf 0.973 0.980 0.988 rg 62 442 Td (Final System Overview & Roadmap) Tj ET
+BT /F1 12.5 Tf 0.580 0.639 0.722 rg 62 420 Td (Connected TURSA SPORTS platform + planned evolution) Tj ET
+1.2 w 0.545 0.361 0.965 RG 62 408 m 898 408 l S
+0.094 0.137 0.239 rg 62 360 836 36 re f
+1 w 0.024 0.714 0.831 RG 62 360 836 36 re S
+0.024 0.714 0.831 rg 62 360 5 36 re f
+BT /F2 11 Tf 0.973 0.980 0.988 rg 78 380.0 Td (Customers -> Storefront -> Catalog -> Cart/Quote -> Checkout -> Orders -> Admin -> DATA_DIR) Tj ET
+0.071 0.102 0.180 rg 62.0 230.0 408.0 112.0 re f
+1.0 w 0.231 0.510 0.965 RG 62.0 230.0 408.0 112.0 re S
+0.231 0.510 0.965 rg 62.0 336.0 408.0 6 re f
+BT /F2 13 Tf 0.973 0.980 0.988 rg 78.0 314.0 Td (Payments & Scale) Tj ET
+BT /F1 11 Tf 0.843 0.878 0.933 rg 78.0 294.0 Td (SSLCommerz / bKash / Nagad IPN callbacks · Migrate to Firestore or) Tj ET
+BT /F1 11 Tf 0.843 0.878 0.933 rg 78.0 279.0 Td (PostgreSQL.) Tj ET
+0.071 0.102 0.180 rg 490.0 230.0 408.0 112.0 re f
+1.0 w 0.545 0.361 0.965 RG 490.0 230.0 408.0 112.0 re S
+0.545 0.361 0.965 rg 490.0 336.0 408.0 6 re f
+BT /F2 13 Tf 0.973 0.980 0.988 rg 506.0 314.0 Td (Auth & Security) Tj ET
+BT /F1 11 Tf 0.843 0.878 0.933 rg 506.0 294.0 Td (Firebase ID token SSO on Express admin · Redis distributed rate limits.) Tj ET
+0.071 0.102 0.180 rg 62.0 102.0 408.0 112.0 re f
+1.0 w 0.024 0.714 0.831 RG 62.0 102.0 408.0 112.0 re S
+0.024 0.714 0.831 rg 62.0 208.0 408.0 6 re f
+BT /F2 13 Tf 0.973 0.980 0.988 rg 78.0 186.0 Td (Commerce & Ops) Tj ET
+BT /F1 11 Tf 0.843 0.878 0.933 rg 78.0 166.0 Td (Size-level stock · SMS/Email alerts · Gift Box studio photos · Accessories) Tj ET
+BT /F1 11 Tf 0.843 0.878 0.933 rg 78.0 151.0 Td (SKUs.) Tj ET
+0.071 0.102 0.180 rg 490.0 102.0 408.0 112.0 re f
+1.0 w 0.063 0.725 0.506 RG 490.0 102.0 408.0 112.0 re S
+0.063 0.725 0.506 rg 490.0 208.0 408.0 6 re f
+BT /F2 13 Tf 0.973 0.980 0.988 rg 506.0 186.0 Td (Final Verdict) Tj ET
+BT /F1 11 Tf 0.843 0.878 0.933 rg 506.0 166.0 Td (READY FOR DEPLOYMENT WITH MANUAL CONFIGURATION ? solid, secure) Tj ET
+BT /F1 11 Tf 0.843 0.878 0.933 rg 506.0 151.0 Td (& tested.) Tj ET
+BT /F1 9 Tf 0.580 0.639 0.722 rg 40 24 Td (TURSA SPORTS ? Complete Technical Presentation  |  All facts verified from source code) Tj ET
+BT /F2 9.5 Tf 0.024 0.714 0.831 rg 862.6 24 Td (Slide 25 of 25) Tj ET
+0.231 0.510 0.965 rg 0 0 960.0 4 re f
+endstream
+endobj
+54 0 obj
+<< /Type /Page /Parent 3 0 R /MediaBox [0 0 960 540] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 53 0 R >>
+endobj
+xref
+0 55
+0000000000 65535 f 
+0000000015 00000 n 
+0000000112 00000 n 
+0000000214 00000 n 
+0000000441 00000 n 
+0000000490 00000 n 
+0000002882 00000 n 
+0000003018 00000 n 
+0000005928 00000 n 
+0000006064 00000 n 
+0000008681 00000 n 
+0000008818 00000 n 
+0000011775 00000 n 
+0000011913 00000 n 
+0000014799 00000 n 
+0000014937 00000 n 
+0000017841 00000 n 
+0000017979 00000 n 
+0000020519 00000 n 
+0000020657 00000 n 
+0000023363 00000 n 
+0000023501 00000 n 
+0000026146 00000 n 
+0000026284 00000 n 
+0000029065 00000 n 
+0000029203 00000 n 
+0000032110 00000 n 
+0000032248 00000 n 
+0000035098 00000 n 
+0000035236 00000 n 
+0000038105 00000 n 
+0000038243 00000 n 
+0000041045 00000 n 
+0000041183 00000 n 
+0000044067 00000 n 
+0000044205 00000 n 
+0000047066 00000 n 
+0000047204 00000 n 
+0000050077 00000 n 
+0000050215 00000 n 
+0000053036 00000 n 
+0000053174 00000 n 
+0000056020 00000 n 
+0000056158 00000 n 
+0000058937 00000 n 
+0000059075 00000 n 
+0000061917 00000 n 
+0000062055 00000 n 
+0000064787 00000 n 
+0000064925 00000 n 
+0000067713 00000 n 
+0000067851 00000 n 
+0000070477 00000 n 
+0000070615 00000 n 
+0000073391 00000 n 
+trailer
+<< /Size 55 /Root 4 0 R >>
+startxref
+73529
+%%EOF
